@@ -1,7 +1,8 @@
+
 services:
   jjm-elearning:
     build:
-      context: .
+      context: ./jjm-elearning
       dockerfile: Dockerfile
 
     restart: unless-stopped
