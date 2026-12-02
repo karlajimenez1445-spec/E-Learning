@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Compra exitosa | JJM E-learning</title>
+
+    <link rel="icon" th:href="@{/img/logo1.jpeg}">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+
+    <link rel="stylesheet" th:href="@{/css/pagos.css}">
+
+</head>
+
+<body class="pagina-pagos">
+
+    <main class="resultado-contenedor">
+
+        <section class="resultado-card">
+
+            <div class="resultado-icono resultado-exitoso">
+                ✓
+            </div>
+
+            <h1>¡Compra exitosa!</h1>
+
+            <p th:text="${mensaje}">
+                Tu compra se registró correctamente.
+            </p>
+
+            <p>
+                Tu inscripción está activa.
+                Ya puedes comenzar tu formación profesional.
+            </p>
+
+            <a class="pago-boton"
+               th:href="@{/mi-aprendizaje}">
+
+                Ir a Mi Aprendizaje
+
+            </a>
+
+            <a class="resultado-enlace"
+               th:href="@{/} + '#catalogo'">
+
+                Seguir explorando cursos
+
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${tituloPagina + ' | JJM E-learning'}">
+        Panel del instructor | JJM E-learning
+    </title>
+
+    <!-- TIPOGRAFIAS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ESTILOS GENERALES -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <!-- ESTILOS DEL INSTRUCTOR -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/instructor.css}">
+
+</head>
+
+<body class="instructor-body">
+
+    <!-- ====================================== -->
+    <!-- FONDO DEL MENU MOVIL                    -->
+    <!-- ====================================== -->
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- MENU LATERAL                            -->
+    <!-- ====================================== -->
+
+    <aside class="instructor-sidebar"
+           id="instructorSidebar">
+
+        <!-- LOGOTIPO Y BOTON DE CIERRE -->
+
+        <div class="sidebar-brand">
+
+            <button type="button"
+                    id="sidebarClose"
+                    class="sidebar-close"
+                    aria-label="Cerrar menú">
+
+                <i class="fa-solid fa-xmark"
+                   aria-hidden="true"></i>
+
+            </button>
+
+            <img th:src="@{/img/logo1.jpeg}"
+                 alt="JJM Tecnologías Innovadoras"
+                 class="sidebar-logo">
+
+            <div class="brand-information">
+
+                <h2>JJM E-learning</h2>
+
+                <span>Campus virtual</span>
+
+            </div>
+
+        </div>
+
+        <!-- IDENTIFICACION DEL INSTRUCTOR -->
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-avatar">
+
+                <i class="fa-solid fa-user-tie"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="sidebar-user-information">
+
+                <strong th:text="${nombreCompleto}">
+                    Nombre del instructor
+                </strong>
+
+                <span>Instructor</span>
+
+            </div>
+
+        </div>
+
+        <!-- NAVEGACION -->
+
+        <nav class="sidebar-navigation"
+             aria-label="Menú del instructor">
+
+            <span class="navigation-title">
+                ESPACIO DE TRABAJO
+            </span>
+
+            <a th:href="@{/instructor/panel}"
+               class="sidebar-link active"
+               aria-current="page">
+
+                <i class="fa-solid fa-table-columns"
+                   aria-hidden="true"></i>
+
+                <span>Panel principal</span>
+
+            </a>
+
+            <a href="#misCursos"
+               class="sidebar-link">
+
+                <i class="fa-solid fa-book-open"
+                   aria-hidden="true"></i>
+
+                <span>Mis cursos</span>
+
+            </a>
+
+            <!-- CONTENIDO EDUCATIVO HABILITADO -->
+
+            <a href="#misCursos"
+               class="sidebar-link">
+
+                <i class="fa-solid fa-folder-open"
+                   aria-hidden="true"></i>
+
+                <span>Contenido educativo</span>
+
+            </a>
+
+            <button type="button"
+                    class="sidebar-link"
+                    disabled>
+
+                <i class="fa-solid fa-users"
+                   aria-hidden="true"></i>
+
+                <span>Estudiantes</span>
+
+            </button>
+
+            <span class="navigation-title">
+                CLASES Y CONFERENCIAS
+            </span>
+
+            <button type="button"
+                    class="sidebar-link"
+                    disabled>
+
+                <i class="fa-solid fa-video"
+                   aria-hidden="true"></i>
+
+                <span>Salas en vivo</span>
+
+            </button>
+
+            <button type="button"
+                    class="sidebar-link"
+                    disabled>
+
+                <i class="fa-solid fa-film"
+                   aria-hidden="true"></i>
+
+                <span>Grabaciones</span>
+
+            </button>
+
+            <span class="navigation-title">
+                MI CUENTA
+            </span>
+
+            <button type="button"
+                    class="sidebar-link"
+                    disabled>
+
+                <i class="fa-solid fa-user-gear"
+                   aria-hidden="true"></i>
+
+                <span>Mi perfil</span>
+
+            </button>
+
+            <a th:href="@{/}"
+               class="sidebar-link">
+
+                <i class="fa-solid fa-house"
+                   aria-hidden="true"></i>
+
+                <span>Ir al sitio principal</span>
+
+            </a>
+
+        </nav>
+
+        <!-- CERRAR SESION -->
+
+        <div class="sidebar-footer">
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="logout-button">
+
+                    <i class="fa-solid fa-right-from-bracket"
+                       aria-hidden="true"></i>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- ====================================== -->
+    <!-- CONTENIDO PRINCIPAL                     -->
+    <!-- ====================================== -->
+
+    <div class="instructor-layout">
+
+        <!-- ENCABEZADO SUPERIOR -->
+
+        <header class="instructor-header">
+
+            <div class="header-left">
+
+                <button type="button"
+                        id="menuToggle"
+                        class="menu-toggle"
+                        aria-label="Abrir menú"
+                        aria-controls="instructorSidebar"
+                        aria-expanded="false"
+                        hidden>
+
+                    <i class="fa-solid fa-bars"
+                       aria-hidden="true"></i>
+
+                </button>
+
+                <div class="header-breadcrumb">
+
+                    <span>Instructor</span>
+
+                    <i class="fa-solid fa-chevron-right"
+                       aria-hidden="true"></i>
+
+                    <strong>Inicio</strong>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <button type="button"
+                        class="notification-button"
+                        aria-label="Notificaciones"
+                        disabled>
+
+                    <i class="fa-regular fa-bell"
+                       aria-hidden="true"></i>
+
+                </button>
+
+                <div class="header-profile">
+
+                    <div class="header-avatar">
+
+                        <i class="fa-solid fa-user"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="header-profile-information">
+
+                        <strong th:text="${nombreCompleto}">
+                            Instructor
+                        </strong>
+
+                        <span>Instructor</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- CONTENIDO DEL PANEL -->
+
+        <main class="instructor-main">
+
+            <!-- ================================== -->
+            <!-- TITULO DEL PANEL                    -->
+            <!-- ================================== -->
+
+            <section class="page-heading">
+
+                <div>
+
+                    <h1>Panel del instructor</h1>
+
+                    <p>
+                        Administra tus cursos y contenido educativo.
+                    </p>
+
+                </div>
+
+                <span class="role-badge">
+
+                    <i class="fa-solid fa-chalkboard-user"
+                       aria-hidden="true"></i>
+
+                    Instructor
+
+                </span>
+
+            </section>
+
+            <!-- ================================== -->
+            <!-- TARJETA DE BIENVENIDA               -->
+            <!-- ================================== -->
+
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-label">
+                        JJM E-LEARNING
+                    </span>
+
+                    <h2>
+                        ¡Bienvenido,
+                        <span th:text="${nombreCompleto}">
+                            Instructor
+                        </span>!
+                    </h2>
+
+                    <p>
+                        Comparte tus conocimientos, administra
+                        tus cursos y crea nuevas experiencias
+                        de aprendizaje para tus estudiantes.
+                    </p>
+
+                    <a href="#misCursos"
+                       class="welcome-button">
+
+                        <i class="fa-solid fa-book-open"
+                           aria-hidden="true"></i>
+
+                        Ver mis cursos
+
+                    </a>
+
+                </div>
+
+                <div class="welcome-decoration"
+                     aria-hidden="true">
+
+                    <i class="fa-solid fa-chalkboard-user"></i>
+
+                </div>
+
+            </section>
+
+            <!-- ================================== -->
+            <!-- ESTADISTICAS GENERALES              -->
+            <!-- ================================== -->
+
+            <section class="statistics-grid"
+                     aria-label="Estadísticas del instructor">
+
+                <!-- CURSOS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-icon stat-icon-blue">
+
+                        <i class="fa-solid fa-book-open"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="stat-information">
+
+                        <span>Cursos asignados</span>
+
+                        <strong th:text="${totalCursos}">
+                            0
+                        </strong>
+
+                        <small>Cursos activos</small>
+
+                    </div>
+
+                </article>
+
+                <!-- MODULOS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-icon stat-icon-cyan">
+
+                        <i class="fa-solid fa-layer-group"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="stat-information">
+
+                        <span>Módulos disponibles</span>
+
+                        <strong th:text="${totalModulos}">
+                            0
+                        </strong>
+
+                        <small>Módulos de tus cursos</small>
+
+                    </div>
+
+                </article>
+
+                <!-- LECCIONES -->
+
+                <article class="stat-card">
+
+                    <div class="stat-icon stat-icon-green">
+
+                        <i class="fa-solid fa-file-lines"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="stat-information">
+
+                        <span>Lecciones publicadas</span>
+
+                        <strong th:text="${totalLecciones}">
+                            0
+                        </strong>
+
+                        <small>Contenido educativo</small>
+
+                    </div>
+
+                </article>
+
+                <!-- VIDEOS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-icon stat-icon-purple">
+
+                        <i class="fa-solid fa-circle-play"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="stat-information">
+
+                        <span>Videos publicados</span>
+
+                        <strong th:text="${totalVideos}">
+                            0
+                        </strong>
+
+                        <small>Material audiovisual</small>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ================================== -->
+            <!-- CURSOS ASIGNADOS                    -->
+            <!-- ================================== -->
+
+            <section class="assigned-courses"
+                     id="misCursos">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Mis cursos asignados</h2>
+
+                        <p>
+                            Consulta y administra el contenido
+                            de tus cursos.
+                        </p>
+
+                    </div>
+
+                    <span class="courses-counter"
+                          th:text="${totalCursos + ' cursos'}">
+                        0 cursos
+                    </span>
+
+                </div>
+
+                <!-- SIN CURSOS ASIGNADOS -->
+
+                <div class="empty-courses"
+                     th:if="${#lists.isEmpty(cursos)}">
+
+                    <div class="empty-icon">
+
+                        <i class="fa-solid fa-book-open"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h3>Todavía no tienes cursos asignados</h3>
+
+                    <p>
+                        Cuando un administrador te asigne
+                        un curso, aparecerá automáticamente
+                        en esta sección.
+                    </p>
+
+                </div>
+
+                <!-- LISTADO DE CURSOS -->
+
+                <div class="instructor-courses-grid"
+                     th:unless="${#lists.isEmpty(cursos)}">
+
+                    <article class="instructor-course-card"
+                             th:each="curso : ${cursos}">
+
+                        <!-- IMAGEN DEL CURSO -->
+
+                        <div class="course-image-container">
+
+                            <img th:if="${curso.imagen != null and !#strings.isEmpty(curso.imagen)}"
+                                 th:src="@{${curso.imagen}}"
+                                 th:alt="${curso.nombre}"
+                                 class="instructor-course-image"
+                                 loading="lazy">
+
+                            <div class="course-image-placeholder"
+                                 th:if="${curso.imagen == null or #strings.isEmpty(curso.imagen)}">
+
+                                <i class="fa-solid fa-book-open"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <span class="course-status">
+
+                                <i class="fa-solid fa-circle-check"
+                                   aria-hidden="true"></i>
+
+                                Activo
+
+                            </span>
+
+                        </div>
+
+                        <!-- INFORMACION DEL CURSO -->
+
+                        <div class="course-card-content">
+
+                            <span class="course-category"
+                                  th:text="${curso.categoria}">
+                                Categoría
+                            </span>
+
+                            <h3 th:text="${curso.nombre}">
+                                Nombre del curso
+                            </h3>
+
+                            <p class="course-description"
+                               th:text="${curso.descripcion}">
+                                Descripción del curso.
+                            </p>
+
+                            <!-- DURACION Y MODULOS -->
+
+                            <div class="course-metadata">
+
+                                <span>
+
+                                    <i class="fa-regular fa-clock"
+                                       aria-hidden="true"></i>
+
+                                    <span th:text="${curso.horas + ' horas'}">
+                                        0 horas
+                                    </span>
+
+                                </span>
+
+                                <span>
+
+                                    <i class="fa-solid fa-layer-group"
+                                       aria-hidden="true"></i>
+
+                                    <span th:text="${curso.totalModulos + ' módulos'}">
+                                        0 módulos
+                                    </span>
+
+                                </span>
+
+                            </div>
+
+                            <!-- ESTADISTICAS DEL CURSO -->
+
+                            <div class="course-statistics">
+
+                                <div>
+
+                                    <i class="fa-solid fa-file-lines"
+                                       aria-hidden="true"></i>
+
+                                    <strong th:text="${curso.totalLecciones}">
+                                        0
+                                    </strong>
+
+                                    <span>Lecciones</span>
+
+                                </div>
+
+                                <div>
+
+                                    <i class="fa-solid fa-video"
+                                       aria-hidden="true"></i>
+
+                                    <strong th:text="${curso.totalVideos}">
+                                        0
+                                    </strong>
+
+                                    <span>Videos</span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- ================================== -->
+                            <!-- GESTION DEL CURSO HABILITADA        -->
+                            <!-- ================================== -->
+
+                            <a th:href="@{/instructor/cursos/{id}/gestionar(id=${curso.idCurso})}"
+                               class="manage-course-button"
+                               th:attr="data-curso-id=${curso.idCurso}"
+                               style="text-decoration: none;">
+
+                                <i class="fa-solid fa-gear"
+                                   aria-hidden="true"></i>
+
+                                Gestionar contenido
+
+                                <i class="fa-solid fa-arrow-right"
+                                   aria-hidden="true"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ================================== -->
+            <!-- HERRAMIENTAS DEL INSTRUCTOR         -->
+            <!-- ================================== -->
+
+            <section class="instructor-tools">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Herramientas del instructor</h2>
+
+                        <p>
+                            Recursos para gestionar tus actividades
+                            de enseñanza.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="tools-grid">
+
+                    <!-- PUBLICAR VIDEOS HABILITADO -->
+
+                    <article class="tool-card">
+
+                        <div class="tool-icon">
+
+                            <i class="fa-solid fa-cloud-arrow-up"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Publicar videos</h3>
+
+                        <p>
+                            Carga videos educativos para
+                            los módulos de tus cursos.
+                        </p>
+
+                        <a href="#misCursos"
+                           class="tool-button"
+                           style="text-decoration: none;">
+
+                            Publicar videos
+
+                        </a>
+
+                    </article>
+
+                    <!-- MATERIAL EDUCATIVO -->
+
+                    <article class="tool-card">
+
+                        <div class="tool-icon">
+
+                            <i class="fa-solid fa-file-pdf"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Material educativo</h3>
+
+                        <p>
+                            Comparte documentos PDF y recursos
+                            complementarios.
+                        </p>
+
+                        <button type="button"
+                                class="tool-button"
+                                disabled>
+
+                            Próximamente
+
+                        </button>
+
+                    </article>
+
+                    <!-- CONFERENCIAS -->
+
+                    <article class="tool-card">
+
+                        <div class="tool-icon">
+
+                            <i class="fa-solid fa-video"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Conferencias en vivo</h3>
+
+                        <p>
+                            Organiza sesiones virtuales
+                            con tus estudiantes.
+                        </p>
+
+                        <button type="button"
+                                class="tool-button"
+                                disabled>
+
+                            Próximamente
+
+                        </button>
+
+                    </article>
+
+                    <!-- PROGRESO DE ESTUDIANTES -->
+
+                    <article class="tool-card">
+
+                        <div class="tool-icon">
+
+                            <i class="fa-solid fa-chart-line"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Progreso de estudiantes</h3>
+
+                        <p>
+                            Consulta el avance académico
+                            de tus estudiantes.
+                        </p>
+
+                        <button type="button"
+                                class="tool-button"
+                                disabled>
+
+                            Próximamente
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ====================================== -->
+        <!-- PIE DE PAGINA                           -->
+        <!-- ====================================== -->
+
+        <footer class="instructor-footer">
+
+            <p>
+                &copy;
+                <span th:text="${#temporals.year(#temporals.createNow())}">
+                    2026
+                </span>
+                JJM Tecnologías Innovadoras.
+                Todos los derechos reservados.
+            </p>
+
+            <span>JJM E-learning | Campus virtual</span>
+
+        </footer>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- NAVEGACION MOVIL                        -->
+    <!-- ====================================== -->
+
+    <nav class="mobile-navigation"
+         aria-label="Navegación móvil"
+         hidden>
+
+        <a th:href="@{/instructor/panel}"
+           class="mobile-nav-link active"
+           aria-current="page">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            <span>Inicio</span>
+
+        </a>
+
+        <a href="#misCursos"
+           class="mobile-nav-link">
+
+            <i class="fa-solid fa-book-open"
+               aria-hidden="true"></i>
+
+            <span>Cursos</span>
+
+        </a>
+
+        <!-- CONTENIDO MOVIL HABILITADO -->
+
+        <a href="#misCursos"
+           class="mobile-nav-link">
+
+            <i class="fa-solid fa-folder-open"
+               aria-hidden="true"></i>
+
+            <span>Contenido</span>
+
+        </a>
+
+        <button type="button"
+                class="mobile-nav-link"
+                disabled>
+
+            <i class="fa-solid fa-user"
+               aria-hidden="true"></i>
+
+            <span>Perfil</span>
+
+        </button>
+
+    </nav>
+
+    <!-- ====================================== -->
+    <!-- JAVASCRIPT DEL INSTRUCTOR               -->
+    <!-- ====================================== -->
+
+    <script th:src="@{/js/instructor.js}"
+            defer></script>
+
+</body>
+
+</html>

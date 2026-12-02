@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf"
+          th:content="${_csrf.token}">
+
+    <meta name="_csrf_header"
+          th:content="${_csrf.headerName}">
+
+    <title>Gestión del examen final | JJM E-learning</title>
+
+    <style>
+
+        :root {
+            --primario: #1D4ED8;
+            --secundario: #0F172A;
+            --terciario: #0284C7;
+            --gris: #64748B;
+            --borde: #CBD5E1;
+            --fondo: #F1F5F9;
+            --blanco: #FFFFFF;
+            --verde: #16A34A;
+            --rojo: #DC2626;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: var(--fondo);
+            font-family: Arial, sans-serif;
+            color: var(--secundario);
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .tarjeta {
+            background: var(--blanco);
+            padding: 28px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.06);
+        }
+
+        h1 {
+            color: var(--primario);
+            margin-top: 0;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .descripcion {
+            color: var(--gris);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            font: inherit;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 2px solid #BFDBFE;
+            border-color: var(--primario);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .dato {
+            background: #EFF6FF;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .dato strong {
+            display: block;
+            color: var(--primario);
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 18px;
+            border-radius: 8px;
+            background: var(--primario);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        button:hover:not(:disabled) {
+            filter: brightness(.9);
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .secundario {
+            background: var(--secundario);
+        }
+
+        .verde {
+            background: var(--verde);
+        }
+
+        .rojo {
+            background: var(--rojo);
+        }
+
+        .gris {
+            background: var(--gris);
+        }
+
+        .estado {
+            display: inline-block;
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .estado.publicada {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .modulo {
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .modulo-encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .modulo-contador {
+            font-weight: bold;
+            color: var(--primario);
+            white-space: nowrap;
+        }
+
+        .barra {
+            height: 10px;
+            border-radius: 20px;
+            background: #E2E8F0;
+            overflow: hidden;
+        }
+
+        .barra-avance {
+            height: 100%;
+            background: var(--primario);
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        .barra-avance.completa {
+            background: var(--verde);
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .opcion input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: var(--verde);
+        }
+
+        .opcion input[type="text"] {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .letra {
+            font-weight: bold;
+            color: var(--primario);
+        }
+
+        .pregunta {
+            padding: 18px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pregunta h3 {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .pregunta small {
+            color: var(--gris);
+        }
+
+        .mensaje {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 18px 0;
+            background: #EFF6FF;
+            color: #1E40AF;
+            overflow-wrap: anywhere;
+        }
+
+        .mensaje.error {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .mensaje.exito {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .vacio {
+            text-align: center;
+            color: var(--gris);
+            padding: 25px;
+            background: #F8FAFC;
+            border-radius: 10px;
+        }
+
+        .detalle-opcion {
+            padding: 10px;
+            margin: 8px 0;
+            background: #F1F5F9;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .detalle-opcion.correcta {
+            background: #DCFCE7;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+        }
+
+        pre {
+            background: var(--secundario);
+            color: #E2E8F0;
+            padding: 20px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 100px;
+            font-size: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .tarjeta {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            .datos {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .botones button {
+                flex: 1 1 100%;
+            }
+
+            .opcion {
+                padding: 8px;
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="contenedor">
+
+    <!-- ====================================== -->
+    <!-- INFORMACION DEL EXAMEN -->
+    <!-- ====================================== -->
+
+    <section class="tarjeta">
+
+        <h1>Gestión del examen final</h1>
+
+        <p class="descripcion">
+            Curso: Desarrollo Web Full Stack
+        </p>
+
+        <span id="estadoExamen" class="estado">
+            CONSULTANDO
+        </span>
+
+        <div class="datos">
+
+            <div class="dato">
+                <strong id="contadorPreguntas">0/30</strong>
+                Preguntas
+            </div>
+
+            <div class="dato">
+                <strong id="contadorModulos">0/5</strong>
+                Módulos completos
+            </div>
+
+            <div class="dato">
+                <strong id="porcentajeAvance">0%</strong>
+                Avance
+            </div>
+
+            <div class="dato">
+                <strong>80</strong>
+                Calificación mínima
+            </div>
+
+            <div class="dato">
+                <strong>3</strong>
+                Intentos
+            </div>
+
+        </div>
+
+        <form id="formulario">
+
+            <label for="titulo">Título</label>
+
+            <input
+                type="text"
+                id="titulo"
+                maxlength="200"
+                required
+                value="Examen final de Desarrollo Web Full Stack">
+
+            <label for="descripcion">Descripción</label>
+
+            <textarea id="descripcion">Evaluación final de los conocimientos adquiridos durante los cinco módulos del curso Desarrollo Web Full Stack.</textarea>
+
+            <label for="instrucciones">Instrucciones</label>
+
+            <textarea id="instrucciones">Lee cuidadosamente cada pregunta y selecciona una respuesta. El examen contiene 30 preguntas distribuidas en cinco módulos. La calificación mínima es de 80 puntos sobre 100.</textarea>
+
+            <div class="botones">
+
+                <button type="submit"
+                        id="btnCrear"
+                        disabled>
+                    Crear examen final
+                </button>
+
+                <button type="button"
+                        class="secundario"
+                        id="btnConsultar">
+                    Consultar examen
+                </button>
+
+                <button type="button"
+                        class="secundario"
+                        id="btnResumen">
+                    Consultar resumen
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <div id="mensaje"
+         class="mensaje"
+         role="status"
+         aria-live="polite">
+
+        Consultando información del examen...
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- DISTRIBUCION DE PREGUNTAS -->
+    <!-- ====================================== -->
+
+    <section class="tarjeta">
+
+        <h2>Distribución de preguntas</h2>
+
+        <p class="descripcion">
+            Cada módulo debe contener exactamente
+            seis preguntas.
+        </p>
+
+        <div id="listaModulos"></div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- REGISTRO Y EDICION DE PREGUNTAS -->
+    <!-- ====================================== -->
+
+    <section class="tarjeta"
+             id="seccionFormulario">
+
+        <h2 id="tituloFormulario">
+            Registrar pregunta
+        </h2>
+
+        <form id="formularioPregunta">
+
+            <fieldset id="camposPregunta" disabled>
+
+                <label for="modulo">
+                    Módulo correspondiente
+                </label>
+
+                <select id="modulo" required>
+
+                    <option value="">
+                        Selecciona un módulo
+                    </option>
+
+                </select>
+
+                <label for="orden">
+                    Orden de la pregunta
+                </label>
+
+                <input
+                    type="number"
+                    id="orden"
+                    min="1"
+                    max="30"
+                    required>
+
+                <label for="enunciado">
+                    Enunciado de la pregunta
+                </label>
+
+                <textarea
+                    id="enunciado"
+                    required
+                    placeholder="Escribe la pregunta..."></textarea>
+
+                <p>
+                    <strong>Opciones de respuesta</strong>
+                </p>
+
+                <p class="descripcion">
+                    Marca el círculo correspondiente
+                    a la respuesta correcta.
+                </p>
+
+                <div class="opcion">
+
+                    <input
+                        type="radio"
+                        name="correcta"
+                        value="1"
+                        aria-label="Opción A correcta"
+                        required>
+
+                    <span class="letra">A</span>
+
+                    <input
+                        type="text"
+                        id="opcion1"
+                        aria-label="Opción A"
+                        placeholder="Opción A"
+                        required>
+
+                </div>
+
+                <div class="opcion">
+
+                    <input
+                        type="radio"
+                        name="correcta"
+                        value="2"
+                        aria-label="Opción B correcta"
+                        required>
+
+                    <span class="letra">B</span>
+
+                    <input
+                        type="text"
+                        id="opcion2"
+                        aria-label="Opción B"
+                        placeholder="Opción B"
+                        required>
+
+                </div>
+
+                <div class="opcion">
+
+                    <input
+                        type="radio"
+                        name="correcta"
+                        value="3"
+                        aria-label="Opción C correcta"
+                        required>
+
+                    <span class="letra">C</span>
+
+                    <input
+                        type="text"
+                        id="opcion3"
+                        aria-label="Opción C"
+                        placeholder="Opción C"
+                        required>
+
+                </div>
+
+                <div class="opcion">
+
+                    <input
+                        type="radio"
+                        name="correcta"
+                        value="4"
+                        aria-label="Opción D correcta"
+                        required>
+
+                    <span class="letra">D</span>
+
+                    <input
+                        type="text"
+                        id="opcion4"
+                        aria-label="Opción D"
+                        placeholder="Opción D"
+                        required>
+
+                </div>
+
+                <div class="botones">
+
+                    <button type="submit"
+                            id="btnGuardarPregunta">
+                        Guardar pregunta
+                    </button>
+
+                    <button type="button"
+                            class="gris"
+                            id="btnCancelarEdicion"
+                            hidden>
+                        Cancelar edición
+                    </button>
+
+                </div>
+
+            </fieldset>
+
+        </form>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PREGUNTAS REGISTRADAS -->
+    <!-- ====================================== -->
+
+    <section class="tarjeta">
+
+        <h2>Preguntas registradas</h2>
+
+        <label for="filtroModulo">
+            Filtrar por módulo
+        </label>
+
+        <select id="filtroModulo">
+
+            <option value="">
+                Todos los módulos
+            </option>
+
+        </select>
+
+        <div class="botones">
+
+            <button type="button"
+                    class="secundario"
+                    id="btnActualizarPreguntas">
+
+                Actualizar preguntas
+
+            </button>
+
+        </div>
+
+        <br>
+
+        <div id="listaPreguntas">
+
+            <div class="vacio">
+                No hay preguntas registradas.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- DETALLE DE PREGUNTA -->
+    <!-- ====================================== -->
+
+    <section class="tarjeta"
+             id="seccionDetalle"
+             hidden>
+
+        <h2>Detalle de la pregunta</h2>
+
+        <div id="detallePregunta"></div>
+
+        <div class="botones">
+
+            <button type="button"
+                    class="gris"
+                    id="btnCerrarDetalle">
+
+                Cerrar detalle
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PUBLICACION -->
+    <!-- ====================================== -->
+
+    <section class="tarjeta">
+
+        <h2>Publicación del examen final</h2>
+
+        <p id="mensajePublicacion"
+           class="descripcion">
+
+            Debes completar las 30 preguntas
+            antes de publicar el examen.
+
+        </p>
+
+        <button type="button"
+                class="verde"
+                id="btnPublicar"
+                disabled>
+
+            Publicar examen final
+
+        </button>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- RESPUESTA DEL SERVIDOR -->
+    <!-- ====================================== -->
+
+    <section class="tarjeta">
+
+        <h2>Respuesta del servidor</h2>
+
+        <pre id="resultado"
+             aria-live="polite">Esperando solicitud...</pre>
+
+    </section>
+
+</main>
+
+<script>
+
+    // ==========================================
+    // CONFIGURACION
+    // ==========================================
+
+    const idCurso = 1;
+
+    const ruta =
+        `/instructor/evaluaciones/cursos/${idCurso}/final`;
+
+    const rutaPreguntas =
+        ruta + "/preguntas";
+
+    const csrfToken = document
+        .querySelector('meta[name="_csrf"]')
+        .content;
+
+    const csrfHeader = document
+        .querySelector('meta[name="_csrf_header"]')
+        .content;
+
+    const $ = id => document.getElementById(id);
+
+    let examen = null;
+
+    let resumen = null;
+
+    let preguntas = [];
+
+    let modulos = [];
+
+    let idPreguntaEdicion = null;
+
+    let ocupado = false;
+
+    // ==========================================
+    // MENSAJES
+    // ==========================================
+
+    function mostrarMensaje(texto, tipo = "") {
+
+        $("mensaje").textContent = texto;
+
+        $("mensaje").className =
+            "mensaje" + (tipo ? " " + tipo : "");
+
+    }
+
+    // ==========================================
+    // SOLICITUDES AL SERVIDOR
+    // ==========================================
+
+    async function ejecutarSolicitud(
+        url,
+        metodo = "GET",
+        datos = null
+    ) {
+
+        $("resultado").textContent =
+            "Procesando solicitud...";
+
+        const headers = {
+            "Accept": "application/json"
+        };
+
+        const configuracion = {
+
+            method: metodo,
+
+            headers: headers,
+
+            credentials: "same-origin",
+
+            cache: "no-store"
+
+        };
+
+        if (metodo !== "GET") {
+
+            headers[csrfHeader] = csrfToken;
+
+        }
+
+        if (datos !== null) {
+
+            headers["Content-Type"] =
+                "application/json";
+
+            configuracion.body =
+                JSON.stringify(datos);
+
+        }
+
+        const respuesta =
+            await fetch(url, configuracion);
+
+        const contenido =
+            await respuesta.text();
+
+        let json;
+
+        try {
+
+            json = JSON.parse(contenido);
+
+        } catch {
+
+            $("resultado").textContent =
+                `HTTP ${respuesta.status}\n\n` +
+                contenido;
+
+            throw new Error(
+                "El servidor no devolvió JSON. " +
+                "Verifica tu sesión."
+            );
+
+        }
+
+        $("resultado").textContent =
+            `HTTP ${respuesta.status}\n\n` +
+            JSON.stringify(json, null, 4);
+
+        if (!respuesta.ok || json.exito === false) {
+
+            const error = new Error(
+                json.mensaje ||
+                "No fue posible realizar la solicitud."
+            );
+
+            error.codigo = respuesta.status;
+
+            throw error;
+
+        }
+
+        return json;
+
+    }
+
+    // ==========================================
+    // CONTROL DE OPERACIONES
+    // ==========================================
+
+    async function ejecutarOperacion(operacion) {
+
+        if (ocupado) {
+            return;
+        }
+
+        ocupado = true;
+
+        actualizarControles();
+
+        try {
+
+            await operacion();
+
+        } catch (error) {
+
+            mostrarMensaje(
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+            ocupado = false;
+
+            actualizarControles();
+
+        }
+
+    }
+
+    function esBorrador() {
+
+        return examen !== null &&
+            examen.estado === "BORRADOR";
+
+    }
+
+    function actualizarControles() {
+
+        const modulo = modulos.find(
+            m => Number(m.idModulo) ===
+                Number($("modulo").value)
+        );
+
+        const moduloLleno =
+            modulo &&
+            Number(modulo.totalPreguntas) >= 6;
+
+        $("btnCrear").disabled =
+            ocupado || examen !== null;
+
+        $("btnConsultar").disabled = ocupado;
+
+        $("btnResumen").disabled =
+            ocupado || examen === null;
+
+        $("btnActualizarPreguntas").disabled =
+            ocupado || examen === null;
+
+        $("camposPregunta").disabled =
+            ocupado || !esBorrador() ||
+            resumen === null;
+
+        $("btnGuardarPregunta").disabled =
+            ocupado ||
+            !esBorrador() ||
+            !modulo ||
+            (
+                idPreguntaEdicion === null &&
+                moduloLleno
+            );
+
+        $("btnPublicar").disabled =
+            ocupado ||
+            !esBorrador() ||
+            !resumen ||
+            resumen.preguntasCompletas !== true ||
+            resumen.distribucionCompleta !== true;
+
+        document
+            .querySelectorAll(".accion-pregunta")
+            .forEach(boton => {
+
+                boton.disabled =
+                    ocupado ||
+                    (
+                        boton.dataset.edicion === "true" &&
+                        !esBorrador()
+                    );
+
+            });
+
+    }
+
+    // ==========================================
+    // CONSULTAR EXAMEN
+    // ==========================================
+
+    async function consultarExamen() {
+
+        examen = await ejecutarSolicitud(ruta);
+
+        $("titulo").value =
+            examen.titulo || "";
+
+        $("descripcion").value =
+            examen.descripcion || "";
+
+        $("instrucciones").value =
+            examen.instrucciones || "";
+
+        $("estadoExamen").textContent =
+            examen.estado;
+
+        $("estadoExamen").className =
+            examen.estado === "PUBLICADA"
+                ? "estado publicada"
+                : "estado";
+
+        $("titulo").readOnly = true;
+
+        $("descripcion").readOnly = true;
+
+        $("instrucciones").readOnly = true;
+
+    }
+
+    // ==========================================
+    // CONSULTAR RESUMEN
+    // ==========================================
+
+    async function consultarResumen() {
+
+        resumen = await ejecutarSolicitud(
+            ruta + "/resumen"
+        );
+
+        modulos = resumen.modulos || [];
+
+        const total =
+            Number(resumen.totalPreguntas || 0);
+
+        const requeridas =
+            Number(resumen.preguntasRequeridas || 30);
+
+        const completos = modulos.filter(
+            modulo => modulo.completo === true
+        ).length;
+
+        $("contadorPreguntas").textContent =
+            `${total}/${requeridas}`;
+
+        $("contadorModulos").textContent =
+            `${completos}/${modulos.length}`;
+
+        $("porcentajeAvance").textContent =
+            Math.round(total * 100 / requeridas) + "%";
+
+        renderizarModulos();
+
+        cargarSelectores();
+
+        if (resumen.estado === "PUBLICADA") {
+
+            $("mensajePublicacion").textContent =
+                "El examen final ya está publicado.";
+
+        } else if (
+            resumen.preguntasCompletas &&
+            resumen.distribucionCompleta
+        ) {
+
+            $("mensajePublicacion").textContent =
+                "La distribución está completa. " +
+                "El servidor verificará los requisitos " +
+                "antes de publicar.";
+
+        } else {
+
+            $("mensajePublicacion").textContent =
+                `Faltan ${resumen.preguntasFaltantes} ` +
+                "preguntas para completar el examen.";
+
+        }
+
+    }
+
+    // ==========================================
+    // MOSTRAR MODULOS
+    // ==========================================
+
+    function renderizarModulos() {
+
+        const contenedor = $("listaModulos");
+
+        contenedor.replaceChildren();
+
+        modulos.forEach(modulo => {
+
+            const tarjeta =
+                document.createElement("div");
+
+            tarjeta.className = "modulo";
+
+            const encabezado =
+                document.createElement("div");
+
+            encabezado.className =
+                "modulo-encabezado";
+
+            const nombre =
+                document.createElement("strong");
+
+            nombre.textContent =
+                `${modulo.orden}. ${modulo.nombreModulo}`;
+
+            const contador =
+                document.createElement("span");
+
+            contador.className =
+                "modulo-contador";
+
+            contador.textContent =
+                `${modulo.totalPreguntas}/6`;
+
+            encabezado.append(nombre, contador);
+
+            const barra =
+                document.createElement("div");
+
+            barra.className = "barra";
+
+            const avance =
+                document.createElement("div");
+
+            avance.className =
+                modulo.completo
+                    ? "barra-avance completa"
+                    : "barra-avance";
+
+            avance.style.width =
+                Math.min(
+                    100,
+                    Number(modulo.totalPreguntas) * 100 / 6
+                ) + "%";
+
+            barra.append(avance);
+
+            tarjeta.append(encabezado, barra);
+
+            contenedor.append(tarjeta);
+
+        });
+
+    }
+
+    // ==========================================
+    // SELECTORES DE MODULOS
+    // ==========================================
+
+    function cargarSelectores() {
+
+        const seleccionado = $("modulo").value;
+
+        const filtro = $("filtroModulo").value;
+
+        $("modulo").replaceChildren(
+            new Option("Selecciona un módulo", "")
+        );
+
+        $("filtroModulo").replaceChildren(
+            new Option("Todos los módulos", "")
+        );
+
+        modulos.forEach(modulo => {
+
+            const texto =
+                `${modulo.orden}. ${modulo.nombreModulo}` +
+                ` (${modulo.totalPreguntas}/6)`;
+
+            $("modulo").add(
+                new Option(texto, modulo.idModulo)
+            );
+
+            $("filtroModulo").add(
+                new Option(
+                    modulo.nombreModulo,
+                    modulo.idModulo
+                )
+            );
+
+        });
+
+        $("modulo").value = seleccionado;
+
+        $("filtroModulo").value = filtro;
+
+    }
+
+    // ==========================================
+    // CONSULTAR PREGUNTAS
+    // ==========================================
+
+    async function consultarPreguntas() {
+
+        const datos =
+            await ejecutarSolicitud(rutaPreguntas);
+
+        preguntas = datos.preguntas || [];
+
+        renderizarPreguntas();
+
+    }
+
+    function obtenerNombreModulo(idModulo) {
+
+        const modulo = modulos.find(
+            m => Number(m.idModulo) ===
+                Number(idModulo)
+        );
+
+        return modulo
+            ? modulo.nombreModulo
+            : "Módulo " + idModulo;
+
+    }
+
+    // ==========================================
+    // MOSTRAR PREGUNTAS
+    // ==========================================
+
+    function renderizarPreguntas() {
+
+        const contenedor = $("listaPreguntas");
+
+        contenedor.replaceChildren();
+
+        const filtro = $("filtroModulo").value;
+
+        const visibles = preguntas.filter(
+            pregunta =>
+                !filtro ||
+                String(pregunta.idModulo) === filtro
+        );
+
+        if (visibles.length === 0) {
+
+            const vacio =
+                document.createElement("div");
+
+            vacio.className = "vacio";
+
+            vacio.textContent =
+                "No hay preguntas registradas.";
+
+            contenedor.append(vacio);
+
+            return;
+
+        }
+
+        visibles.sort(
+            (a, b) => a.orden - b.orden
+        );
+
+        visibles.forEach(pregunta => {
+
+            const tarjeta =
+                document.createElement("article");
+
+            tarjeta.className = "pregunta";
+
+            const modulo =
+                document.createElement("small");
+
+            modulo.textContent =
+                obtenerNombreModulo(pregunta.idModulo);
+
+            const titulo =
+                document.createElement("h3");
+
+            titulo.textContent =
+                `${pregunta.orden}. ${pregunta.enunciado}`;
+
+            const botones =
+                document.createElement("div");
+
+            botones.className = "botones";
+
+            const consultar = crearBoton(
+                "Consultar",
+                "secundario",
+                () => consultarDetalle(
+                    pregunta.idPregunta
+                )
+            );
+
+            const editar = crearBoton(
+                "Editar",
+                "",
+                () => iniciarEdicion(
+                    pregunta.idPregunta
+                ),
+                true
+            );
+
+            const eliminar = crearBoton(
+                "Eliminar",
+                "rojo",
+                () => eliminarPregunta(
+                    pregunta.idPregunta
+                ),
+                true
+            );
+
+            botones.append(
+                consultar,
+                editar,
+                eliminar
+            );
+
+            tarjeta.append(
+                modulo,
+                titulo,
+                botones
+            );
+
+            contenedor.append(tarjeta);
+
+        });
+
+        actualizarControles();
+
+    }
+
+    function crearBoton(
+        texto,
+        clase,
+        accion,
+        requiereBorrador = false
+    ) {
+
+        const boton =
+            document.createElement("button");
+
+        boton.type = "button";
+
+        boton.textContent = texto;
+
+        boton.className =
+            clase + " accion-pregunta";
+
+        boton.dataset.edicion =
+            String(requiereBorrador);
+
+        boton.addEventListener(
+            "click",
+            () => ejecutarOperacion(accion)
+        );
+
+        return boton;
+
+    }
+
+    // ==========================================
+    // SUGERIR ORDEN DISPONIBLE
+    // ==========================================
+
+    function sugerirOrden() {
+
+        if (idPreguntaEdicion !== null) {
+            return;
+        }
+
+        const ocupados = new Set(
+            preguntas.map(p => Number(p.orden))
+        );
+
+        for (let orden = 1; orden <= 30; orden++) {
+
+            if (!ocupados.has(orden)) {
+
+                $("orden").value = orden;
+
+                return;
+
+            }
+
+        }
+
+        $("orden").value = "";
+
+    }
+
+    // ==========================================
+    // LIMPIAR FORMULARIO
+    // ==========================================
+
+    function limpiarFormulario() {
+
+        const modulo = $("modulo").value;
+
+        idPreguntaEdicion = null;
+
+        $("formularioPregunta").reset();
+
+        $("modulo").value = modulo;
+
+        $("tituloFormulario").textContent =
+            "Registrar pregunta";
+
+        $("btnGuardarPregunta").textContent =
+            "Guardar pregunta";
+
+        $("btnCancelarEdicion").hidden = true;
+
+        sugerirOrden();
+
+        actualizarControles();
+
+    }
+
+    // ==========================================
+    // OBTENER DATOS DE PREGUNTA
+    // ==========================================
+
+    function obtenerDatosPregunta() {
+
+        const correcta = document.querySelector(
+            'input[name="correcta"]:checked'
+        );
+
+        if (!correcta) {
+
+            throw new Error(
+                "Selecciona la respuesta correcta."
+            );
+
+        }
+
+        const opciones = [1, 2, 3, 4].map(
+            numero => $("opcion" + numero)
+                .value.trim()
+        );
+
+        if (opciones.some(opcion => !opcion)) {
+
+            throw new Error(
+                "Debes completar las cuatro opciones."
+            );
+
+        }
+
+        if (
+            new Set(
+                opciones.map(
+                    opcion => opcion.toLowerCase()
+                )
+            ).size !== 4
+        ) {
+
+            throw new Error(
+                "Las cuatro opciones deben ser diferentes."
+            );
+
+        }
+
+        const enunciado =
+            $("enunciado").value.trim();
+
+        const idModulo =
+            Number($("modulo").value);
+
+        const orden =
+            Number($("orden").value);
+
+        if (!enunciado || idModulo <= 0) {
+
+            throw new Error(
+                "Completa el módulo y el enunciado."
+            );
+
+        }
+
+        if (
+            !Number.isInteger(orden) ||
+            orden < 1 ||
+            orden > 30
+        ) {
+
+            throw new Error(
+                "El orden debe estar entre 1 y 30."
+            );
+
+        }
+
+        return {
+
+            idModulo: idModulo,
+
+            enunciado: enunciado,
+
+            orden: orden,
+
+            opciones: opciones,
+
+            opcionCorrecta: Number(correcta.value)
+
+        };
+
+    }
+
+    // ==========================================
+    // REGISTRAR O EDITAR PREGUNTA
+    // ==========================================
+
+    async function guardarPregunta() {
+
+        if (!esBorrador()) {
+
+            throw new Error(
+                "El examen no se encuentra en borrador."
+            );
+
+        }
+
+        const datos = obtenerDatosPregunta();
+
+        const editando =
+            idPreguntaEdicion !== null;
+
+        const url = editando
+            ? rutaPreguntas +
+                `/${idPreguntaEdicion}/editar`
+            : rutaPreguntas;
+
+        const respuesta =
+            await ejecutarSolicitud(
+                url,
+                "POST",
+                datos
+            );
+
+        limpiarFormulario();
+
+        mostrarMensaje(
+            respuesta.mensaje,
+            "exito"
+        );
+
+        await actualizarContenido();
+
+        sugerirOrden();
+
+    }
+
+    // ==========================================
+    // CONSULTAR DETALLE
+    // ==========================================
+
+    async function consultarDetalle(idPregunta) {
+
+        const datos =
+            await ejecutarSolicitud(
+                rutaPreguntas + `/${idPregunta}`
+            );
+
+        const contenedor = $("detallePregunta");
+
+        contenedor.replaceChildren();
+
+        const titulo =
+            document.createElement("h3");
+
+        titulo.textContent =
+            datos.pregunta.enunciado;
+
+        contenedor.append(titulo);
+
+        const opciones = [...datos.opciones].sort(
+            (a, b) => a.orden - b.orden
+        );
+
+        opciones.forEach((opcion, indice) => {
+
+            const elemento =
+                document.createElement("div");
+
+            elemento.className =
+                opcion.esCorrecta
+                    ? "detalle-opcion correcta"
+                    : "detalle-opcion";
+
+            elemento.textContent =
+                `${String.fromCharCode(65 + indice)}. ` +
+                opcion.texto +
+                (
+                    opcion.esCorrecta
+                        ? " — Respuesta correcta"
+                        : ""
+                );
+
+            contenedor.append(elemento);
+
+        });
+
+        $("seccionDetalle").hidden = false;
+
+        $("seccionDetalle").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    // ==========================================
+    // CARGAR PREGUNTA PARA EDICION
+    // ==========================================
+
+    async function iniciarEdicion(idPregunta) {
+
+        if (!esBorrador()) {
+            return;
+        }
+
+        const datos =
+            await ejecutarSolicitud(
+                rutaPreguntas + `/${idPregunta}`
+            );
+
+        const pregunta = datos.pregunta;
+
+        const opciones = [...datos.opciones].sort(
+            (a, b) => a.orden - b.orden
+        );
+
+        if (opciones.length !== 4) {
+
+            throw new Error(
+                "La pregunta no tiene cuatro opciones."
+            );
+
+        }
+
+        idPreguntaEdicion = pregunta.idPregunta;
+
+        $("modulo").value = pregunta.idModulo;
+
+        $("orden").value = pregunta.orden;
+
+        $("enunciado").value = pregunta.enunciado;
+
+        document
+            .querySelectorAll('input[name="correcta"]')
+            .forEach(radio => {
+
+                radio.checked = false;
+
+            });
+
+        opciones.forEach((opcion, indice) => {
+
+            const numero = indice + 1;
+
+            $("opcion" + numero).value =
+                opcion.texto;
+
+            if (opcion.esCorrecta === true) {
+
+                document.querySelector(
+                    `input[name="correcta"][value="${numero}"]`
+                ).checked = true;
+
+            }
+
+        });
+
+        $("tituloFormulario").textContent =
+            "Editar pregunta";
+
+        $("btnGuardarPregunta").textContent =
+            "Guardar modificaciones";
+
+        $("btnCancelarEdicion").hidden = false;
+
+        $("seccionFormulario").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    // ==========================================
+    // ELIMINAR PREGUNTA
+    // ==========================================
+
+    async function eliminarPregunta(idPregunta) {
+
+        if (!esBorrador()) {
+            return;
+        }
+
+        const confirmado = window.confirm(
+            "¿Deseas eliminar esta pregunta " +
+            "y sus opciones de respuesta?"
+        );
+
+        if (!confirmado) {
+            return;
+        }
+
+        const respuesta =
+            await ejecutarSolicitud(
+                rutaPreguntas + `/${idPregunta}`,
+                "DELETE"
+            );
+
+        if (
+            Number(idPreguntaEdicion) ===
+            Number(idPregunta)
+        ) {
+
+            limpiarFormulario();
+
+        }
+
+        $("seccionDetalle").hidden = true;
+
+        mostrarMensaje(
+            respuesta.mensaje,
+            "exito"
+        );
+
+        await actualizarContenido();
+
+        sugerirOrden();
+
+    }
+
+    // ==========================================
+    // PUBLICAR EXAMEN
+    // ==========================================
+
+    async function publicarExamen() {
+
+        await consultarResumen();
+
+        if (
+            !esBorrador() ||
+            !resumen.preguntasCompletas ||
+            !resumen.distribucionCompleta
+        ) {
+
+            throw new Error(
+                "El examen todavía no cumple " +
+                "con los requisitos de publicación."
+            );
+
+        }
+
+        const confirmado = window.confirm(
+            "¿Deseas publicar el examen final? " +
+            "Las preguntas dejarán de estar disponibles " +
+            "para edición desde esta interfaz."
+        );
+
+        if (!confirmado) {
+            return;
+        }
+
+        const respuesta =
+            await ejecutarSolicitud(
+                ruta + "/publicar",
+                "POST"
+            );
+
+        await consultarExamen();
+
+        await actualizarContenido();
+
+        mostrarMensaje(
+            respuesta.mensaje,
+            "exito"
+        );
+
+    }
+
+    // ==========================================
+    // ACTUALIZAR INFORMACION
+    // ==========================================
+
+    async function actualizarContenido() {
+
+        resumen = null;
+
+        actualizarControles();
+
+        await consultarResumen();
+
+        await consultarPreguntas();
+
+        actualizarControles();
+
+    }
+
+    // ==========================================
+    // CREAR EXAMEN FINAL
+    // ==========================================
+
+    $("formulario").addEventListener(
+        "submit",
+        evento => {
+
+            evento.preventDefault();
+
+            ejecutarOperacion(async () => {
+
+                if (examen !== null) {
+                    return;
+                }
+
+                const datos = {
+
+                    titulo:
+                        $("titulo").value.trim(),
+
+                    descripcion:
+                        $("descripcion").value.trim(),
+
+                    instrucciones:
+                        $("instrucciones").value.trim()
+
+                };
+
+                const respuesta =
+                    await ejecutarSolicitud(
+                        ruta,
+                        "POST",
+                        datos
+                    );
+
+                examen = respuesta;
+
+                await consultarExamen();
+
+                await actualizarContenido();
+
+                mostrarMensaje(
+                    respuesta.mensaje,
+                    "exito"
+                );
+
+            });
+
+        }
+    );
+
+    // ==========================================
+    // EVENTOS
+    // ==========================================
+
+    $("btnConsultar").addEventListener(
+        "click",
+        () => ejecutarOperacion(async () => {
+
+            await consultarExamen();
+
+            mostrarMensaje(
+                "Examen consultado correctamente.",
+                "exito"
+            );
+
+        })
+    );
+
+    $("btnResumen").addEventListener(
+        "click",
+        () => ejecutarOperacion(consultarResumen)
+    );
+
+    $("formularioPregunta").addEventListener(
+        "submit",
+        evento => {
+
+            evento.preventDefault();
+
+            ejecutarOperacion(guardarPregunta);
+
+        }
+    );
+
+    $("modulo").addEventListener(
+        "change",
+        () => {
+
+            sugerirOrden();
+
+            actualizarControles();
+
+        }
+    );
+
+    $("filtroModulo").addEventListener(
+        "change",
+        renderizarPreguntas
+    );
+
+    $("btnActualizarPreguntas").addEventListener(
+        "click",
+        () => ejecutarOperacion(actualizarContenido)
+    );
+
+    $("btnCancelarEdicion").addEventListener(
+        "click",
+        limpiarFormulario
+    );
+
+    $("btnCerrarDetalle").addEventListener(
+        "click",
+        () => {
+
+            $("seccionDetalle").hidden = true;
+
+        }
+    );
+
+    $("btnPublicar").addEventListener(
+        "click",
+        () => ejecutarOperacion(publicarExamen)
+    );
+
+    // ==========================================
+    // INICIALIZAR PAGINA
+    // ==========================================
+
+    async function inicializar() {
+
+        await ejecutarOperacion(async () => {
+
+            try {
+
+                await consultarExamen();
+
+            } catch (error) {
+
+                if (error.codigo === 404) {
+
+                    examen = null;
+
+                    $("estadoExamen").textContent =
+                        "SIN EXAMEN";
+
+                    mostrarMensaje(
+                        "Todavía no existe un examen final."
+                    );
+
+                    return;
+
+                }
+
+                throw error;
+
+            }
+
+            await actualizarContenido();
+
+            sugerirOrden();
+
+            mostrarMensaje(
+                "Examen final cargado correctamente.",
+                "exito"
+            );
+
+        });
+
+    }
+
+    inicializar();
+
+</script>
+
+</body>
+
+</html>

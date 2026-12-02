@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi aprendizaje | JJM Tecnologías</title>
+
+    <link rel="icon"
+          th:href="@{/img/logo1.jpeg}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/aprendizaje.css}">
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         ENCABEZADO
+    ======================================= -->
+
+    <header class="aprendizaje-header">
+
+        <div class="aprendizaje-nav">
+
+            <a class="marca" th:href="@{/}">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="Logo JJM Tecnologías">
+
+                <div>
+
+                    <strong>JJM TECNOLOGÍAS</strong>
+
+                    <span>CAMPUS VIRTUAL</span>
+
+                </div>
+
+            </a>
+
+            <div class="acciones-nav">
+
+                <a class="btn"
+                   th:href="@{/#catalogo}">
+
+                    Explorar cursos
+
+                </a>
+
+                <form th:action="@{/logout}"
+                      method="post">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Cerrar sesión
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ======================================
+         CONTENIDO PRINCIPAL
+    ======================================= -->
+
+    <main class="aprendizaje-contenedor">
+
+        <!-- ==================================
+             BIENVENIDA
+        =================================== -->
+
+        <section class="aprendizaje-bienvenida">
+
+            <span class="etiqueta">
+
+                CAMPUS VIRTUAL JJM
+
+            </span>
+
+            <h1>Mi aprendizaje</h1>
+
+            <h2 th:text="${'Bienvenido, ' + nombreCompleto}">
+            </h2>
+
+            <p>
+                Consulta tus cursos adquiridos y continúa
+                desarrollando tus habilidades profesionales.
+            </p>
+
+        </section>
+
+        <!-- ==================================
+             ESTADISTICAS DEL ESTUDIANTE
+        =================================== -->
+
+        <section class="estadisticas-grid">
+
+            <article class="estadistica-card">
+
+                <span>Cursos adquiridos</span>
+
+                <strong th:text="${totalCursos}">
+                    0
+                </strong>
+
+            </article>
+
+            <article class="estadistica-card">
+
+                <span>Cursos activos</span>
+
+                <strong th:text="${cursosActivos}">
+                    0
+                </strong>
+
+            </article>
+
+            <article class="estadistica-card">
+
+                <span>Cursos completados</span>
+
+                <strong th:text="${cursosCompletados}">
+                    0
+                </strong>
+
+            </article>
+
+        </section>
+
+        <!-- ==================================
+             PROGRESO ACADEMICO GENERAL
+        =================================== -->
+
+        <section class="progreso-general-card"
+                 th:unless="${#lists.isEmpty(inscripciones)}">
+
+            <div class="progreso-general-encabezado">
+
+                <div class="progreso-general-titulo">
+
+                    <span class="progreso-general-etiqueta">
+
+                        SEGUIMIENTO ACADÉMICO
+
+                    </span>
+
+                    <h2>Mi progreso general</h2>
+
+                    <p>
+                        Consulta tu avance en los cursos
+                        disponibles de tu cuenta.
+                    </p>
+
+                </div>
+
+                <div class="progreso-general-porcentaje">
+
+                    <strong th:text="${progresoGeneral + '%'}">
+
+                        0%
+
+                    </strong>
+
+                    <span>Completado</span>
+
+                </div>
+
+            </div>
+
+            <!-- BARRA DE PROGRESO GENERAL -->
+
+            <div class="progreso-general-barra-contenedor">
+
+                <progress class="progreso-general-barra"
+
+                          max="100"
+
+                          th:value="${progresoGeneral}"
+
+                          aria-label="Progreso académico general">
+
+                    0%
+
+                </progress>
+
+            </div>
+
+            <!-- ESTADISTICAS ACADEMICAS -->
+
+            <div class="progreso-general-estadisticas">
+
+                <!-- TOTAL DE MODULOS -->
+
+                <article class="progreso-general-estadistica
+                                progreso-total">
+
+                    <span>Total de módulos</span>
+
+                    <strong th:text="${totalModulosAcademicos}">
+
+                        0
+
+                    </strong>
+
+                </article>
+
+                <!-- MODULOS COMPLETADOS -->
+
+                <article class="progreso-general-estadistica
+                                progreso-completados">
+
+                    <span>Módulos completados</span>
+
+                    <strong th:text="${totalModulosCompletados}">
+
+                        0
+
+                    </strong>
+
+                </article>
+
+                <!-- MODULOS PENDIENTES -->
+
+                <article class="progreso-general-estadistica
+                                progreso-pendientes">
+
+                    <span>Módulos pendientes</span>
+
+                    <strong th:text="${totalModulosPendientes}">
+
+                        0
+
+                    </strong>
+
+                </article>
+
+            </div>
+
+            <!-- CURSOS CON MODULOS FINALIZADOS -->
+
+            <div class="progreso-general-finalizados"
+                 th:if="${cursosConModulosFinalizados > 0}">
+
+                <span class="progreso-finalizado-icono">
+
+                    &#10003;
+
+                </span>
+
+                <div>
+
+                    <strong>
+
+                        Contenido académico finalizado
+
+                    </strong>
+
+                    <p>
+
+                        Has completado todos los módulos de
+
+                        <strong th:text="${cursosConModulosFinalizados}">
+                            0
+                        </strong>
+
+                        curso(s).
+
+                    </p>
+
+                    <small>
+                        La finalización de los módulos no
+                        sustituye las evaluaciones ni los
+                        requisitos de certificación.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             MIS CURSOS
+        =================================== -->
+
+        <section class="mis-cursos">
+
+            <div class="mis-cursos-encabezado">
+
+                <h2>Mis cursos</h2>
+
+                <p>
+                    Aquí encontrarás los cursos
+                    disponibles en tu cuenta.
+                </p>
+
+            </div>
+
+            <!-- ==================================
+                 ESTUDIANTE SIN CURSOS
+            =================================== -->
+
+            <div class="sin-cursos"
+                 th:if="${#lists.isEmpty(inscripciones)}">
+
+                <div class="sin-cursos-icono">
+
+                    &#128218;
+
+                </div>
+
+                <h3>Todavía no tienes cursos</h3>
+
+                <p>
+                    Explora nuestro catálogo y adquiere
+                    tu primer curso profesional.
+                </p>
+
+                <a class="btn btn-primary"
+                   th:href="@{/#catalogo}">
+
+                    Explorar catálogo
+
+                </a>
+
+            </div>
+
+            <!-- ==================================
+                 LISTADO DE CURSOS ADQUIRIDOS
+            =================================== -->
+
+            <div class="aprendizaje-grid"
+                 th:unless="${#lists.isEmpty(inscripciones)}">
+
+                <article class="aprendizaje-card"
+
+                         th:each="inscripcion : ${inscripciones}"
+
+                         th:with="progreso=${progresosCursos[inscripcion.curso.idCurso]}">
+
+                    <!-- IMAGEN DEL CURSO -->
+
+                    <div class="aprendizaje-imagen">
+
+                        <img th:src="@{${inscripcion.curso.imagen}}"
+
+                             th:alt="${inscripcion.curso.nombre}"
+
+                             loading="lazy">
+
+                    </div>
+
+                    <!-- INFORMACION DEL CURSO -->
+
+                    <div class="aprendizaje-card-contenido">
+
+                        <span class="curso-categoria"
+                              th:text="${inscripcion.curso.categoria}">
+                        </span>
+
+                        <h3 th:text="${inscripcion.curso.nombre}">
+                        </h3>
+
+                        <p th:text="${inscripcion.curso.descripcion}">
+                        </p>
+
+                        <!-- CARACTERISTICAS DEL CURSO -->
+
+                        <div class="curso-informacion">
+
+                            <span th:if="${progreso != null}"
+
+                                  th:text="${progreso.totalModulos() + ' módulos'}">
+
+                                0 módulos
+
+                            </span>
+
+                            <span th:text="${inscripcion.curso.horas + ' horas'}">
+                            </span>
+
+                            <span th:text="${inscripcion.curso.nivel}">
+                            </span>
+
+                        </div>
+
+                        <!-- ==================================
+                             ESTADO DE LA INSCRIPCION
+                        =================================== -->
+
+                        <span class="estado-curso"
+
+                              th:if="${inscripcion.curso.activo == true}"
+
+                              th:classappend="${inscripcion.estado.name() == 'COMPLETADA' ? 'estado-completado' : 'estado-activo'}"
+
+                              th:text="${inscripcion.estado.name() == 'COMPLETADA' ? 'Curso completado' : 'Inscripción activa'}">
+
+                        </span>
+
+                        <!-- CURSO NO DISPONIBLE -->
+
+                        <span class="estado-curso estado-no-disponible"
+
+                              th:unless="${inscripcion.curso.activo == true}">
+
+                            Curso no disponible
+
+                        </span>
+
+                        <!-- ==================================
+                             PROGRESO INDIVIDUAL DEL CURSO
+                        =================================== -->
+
+                        <div class="progreso-curso"
+
+                             th:if="${progreso != null}">
+
+                            <!-- ENCABEZADO DEL PROGRESO -->
+
+                            <div class="progreso-encabezado">
+
+                                <span>
+
+                                    Progreso de aprendizaje
+
+                                </span>
+
+                                <strong class="progreso-curso-porcentaje"
+
+                                        th:text="${progreso.porcentaje() + '%'}">
+
+                                    0%
+
+                                </strong>
+
+                            </div>
+
+                            <!-- BARRA DE PROGRESO -->
+
+                            <div class="progreso-curso-barra-contenedor">
+
+                                <progress class="progreso-curso-barra"
+
+                                          max="100"
+
+                                          th:value="${progreso.porcentaje()}"
+
+                                          th:attr="aria-label=${'Progreso de ' + inscripcion.curso.nombre}">
+
+                                    0%
+
+                                </progress>
+
+                            </div>
+
+                            <!-- MODULOS COMPLETADOS -->
+
+                            <div class="progreso-curso-detalle">
+
+                                <span th:text="${progreso.totalCompletados() + ' de ' + progreso.totalModulos() + ' módulos completados'}">
+
+                                    0 de 0 módulos completados
+
+                                </span>
+
+                            </div>
+
+                            <!-- MODULOS PENDIENTES -->
+
+                            <div class="progreso-curso-pendientes"
+
+                                 th:unless="${progreso.todosCompletados()}">
+
+                                <span th:text="${progreso.totalPendientes() + ' módulos pendientes'}">
+
+                                    0 módulos pendientes
+
+                                </span>
+
+                            </div>
+
+                            <!-- TODOS LOS MODULOS FINALIZADOS -->
+
+                            <div class="progreso-curso-finalizado"
+
+                                 th:if="${progreso.todosCompletados()}">
+
+                                <span>
+
+                                    &#10003;
+
+                                </span>
+
+                                <strong>
+
+                                    Todos los módulos completados
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ==================================
+                             PROGRESO NO DISPONIBLE
+                        =================================== -->
+
+                        <div class="progreso-curso"
+
+                             th:if="${progreso == null}">
+
+                            <div class="progreso-encabezado">
+
+                                <span>
+
+                                    Progreso de aprendizaje
+
+                                </span>
+
+                            </div>
+
+                            <p class="progreso-pendiente">
+
+                                El seguimiento de este curso
+                                no está disponible actualmente.
+
+                            </p>
+
+                        </div>
+
+                        <!-- ==================================
+                             ACCESO AL CONTENIDO EDUCATIVO
+                        =================================== -->
+
+                        <a class="btn btn-primary btn-curso"
+
+                           th:if="${inscripcion.curso.activo == true and progreso != null}"
+
+                           th:href="@{/estudiante/aprendizaje/{idCurso}(idCurso=${inscripcion.curso.idCurso})}"
+
+                           th:text="${inscripcion.estado.name() == 'COMPLETADA' or progreso.todosCompletados() ? 'Revisar curso' : (progreso.totalCompletados() > 0 ? 'Continuar aprendizaje' : 'Comenzar curso')}">
+
+                            Comenzar curso
+
+                        </a>
+
+                        <!-- ACCESO NO DISPONIBLE -->
+
+                        <button class="btn btn-curso btn-curso-deshabilitado"
+
+                                th:if="${inscripcion.curso.activo != true or progreso == null}"
+
+                                type="button"
+
+                                disabled>
+
+                            Curso no disponible
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- ==================================
+                     EXPLORAR MAS CURSOS
+                =================================== -->
+
+                <article class="explorar-card">
+
+                    <div class="sin-cursos-icono">
+
+                        &#127891;
+
+                    </div>
+
+                    <h3>Amplía tus conocimientos</h3>
+
+                    <p>
+                        Descubre nuevos cursos y continúa
+                        creciendo profesionalmente.
+                    </p>
+
+                    <a class="btn btn-primary"
+                       th:href="@{/#catalogo}">
+
+                        Explorar catálogo
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ======================================
+         PIE DE PAGINA
+    ======================================= -->
+
+    <footer class="aprendizaje-footer">
+
+        <strong>JJM TECNOLOGÍAS</strong>
+
+        <p>INNOVADORAS, S.A. DE C.V.</p>
+
+        <small>
+
+            © 2026 JJM Tecnologías.
+            Todos los derechos reservados.
+
+        </small>
+
+    </footer>
+
+</body>
+
+</html>

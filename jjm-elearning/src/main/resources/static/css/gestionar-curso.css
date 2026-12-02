@@ -1,0 +1,3399 @@
+/* JJM E-LEARNING - GESTION DE CONTENIDO
+   PUBLICACION Y EDICION DE LECCIONES MP4 Y PDF */
+
+:root {
+    --gestion-primary: #1D4ED8;
+    --gestion-primary-hover: #1E40AF;
+    --gestion-secondary: #0F172A;
+    --gestion-tertiary: #0284C7;
+    --gestion-neutral: #64748B;
+    --gestion-background: #F1F5F9;
+    --gestion-white: #FFFFFF;
+    --gestion-border: #E2E8F0;
+    --gestion-text: #334155;
+    --gestion-success: #059669;
+    --gestion-danger: #DC2626;
+    --gestion-pdf: #B91C1C;
+    --gestion-pdf-background: #FEF2F2;
+    --gestion-pdf-border: #FCA5A5;
+    --gestion-font-title: "Hanken Grotesk", sans-serif;
+    --gestion-font-body: "Manrope", sans-serif;
+    --gestion-shadow: 0 4px 18px rgba(15,23,42,.06);
+    --gestion-radius: 16px;
+    --gestion-transition: .25s ease;
+}
+
+/* CONFIGURACION GENERAL */
+
+.gestion-body,
+.gestion-body * {
+    box-sizing: border-box;
+}
+
+.gestion-body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--gestion-background);
+    color: var(--gestion-text);
+    font-family: var(--gestion-font-body);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.gestion-body [hidden] {
+    display: none !important;
+}
+
+.gestion-body h1,
+.gestion-body h2,
+.gestion-body h3,
+.gestion-body h4 {
+    margin: 0;
+    font-family: var(--gestion-font-title);
+    color: var(--gestion-secondary);
+    line-height: 1.25;
+}
+
+.gestion-body p {
+    margin: 0;
+}
+
+.gestion-body a {
+    text-decoration: none;
+}
+
+.gestion-body button,
+.gestion-body input,
+.gestion-body textarea {
+    font-family: inherit;
+}
+
+.gestion-body button {
+    cursor: pointer;
+}
+
+.gestion-body button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.gestion-body :focus-visible {
+    outline: 3px solid #60A5FA;
+    outline-offset: 4px;
+}
+
+/* ENCABEZADO PRINCIPAL */
+
+.gestion-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--gestion-secondary);
+    color: var(--gestion-white);
+    box-shadow: 0 4px 15px rgba(15,23,42,.15);
+}
+
+.gestion-header-container {
+    max-width: 1440px;
+    min-height: 80px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.gestion-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--gestion-white);
+    min-width: 0;
+}
+
+.gestion-brand img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    max-width: 50px;
+    max-height: 50px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: var(--gestion-white);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.gestion-brand div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.gestion-brand strong {
+    font-family: var(--gestion-font-title);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--gestion-white);
+}
+
+.gestion-brand span {
+    font-size: 12px;
+    color: #CBD5E1;
+}
+
+.gestion-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.gestion-header-actions form {
+    margin: 0;
+}
+
+.gestion-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.gestion-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    color: var(--gestion-white);
+    font-size: 18px;
+}
+
+.gestion-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.gestion-user-info strong {
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--gestion-white);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gestion-user-info span {
+    color: #CBD5E1;
+    font-size: 11px;
+}
+
+.gestion-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gestion-white);
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--gestion-transition);
+}
+
+.gestion-logout:hover {
+    background: #DC2626;
+    border-color: #DC2626;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.gestion-main {
+    width: 100%;
+    max-width: 1320px;
+    flex: 1;
+    margin: 0 auto;
+    padding: 30px 32px 55px;
+}
+
+.gestion-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gestion-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gestion-primary);
+}
+
+.gestion-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.gestion-breadcrumb > i {
+    font-size: 10px;
+    color: #94A3B8;
+}
+
+.gestion-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.gestion-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gestion-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.gestion-page-heading h1 {
+    font-size: clamp(28px,4vw,38px);
+    font-weight: 800;
+}
+
+.gestion-page-heading p {
+    margin-top: 8px;
+    color: var(--gestion-neutral);
+    font-size: 14px;
+}
+
+/* BOTONES GENERALES */
+
+.gestion-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 11px 19px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: var(--gestion-transition);
+}
+
+.gestion-btn-primary {
+    background: var(--gestion-primary);
+    color: var(--gestion-white);
+    box-shadow: 0 4px 10px rgba(29,78,216,.15);
+}
+
+.gestion-btn-primary:not(:disabled):hover {
+    background: var(--gestion-primary-hover);
+    transform: translateY(-1px);
+}
+
+.gestion-btn-outline {
+    background: var(--gestion-white);
+    border-color: var(--gestion-border);
+    color: var(--gestion-secondary);
+}
+
+.gestion-btn-outline:not(:disabled):hover {
+    border-color: var(--gestion-primary);
+    color: var(--gestion-primary);
+    background: #EFF6FF;
+}
+
+/* BANNER DEL CURSO */
+
+.gestion-course-banner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+    margin-bottom: 26px;
+    background: linear-gradient(
+        120deg,
+        #0F172A 0%,
+        #1D4ED8 70%,
+        #0284C7 100%
+    );
+    border-radius: 20px;
+    color: var(--gestion-white);
+    box-shadow: 0 10px 28px rgba(29,78,216,.15);
+}
+
+.gestion-course-image {
+    width: 230px;
+    height: 165px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 14px;
+}
+
+.gestion-course-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gestion-course-image > i {
+    font-size: 60px;
+    color: var(--gestion-white);
+}
+
+.gestion-course-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.gestion-course-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 30px;
+    color: #DBEAFE;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gestion-course-information h2 {
+    color: var(--gestion-white);
+    font-size: clamp(24px,3vw,32px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.gestion-course-information p {
+    margin-top: 10px;
+    color: #E2E8F0;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.gestion-course-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 20px;
+}
+
+.gestion-course-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #DBEAFE;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ESTADISTICAS */
+
+.gestion-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.gestion-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    min-width: 0;
+    background: var(--gestion-white);
+    border: 1px solid var(--gestion-border);
+    border-radius: var(--gestion-radius);
+    box-shadow: var(--gestion-shadow);
+}
+
+.gestion-stat-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.gestion-stat-icon.stat-blue {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.gestion-stat-icon.stat-purple {
+    background: #EDE9FE;
+    color: #7C3AED;
+}
+
+.gestion-stat-icon.stat-green {
+    background: #D1FAE5;
+    color: #059669;
+}
+
+.gestion-stat-icon.stat-red {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.gestion-stat-card > div:last-child {
+    min-width: 0;
+}
+
+.gestion-stat-card span {
+    display: block;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.gestion-stat-card strong {
+    display: block;
+    color: var(--gestion-secondary);
+    font-family: var(--gestion-font-title);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+/* SECCION DE CONTENIDO */
+
+.gestion-content {
+    padding: 28px;
+    background: var(--gestion-white);
+    border: 1px solid var(--gestion-border);
+    border-radius: 20px;
+    box-shadow: var(--gestion-shadow);
+}
+
+.gestion-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.gestion-section-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.gestion-section-heading p {
+    margin-top: 7px;
+    color: var(--gestion-neutral);
+    font-size: 13px;
+}
+
+/* MODULOS DESPLEGABLES */
+
+.gestion-module-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.gestion-module {
+    overflow: hidden;
+    border: 1px solid var(--gestion-border);
+    border-radius: 14px;
+    background: var(--gestion-white);
+    transition: border-color var(--gestion-transition);
+}
+
+.gestion-module[open] {
+    border-color: #BFDBFE;
+}
+
+.gestion-module-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    list-style: none;
+    cursor: pointer;
+    background: #F8FAFC;
+    transition: var(--gestion-transition);
+}
+
+.gestion-module-header::-webkit-details-marker {
+    display: none;
+}
+
+.gestion-module-header::marker {
+    content: "";
+}
+
+.gestion-module-header:hover {
+    background: #EFF6FF;
+}
+
+.gestion-module-header:focus-visible {
+    outline-offset: -4px;
+}
+
+.gestion-module-number {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #DBEAFE;
+    color: var(--gestion-primary);
+    border-radius: 11px;
+    font-family: var(--gestion-font-title);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.gestion-module[open] .gestion-module-number {
+    background: var(--gestion-primary);
+    color: var(--gestion-white);
+}
+
+.gestion-module-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.gestion-module-title h3 {
+    font-size: 18px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.gestion-module-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 6px;
+}
+
+.gestion-module-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gestion-module-chevron {
+    flex-shrink: 0;
+    color: var(--gestion-neutral);
+    font-size: 14px;
+    transition: transform var(--gestion-transition);
+}
+
+.gestion-module[open] .gestion-module-chevron {
+    transform: rotate(180deg);
+    color: var(--gestion-primary);
+}
+
+.gestion-module-body {
+    padding: 24px;
+    border-top: 1px solid var(--gestion-border);
+}
+
+.gestion-module-description {
+    color: var(--gestion-text);
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.gestion-module-description:empty {
+    display: none;
+}
+
+.gestion-module-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 22px;
+}
+
+.gestion-module-stats > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: #F1F5F9;
+    border-radius: 8px;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gestion-module-stats > span:first-child i {
+    color: var(--gestion-primary);
+}
+
+.gestion-module-stats > span:last-child i {
+    color: var(--gestion-danger);
+}
+
+/* MODULOS SIN LECCIONES */
+
+.gestion-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 34px 20px;
+    text-align: center;
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 13px;
+}
+
+.gestion-empty-icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    background: #DBEAFE;
+    color: var(--gestion-primary);
+    border-radius: 50%;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.gestion-empty h4 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.gestion-empty p {
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    max-width: 420px;
+}
+
+.gestion-module-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* LECCIONES PUBLICADAS */
+
+.gestion-lesson-list,
+.gestion-lessons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gestion-lesson {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid var(--gestion-border);
+    border-radius: 12px;
+    background: var(--gestion-white);
+    transition: var(--gestion-transition);
+}
+
+.gestion-lesson:hover {
+    border-color: #BFDBFE;
+    background: #F8FAFC;
+}
+
+.gestion-lesson-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #DBEAFE;
+    color: var(--gestion-primary);
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.gestion-lesson-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.gestion-lesson-information h4 {
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.gestion-lesson-information p {
+    margin-top: 5px;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.gestion-lesson-meta,
+.gestion-lesson-badges,
+.gestion-lesson-resources {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.gestion-lesson-order {
+    color: var(--gestion-neutral);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gestion-resource-badge,
+.gestion-lesson-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #ECFDF5;
+    color: #047857;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gestion-resource-badge.video,
+.gestion-lesson-badge.video,
+.gestion-resource-badge.resource-video {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.gestion-resource-badge.pdf,
+.gestion-lesson-badge.pdf,
+.gestion-resource-badge.resource-pdf {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.gestion-lesson-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.gestion-icon-btn,
+.gestion-icon-button,
+.gestion-lesson-actions button {
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--gestion-border);
+    border-radius: 9px;
+    background: var(--gestion-white);
+    color: var(--gestion-neutral);
+    font-size: 14px;
+    transition: var(--gestion-transition);
+}
+
+.gestion-icon-btn:not(:disabled):hover,
+.gestion-icon-button:not(:disabled):hover,
+.gestion-lesson-actions button:not(:disabled):hover {
+    border-color: var(--gestion-primary);
+    color: var(--gestion-primary);
+    background: #EFF6FF;
+}
+
+.gestion-lesson-actions .gestion-delete:not(:disabled):hover {
+    border-color: #FCA5A5;
+    color: var(--gestion-danger);
+    background: #FEF2F2;
+}
+
+/* BOTON EDITAR LECCION */
+
+.gestion-lesson-actions .gestion-edit {
+    width: 42px;
+    height: 42px;
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: var(--gestion-primary);
+}
+
+.gestion-lesson-actions .gestion-edit:not(:disabled):hover {
+    background: var(--gestion-primary);
+    border-color: var(--gestion-primary);
+    color: var(--gestion-white);
+    transform: translateY(-2px);
+}
+
+.gestion-lesson-actions .gestion-edit:disabled {
+    background: #F1F5F9;
+    border-color: #E2E8F0;
+    color: #94A3B8;
+}
+
+/* MENSAJES GENERALES */
+
+.gestion-message,
+#gestionMensaje {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    background: #EFF6FF;
+    color: var(--gestion-primary);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.gestion-message.success,
+.gestion-message.exito,
+#gestionMensaje.success,
+#gestionMensaje.exito {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #047857;
+}
+
+.gestion-message.error,
+#gestionMensaje.error {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+/* MODALES DE PUBLICACION Y EDICION */
+
+.gestion-modal,
+#modalLeccion,
+#modalEditarLeccion {
+    position: fixed;
+    inset: 0;
+    width: min(780px,calc(100% - 32px));
+    max-width: 780px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    height: auto;
+    padding: 0;
+    margin: auto;
+    border: none;
+    border-radius: 20px;
+    background: var(--gestion-white);
+    color: var(--gestion-text);
+    box-shadow: 0 25px 80px rgba(15,23,42,.35);
+    overflow: hidden;
+}
+
+#modalLeccion:not([open]),
+#modalEditarLeccion:not([open]) {
+    display: none;
+}
+
+#modalLeccion[open],
+#modalEditarLeccion[open] {
+    display: flex;
+    flex-direction: column;
+    animation: gestion-modal-entrada .2s ease;
+}
+
+.gestion-modal::backdrop,
+#modalLeccion::backdrop,
+#modalEditarLeccion::backdrop {
+    background: rgba(15,23,42,.65);
+    backdrop-filter: blur(3px);
+}
+
+.gestion-modal-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow: hidden;
+}
+
+#modalLeccion > .gestion-modal-container,
+#modalEditarLeccion > .gestion-modal-container {
+    flex: 1 1 auto;
+}
+
+.gestion-modal-header {
+    position: static;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 18px;
+    padding: 22px 28px;
+    background: var(--gestion-white);
+    border-bottom: 1px solid var(--gestion-border);
+}
+
+.gestion-modal-header h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.gestion-modal-header p {
+    margin-top: 7px;
+    color: var(--gestion-neutral);
+    font-size: 13px;
+}
+
+.gestion-modal-close,
+#btnCerrarModal,
+#btnCerrarModalEdicion {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 9px;
+    background: #F1F5F9;
+    color: var(--gestion-neutral);
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--gestion-transition);
+}
+
+#btnCerrarModal:not(:disabled):hover,
+#btnCerrarModalEdicion:not(:disabled):hover {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+/* FORMULARIOS */
+
+#formNuevaLeccion,
+#formEditarLeccion {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* DESPLAZAMIENTO INTERNO */
+
+#modalLeccion .gestion-modal-body,
+#modalEditarLeccion .gestion-modal-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    gap: 18px;
+    padding: 24px 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.gestion-modal-body > * {
+    flex-shrink: 0;
+}
+
+.gestion-modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.gestion-modal-body::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+.gestion-modal-body::-webkit-scrollbar-thumb {
+    background: #94A3B8;
+    border-radius: 10px;
+}
+
+/* CAMPOS DE LOS FORMULARIOS */
+
+.gestion-form-group {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.gestion-form-group label {
+    color: var(--gestion-secondary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.gestion-form-group input:not([type="file"]):not([type="checkbox"]),
+.gestion-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    background: var(--gestion-white);
+    color: var(--gestion-secondary);
+    font-size: 14px;
+    transition: var(--gestion-transition);
+}
+
+.gestion-form-group input:not([type="file"]):not([type="checkbox"]) {
+    min-height: 46px;
+}
+
+.gestion-form-group textarea {
+    min-height: 100px;
+    max-height: 250px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.gestion-form-group input:focus,
+.gestion-form-group textarea:focus {
+    border-color: var(--gestion-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(29,78,216,.12);
+}
+
+.gestion-form-group input[readonly] {
+    background: #F1F5F9;
+    color: var(--gestion-neutral);
+    cursor: default;
+}
+
+.gestion-form-group input::placeholder,
+.gestion-form-group textarea::placeholder {
+    color: #64748B;
+    opacity: 1;
+}
+
+.gestion-field-help {
+    color: var(--gestion-neutral);
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* CAMPOS ESPECIFICOS DE EDICION */
+
+.gestion-edit-fields,
+#camposEdicion {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    min-inline-size: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+#camposEdicion:disabled {
+    opacity: .65;
+}
+
+#camposEdicion:disabled input,
+#camposEdicion:disabled textarea,
+#camposEdicion:disabled button {
+    cursor: not-allowed;
+}
+
+#nombreModuloEdicion {
+    background: #F1F5F9;
+    color: var(--gestion-neutral);
+    cursor: default;
+}
+
+/* ESTADO DE CONSULTA */
+
+.gestion-edit-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px 16px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    color: var(--gestion-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gestion-edit-loading > i {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.gestion-edit-loading > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* AREAS DE CARGA */
+
+.gestion-upload-area,
+#zonaVideo,
+#zonaDocumento,
+#zonaVideoEdicion,
+#zonaDocumentoEdicion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+    padding: 26px 18px;
+    border: 2px dashed #BFDBFE;
+    border-radius: 13px;
+    background: #F8FAFC;
+    text-align: center;
+    transition: var(--gestion-transition);
+}
+
+.gestion-upload-area > i {
+    color: var(--gestion-primary);
+    font-size: 35px;
+}
+
+.gestion-upload-area strong {
+    color: var(--gestion-secondary);
+    font-size: 14px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.gestion-upload-area > span {
+    color: var(--gestion-neutral);
+    font-size: 12px;
+}
+
+.gestion-upload-area:not(.gestion-upload-disabled):hover,
+.gestion-upload-area.drag-over {
+    border-color: var(--gestion-primary);
+    background: #DBEAFE;
+}
+
+/* CARGA DE VIDEOS MP4 */
+
+#zonaVideo,
+#zonaVideoEdicion {
+    min-height: 170px;
+    background: #EFF6FF;
+    border-color: #93C5FD;
+}
+
+#zonaVideo:hover,
+#zonaVideo.drag-over,
+#zonaVideo:focus-within,
+#zonaVideoEdicion:hover,
+#zonaVideoEdicion.drag-over,
+#zonaVideoEdicion:focus-within {
+    border-color: var(--gestion-primary);
+    background: #DBEAFE;
+}
+
+#zonaVideo > i,
+#zonaVideoEdicion > i {
+    color: var(--gestion-primary);
+    font-size: 35px;
+}
+
+#zonaVideoEdicion strong {
+    color: var(--gestion-primary);
+}
+
+/* CARGA DE DOCUMENTOS PDF */
+
+#zonaDocumento,
+#zonaDocumentoEdicion,
+.gestion-upload-pdf {
+    min-height: 170px;
+    background: var(--gestion-pdf-background);
+    border-color: var(--gestion-pdf-border);
+}
+
+#zonaDocumento > i,
+#zonaDocumentoEdicion > i,
+.gestion-upload-pdf > i {
+    color: var(--gestion-danger);
+    font-size: 35px;
+}
+
+#zonaDocumento:hover,
+#zonaDocumento.drag-over,
+#zonaDocumento:focus-within,
+#zonaDocumentoEdicion:hover,
+#zonaDocumentoEdicion.drag-over,
+#zonaDocumentoEdicion:focus-within {
+    border-color: var(--gestion-danger);
+    background: #FEE2E2;
+}
+
+#zonaDocumento strong,
+#zonaDocumentoEdicion strong {
+    color: var(--gestion-pdf);
+}
+
+#zonaDocumento > span,
+#zonaDocumentoEdicion > span {
+    color: #7F1D1D;
+}
+
+/* SELECTORES DE ARCHIVOS */
+
+.gestion-upload-area input[type="file"] {
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
+    padding: 5px;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#videoLeccion,
+#documentoLeccion,
+#videoLeccionEdicion,
+#documentoLeccionEdicion,
+#zonaVideo #videoLeccion,
+#zonaDocumento #documentoLeccion {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    width: 100%;
+    max-width: 380px;
+    min-width: 0;
+    min-height: 44px;
+    height: auto;
+    padding: 6px;
+    color: #334155;
+    font-size: 13px;
+    cursor: pointer;
+    clip: auto;
+    clip-path: none;
+}
+
+.gestion-upload-area input[type="file"]::file-selector-button,
+#videoLeccion::file-selector-button,
+#videoLeccionEdicion::file-selector-button {
+    padding: 12px 16px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 9px;
+    background: var(--gestion-primary);
+    color: var(--gestion-white);
+    font-family: var(--gestion-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gestion-upload-area input[type="file"]:not(:disabled)::file-selector-button:hover,
+#videoLeccion:not(:disabled)::file-selector-button:hover,
+#videoLeccionEdicion:not(:disabled)::file-selector-button:hover {
+    background: var(--gestion-primary-hover);
+}
+
+#documentoLeccion::file-selector-button,
+#zonaDocumento #documentoLeccion::file-selector-button,
+#documentoLeccionEdicion::file-selector-button {
+    padding: 12px 16px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 9px;
+    background: var(--gestion-pdf);
+    color: var(--gestion-white);
+    font-family: var(--gestion-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#documentoLeccion:not(:disabled)::file-selector-button:hover,
+#zonaDocumento #documentoLeccion:not(:disabled)::file-selector-button:hover,
+#documentoLeccionEdicion:not(:disabled)::file-selector-button:hover {
+    background: #991B1B;
+}
+
+/* SELECTORES DESHABILITADOS */
+
+#zonaVideo #videoLeccion:disabled,
+#zonaDocumento #documentoLeccion:disabled,
+#videoLeccionEdicion:disabled,
+#documentoLeccionEdicion:disabled {
+    opacity: .6 !important;
+    cursor: not-allowed;
+}
+
+#videoLeccion:disabled::file-selector-button,
+#documentoLeccion:disabled::file-selector-button,
+#zonaDocumento #documentoLeccion:disabled::file-selector-button,
+#videoLeccionEdicion:disabled::file-selector-button,
+#documentoLeccionEdicion:disabled::file-selector-button {
+    background: #64748B;
+    cursor: not-allowed;
+}
+
+.gestion-upload-disabled,
+#zonaVideo.gestion-upload-disabled,
+#zonaDocumento.gestion-upload-disabled,
+#zonaVideoEdicion.gestion-upload-disabled,
+#zonaDocumentoEdicion.gestion-upload-disabled {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    opacity: .7;
+}
+
+.gestion-upload-disabled > i {
+    color: var(--gestion-danger);
+}
+
+.gestion-upload-disabled input {
+    cursor: not-allowed !important;
+}
+
+.gestion-upload-disabled input[type="file"]::file-selector-button {
+    background: #64748B;
+    cursor: not-allowed;
+}
+
+/* INFORMACION DE ARCHIVOS SELECCIONADOS */
+
+.gestion-file-information,
+#informacionVideo:not([hidden]),
+#informacionDocumento:not([hidden]),
+#informacionVideoEdicion:not([hidden]),
+#informacionDocumentoEdicion:not([hidden]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 15px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 9px;
+    color: #047857;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#informacionDocumento:not([hidden]),
+#informacionDocumentoEdicion:not([hidden]),
+.gestion-document-information {
+    background: #FFF7F7;
+    border-color: #FECACA;
+    color: var(--gestion-pdf);
+}
+
+.gestion-file-information i {
+    margin-right: 6px;
+}
+
+.gestion-file-information.error,
+#informacionVideo.error:not([hidden]),
+#informacionDocumento.error:not([hidden]),
+#informacionVideoEdicion.error:not([hidden]),
+#informacionDocumentoEdicion.error:not([hidden]) {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+    color: #B91C1C;
+}
+
+/* BOTONES PARA QUITAR ARCHIVOS */
+
+.gestion-remove-document,
+.gestion-remove-selection,
+#btnQuitarDocumento,
+#btnQuitarVideoEdicion,
+#btnQuitarDocumentoEdicion {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    max-width: 100%;
+    padding: 9px 14px;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    background: var(--gestion-white);
+    color: var(--gestion-pdf);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: normal;
+    transition: var(--gestion-transition);
+}
+
+#btnQuitarDocumento:not(:disabled):hover,
+#btnQuitarDocumentoEdicion:not(:disabled):hover {
+    background: #FEE2E2;
+    border-color: #F87171;
+    color: #991B1B;
+}
+
+#btnQuitarVideoEdicion {
+    border-color: #BFDBFE;
+    color: var(--gestion-primary);
+}
+
+#btnQuitarVideoEdicion:not(:disabled):hover {
+    background: #DBEAFE;
+    border-color: var(--gestion-primary);
+}
+
+#btnQuitarDocumento:disabled,
+#btnQuitarVideoEdicion:disabled,
+#btnQuitarDocumentoEdicion:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* RECURSOS ACTUALES DE LA LECCION */
+
+.gestion-current-resource {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--gestion-border);
+    border-radius: 12px;
+}
+
+.gestion-current-resource-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.gestion-current-resource-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.gestion-current-resource-info strong {
+    display: block;
+    color: var(--gestion-secondary);
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.gestion-current-resource-info p {
+    margin-top: 4px;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.gestion-current-check {
+    flex-shrink: 0;
+    color: var(--gestion-success);
+    font-size: 20px;
+}
+
+.gestion-current-video {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+}
+
+.gestion-current-video .gestion-current-resource-icon {
+    background: #DBEAFE;
+    color: var(--gestion-primary);
+}
+
+.gestion-current-video .gestion-current-resource-info strong {
+    color: var(--gestion-primary);
+}
+
+.gestion-current-document {
+    background: #FEF2F2;
+    border-color: #FECACA;
+}
+
+.gestion-current-document .gestion-current-resource-icon {
+    background: #FEE2E2;
+    color: var(--gestion-danger);
+}
+
+.gestion-current-document .gestion-current-resource-info strong {
+    color: var(--gestion-pdf);
+}
+
+/* RECURSOS NO DISPONIBLES */
+
+.gestion-resource-warning,
+.gestion-resource-empty {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.gestion-resource-warning {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #92400E;
+}
+
+.gestion-resource-empty {
+    background: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    color: var(--gestion-neutral);
+}
+
+.gestion-resource-warning > i,
+.gestion-resource-empty > i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: 17px;
+}
+
+/* RETIRAR DOCUMENTO PDF ACTUAL */
+
+.gestion-remove-current-document {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: #FFF7F7;
+    border: 1px solid #FECACA;
+    border-radius: 11px;
+}
+
+.gestion-remove-current-document .gestion-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 30px;
+    color: #B91C1C;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#eliminarDocumentoEdicion {
+    appearance: auto;
+    display: inline-block;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--gestion-danger);
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#eliminarDocumentoEdicion:focus-visible {
+    outline: 3px solid #FCA5A5;
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+#eliminarDocumentoEdicion:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.gestion-remove-current-document .gestion-field-help {
+    color: #7F1D1D;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ADVERTENCIA DE ELIMINACION */
+
+.gestion-removal-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    border-left: 4px solid var(--gestion-danger);
+    border-radius: 10px;
+}
+
+.gestion-removal-warning > i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--gestion-danger);
+    font-size: 21px;
+}
+
+.gestion-removal-warning > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.gestion-removal-warning strong {
+    display: block;
+    color: #991B1B;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.gestion-removal-warning p {
+    margin-top: 5px;
+    color: #7F1D1D;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* AVISO DE ALMACENAMIENTO PRIVADO */
+
+.gestion-upload-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    background: #EFF6FF;
+}
+
+.gestion-upload-notice > i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--gestion-primary);
+    font-size: 23px;
+}
+
+.gestion-upload-notice > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.gestion-upload-notice strong {
+    display: block;
+    color: var(--gestion-secondary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.gestion-upload-notice p {
+    margin-top: 5px;
+    color: var(--gestion-text);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.gestion-edit-notice {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+}
+
+.gestion-edit-notice p + p {
+    margin-top: 8px;
+}
+
+/* BARRAS DE PROGRESO */
+
+.gestion-progress,
+#contenedorProgresoEdicion {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+}
+
+.gestion-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.gestion-progress-heading span,
+#estadoCargaEdicion {
+    color: var(--gestion-primary);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.gestion-progress-heading strong,
+#porcentajeCargaEdicion {
+    flex-shrink: 0;
+    color: var(--gestion-primary);
+    font-family: var(--gestion-font-title);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.gestion-progress progress,
+#barraProgreso,
+#barraProgresoEdicion {
+    display: block;
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    background: #DBEAFE;
+    color: var(--gestion-primary);
+    accent-color: var(--gestion-primary);
+}
+
+.gestion-progress progress::-webkit-progress-bar,
+#barraProgresoEdicion::-webkit-progress-bar {
+    background: #DBEAFE;
+    border-radius: 20px;
+}
+
+.gestion-progress progress::-webkit-progress-value,
+#barraProgresoEdicion::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #1D4ED8,
+        #0284C7
+    );
+    border-radius: 20px;
+    transition: width .2s ease;
+}
+
+.gestion-progress progress::-moz-progress-bar,
+#barraProgresoEdicion::-moz-progress-bar {
+    background: var(--gestion-primary);
+    border-radius: 20px;
+}
+
+.gestion-progress p {
+    margin-top: 10px;
+    color: var(--gestion-neutral);
+    font-size: 11px;
+}
+
+/* MENSAJES DE LOS FORMULARIOS */
+
+.gestion-form-message,
+#mensajeFormulario:not([hidden]),
+#mensajeFormularioEdicion:not([hidden]) {
+    padding: 13px 15px;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    color: #B91C1C;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#mensajeFormulario.success:not([hidden]),
+#mensajeFormulario.exito:not([hidden]),
+#mensajeFormularioEdicion.success:not([hidden]),
+#mensajeFormularioEdicion.exito:not([hidden]) {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #047857;
+}
+
+#mensajeFormularioEdicion.info:not([hidden]) {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: var(--gestion-primary);
+}
+
+#mensajeFormularioEdicion.warning:not([hidden]) {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+
+/* BOTONES INFERIORES DE LOS MODALES */
+
+#modalLeccion .gestion-modal-footer,
+#modalEditarLeccion .gestion-modal-footer {
+    position: static !important;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 28px;
+    background: var(--gestion-white);
+    border-top: 1px solid var(--gestion-border);
+}
+
+#btnPublicarLeccion,
+#btnGuardarEdicion,
+#btnCancelarEdicion {
+    min-height: 44px;
+}
+
+#btnGuardarEdicion {
+    background: var(--gestion-primary);
+    color: var(--gestion-white);
+}
+
+#btnGuardarEdicion:not(:disabled):hover {
+    background: var(--gestion-primary-hover);
+}
+
+#btnPublicarLeccion:disabled,
+#btnGuardarEdicion:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#formNuevaLeccion[aria-busy="true"],
+#formEditarLeccion[aria-busy="true"] {
+    cursor: progress;
+}
+
+#formNuevaLeccion[aria-busy="true"] .gestion-upload-area,
+#formEditarLeccion[aria-busy="true"] .gestion-upload-area {
+    opacity: .75;
+}
+
+/* PIE DE PAGINA */
+
+.gestion-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 25px 20px;
+    background: var(--gestion-secondary);
+    color: var(--gestion-white);
+    text-align: center;
+}
+
+.gestion-footer p {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gestion-footer span {
+    color: #94A3B8;
+    font-size: 11px;
+}
+
+/* ANIMACIONES */
+
+@keyframes gestion-modal-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* RESPONSIVE PARA TABLETAS */
+
+@media (max-width: 1024px) {
+
+    .gestion-header-container {
+        padding: 14px 24px;
+    }
+
+    .gestion-main {
+        padding: 25px 24px 40px;
+    }
+
+    .gestion-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .gestion-course-banner {
+        gap: 24px;
+        padding: 25px;
+    }
+
+    .gestion-course-image {
+        width: 190px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .gestion-header-container {
+        min-height: 72px;
+        padding: 12px 18px;
+    }
+
+    .gestion-header-actions {
+        gap: 12px;
+    }
+
+    .gestion-user-info {
+        display: none;
+    }
+
+    .gestion-brand strong {
+        font-size: 18px;
+    }
+
+    .gestion-brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .gestion-main {
+        padding: 22px 18px 35px;
+    }
+
+    .gestion-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .gestion-course-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .gestion-course-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .gestion-course-information {
+        width: 100%;
+    }
+
+    .gestion-content {
+        padding: 20px;
+    }
+
+    .gestion-module-header {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .gestion-module-body {
+        padding: 18px;
+    }
+
+    .gestion-lesson {
+        flex-wrap: wrap;
+    }
+
+    .gestion-lesson-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    #modalEditarLeccion {
+        width: calc(100% - 24px);
+    }
+
+    .gestion-current-resource {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .gestion-current-resource-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 19px;
+    }
+}
+
+/* MODALES RESPONSIVE PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    #modalLeccion,
+    #modalEditarLeccion {
+        width: calc(100% - 16px);
+        max-height: 94vh;
+        max-height: 94dvh;
+        border-radius: 15px;
+    }
+
+    #modalLeccion .gestion-modal-container,
+    #modalEditarLeccion .gestion-modal-container,
+    #formNuevaLeccion,
+    #formEditarLeccion {
+        max-height: 94vh;
+        max-height: 94dvh;
+    }
+
+    #modalLeccion .gestion-modal-header,
+    #modalEditarLeccion .gestion-modal-header {
+        padding: 16px;
+    }
+
+    .gestion-modal-header h2 {
+        font-size: 21px;
+    }
+
+    .gestion-modal-header p {
+        font-size: 12px;
+    }
+
+    #modalLeccion .gestion-modal-body,
+    #modalEditarLeccion .gestion-modal-body {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .gestion-form-group input:not([type="file"]):not([type="checkbox"]),
+    .gestion-form-group textarea {
+        font-size: 16px;
+    }
+
+    #camposEdicion {
+        gap: 17px;
+    }
+
+    .gestion-upload-area,
+    #zonaVideo,
+    #zonaDocumento,
+    #zonaVideoEdicion,
+    #zonaDocumentoEdicion {
+        padding: 16px 10px;
+    }
+
+    #zonaVideo,
+    #zonaDocumento,
+    #zonaVideoEdicion,
+    #zonaDocumentoEdicion {
+        min-height: 150px;
+    }
+
+    #zonaVideo #videoLeccion,
+    #zonaDocumento #documentoLeccion,
+    #videoLeccionEdicion,
+    #documentoLeccionEdicion {
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+    .gestion-upload-area > i,
+    #zonaVideo > i,
+    #zonaDocumento > i,
+    #zonaVideoEdicion > i,
+    #zonaDocumentoEdicion > i {
+        font-size: 30px;
+    }
+
+    .gestion-upload-area strong {
+        font-size: 13px;
+    }
+
+    .gestion-upload-area > span {
+        font-size: 11px;
+    }
+
+    #btnQuitarDocumento,
+    #btnQuitarVideoEdicion,
+    #btnQuitarDocumentoEdicion {
+        align-self: stretch;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .gestion-upload-notice {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .gestion-upload-notice > i {
+        font-size: 20px;
+    }
+
+    .gestion-upload-notice p {
+        font-size: 11px;
+    }
+
+    .gestion-progress,
+    #contenedorProgresoEdicion {
+        padding: 14px;
+    }
+
+    .gestion-current-resource {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .gestion-current-resource-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .gestion-current-resource-info strong {
+        font-size: 12px;
+    }
+
+    .gestion-current-resource-info p {
+        font-size: 11px;
+    }
+
+    .gestion-current-check {
+        font-size: 17px;
+    }
+
+    .gestion-remove-current-document {
+        padding: 12px;
+    }
+
+    .gestion-removal-warning {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .gestion-removal-warning > i {
+        font-size: 18px;
+    }
+
+    .gestion-removal-warning p {
+        font-size: 11px;
+    }
+
+    #modalLeccion .gestion-modal-footer,
+    #modalEditarLeccion .gestion-modal-footer {
+        flex-direction: column-reverse;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    #modalLeccion .gestion-modal-footer .gestion-btn,
+    #modalEditarLeccion .gestion-modal-footer .gestion-btn {
+        width: 100%;
+    }
+
+    .gestion-lesson-actions .gestion-edit {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* RESPONSIVE PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .gestion-header-container {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .gestion-brand {
+        gap: 9px;
+    }
+
+    .gestion-brand img {
+        width: 39px;
+        height: 39px;
+        border-radius: 9px;
+    }
+
+    .gestion-brand strong {
+        font-size: 16px;
+    }
+
+    .gestion-brand span {
+        font-size: 10px;
+    }
+
+    .gestion-header-actions {
+        gap: 8px;
+    }
+
+    .gestion-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .gestion-logout {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        font-size: 15px;
+    }
+
+    .gestion-logout span {
+        display: none;
+    }
+
+    .gestion-main {
+        padding: 18px 12px 30px;
+    }
+
+    .gestion-breadcrumb {
+        gap: 8px;
+        margin-bottom: 20px;
+        font-size: 10px;
+    }
+
+    .gestion-page-heading {
+        margin-bottom: 20px;
+    }
+
+    .gestion-page-heading h1 {
+        font-size: 27px;
+    }
+
+    .gestion-page-heading p {
+        font-size: 12px;
+    }
+
+    .gestion-page-heading > .gestion-btn {
+        width: 100%;
+    }
+
+    .gestion-course-banner {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .gestion-course-information h2 {
+        font-size: 24px;
+    }
+
+    .gestion-course-information p {
+        font-size: 12px;
+    }
+
+    .gestion-course-meta {
+        gap: 10px;
+    }
+
+    .gestion-course-meta > span {
+        font-size: 11px;
+    }
+
+    .gestion-stats {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .gestion-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .gestion-stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
+    .gestion-stat-card strong {
+        font-size: 28px;
+    }
+
+    .gestion-stat-card span {
+        font-size: 11px;
+    }
+
+    .gestion-content {
+        padding: 14px;
+        border-radius: 15px;
+    }
+
+    .gestion-section-heading h2 {
+        font-size: 21px;
+    }
+
+    .gestion-section-heading p {
+        font-size: 12px;
+    }
+
+    .gestion-module-header {
+        padding: 14px 12px;
+        gap: 10px;
+    }
+
+    .gestion-module-number {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .gestion-module-title h3 {
+        font-size: 15px;
+    }
+
+    .gestion-module-meta {
+        gap: 4px 10px;
+    }
+
+    .gestion-module-meta > span {
+        font-size: 10px;
+    }
+
+    .gestion-module-body {
+        padding: 14px 12px;
+    }
+
+    .gestion-module-description {
+        font-size: 12px;
+    }
+
+    .gestion-module-stats > span {
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    .gestion-empty {
+        padding: 26px 12px;
+    }
+
+    .gestion-empty h4 {
+        font-size: 15px;
+    }
+
+    .gestion-module-actions .gestion-btn {
+        width: 100%;
+    }
+
+    .gestion-lesson {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .gestion-lesson-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .gestion-lesson-information h4 {
+        font-size: 14px;
+    }
+}
+
+/* CELULARES MUY PEQUENOS */
+
+@media (max-width: 360px) {
+
+    .gestion-user {
+        display: none;
+    }
+
+    .gestion-brand strong {
+        font-size: 15px;
+    }
+
+    .gestion-stat-card {
+        padding: 12px;
+    }
+
+    #modalLeccion .gestion-modal-body,
+    #modalEditarLeccion .gestion-modal-body {
+        padding: 12px;
+    }
+
+    #videoLeccion::file-selector-button,
+    #documentoLeccion::file-selector-button,
+    #zonaDocumento #documentoLeccion::file-selector-button,
+    #videoLeccionEdicion::file-selector-button,
+    #documentoLeccionEdicion::file-selector-button {
+        padding: 10px;
+        margin-right: 4px;
+        font-size: 11px;
+    }
+
+    .gestion-current-resource {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .gestion-current-resource-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+}
+
+/* PANTALLAS CON POCA ALTURA */
+
+@media (max-height: 500px) {
+
+    #modalLeccion .gestion-modal-header,
+    #modalEditarLeccion .gestion-modal-header {
+        padding: 10px 16px;
+    }
+
+    #modalLeccion .gestion-modal-header h2,
+    #modalEditarLeccion .gestion-modal-header h2 {
+        font-size: 19px;
+    }
+
+    #modalLeccion .gestion-modal-body,
+    #modalEditarLeccion .gestion-modal-body {
+        padding: 12px;
+    }
+
+    #modalLeccion .gestion-modal-footer,
+    #modalEditarLeccion .gestion-modal-footer {
+        flex-direction: row;
+        padding: 8px 12px;
+    }
+
+    #modalLeccion .gestion-modal-footer .gestion-btn,
+    #modalEditarLeccion .gestion-modal-footer .gestion-btn {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gestion-body *,
+    .gestion-body *::before,
+    .gestion-body *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* FIN DE GESTIONAR-CURSO.CSS */
+/* =====================================================
+   JJM E-LEARNING
+   ELIMINACION DE LECCIONES
+===================================================== */
+
+/* BOTON DE PAPELERA */
+
+.gestion-lesson-actions .gestion-delete {
+    width: 42px;
+    height: 42px;
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: var(--gestion-danger);
+    transition: var(--gestion-transition);
+}
+
+.gestion-lesson-actions .gestion-delete:not(:disabled):hover {
+    background: var(--gestion-danger);
+    border-color: var(--gestion-danger);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.gestion-lesson-actions .gestion-delete:not(:disabled):active {
+    transform: translateY(0);
+}
+
+.gestion-lesson-actions .gestion-delete:disabled {
+    background: #F1F5F9;
+    border-color: #E2E8F0;
+    color: #94A3B8;
+    cursor: not-allowed;
+}
+
+.gestion-lesson-actions .gestion-delete:focus-visible {
+    outline: 3px solid #FCA5A5;
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   MODAL DE ELIMINACION
+===================================================== */
+
+#modalEliminarLeccion {
+    position: fixed;
+    inset: 0;
+    width: min(580px, calc(100% - 32px));
+    max-width: 580px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    height: auto;
+    padding: 0;
+    margin: auto;
+    border: none;
+    border-radius: 20px;
+    background: var(--gestion-white);
+    color: var(--gestion-text);
+    box-shadow: 0 25px 80px rgba(15, 23, 42, .35);
+    overflow: hidden;
+}
+
+#modalEliminarLeccion:not([open]) {
+    display: none;
+}
+
+#modalEliminarLeccion[open] {
+    display: flex;
+    flex-direction: column;
+    animation: gestion-modal-entrada .2s ease;
+}
+
+#modalEliminarLeccion::backdrop {
+    background: rgba(15, 23, 42, .65);
+    backdrop-filter: blur(3px);
+}
+
+#modalEliminarLeccion > .gestion-modal-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow: hidden;
+}
+
+/* ENCABEZADO DEL MODAL */
+
+#modalEliminarLeccion .gestion-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 16px;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--gestion-border);
+    background: var(--gestion-white);
+}
+
+#modalEliminarLeccion .gestion-modal-header h2 {
+    font-family: var(--gestion-font-title);
+    color: var(--gestion-secondary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+#modalEliminarLeccion .gestion-modal-header p {
+    margin-top: 6px;
+    color: var(--gestion-neutral);
+    font-size: 12px;
+}
+
+/* BOTON CERRAR MODAL */
+
+#btnCerrarModalEliminacion {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 9px;
+    background: #F1F5F9;
+    color: var(--gestion-neutral);
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--gestion-transition);
+}
+
+#btnCerrarModalEliminacion:not(:disabled):hover {
+    background: #FEE2E2;
+    color: var(--gestion-danger);
+}
+
+#btnCerrarModalEliminacion:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   FORMULARIO DE ELIMINACION
+===================================================== */
+
+#formEliminarLeccion {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+#modalEliminarLeccion .gestion-modal-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    gap: 18px;
+    padding: 24px 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+#modalEliminarLeccion .gestion-modal-body > * {
+    flex-shrink: 0;
+}
+
+#modalEliminarLeccion .gestion-modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+#modalEliminarLeccion .gestion-modal-body::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+#modalEliminarLeccion .gestion-modal-body::-webkit-scrollbar-thumb {
+    background: #94A3B8;
+    border-radius: 10px;
+}
+
+/* =====================================================
+   ICONO Y TITULO DE ELIMINACION
+===================================================== */
+
+.gestion-delete-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.gestion-delete-icon {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: #FEE2E2;
+    color: var(--gestion-danger);
+    font-size: 30px;
+}
+
+.gestion-delete-heading h3 {
+    font-family: var(--gestion-font-title);
+    color: var(--gestion-secondary);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.gestion-delete-heading p {
+    max-width: 420px;
+    color: var(--gestion-neutral);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   INFORMACION DE LA LECCION SELECCIONADA
+===================================================== */
+
+.gestion-delete-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    background: #F8FAFC;
+    border: 1px solid var(--gestion-border);
+    border-radius: 12px;
+}
+
+.gestion-delete-summary-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #DBEAFE;
+    color: var(--gestion-primary);
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.gestion-delete-summary-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    overflow-wrap: anywhere;
+}
+
+.gestion-delete-summary-info > span {
+    display: block;
+    color: var(--gestion-neutral);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gestion-delete-summary-info strong {
+    display: block;
+    font-family: var(--gestion-font-title);
+    color: var(--gestion-secondary);
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.gestion-delete-summary-info p {
+    color: var(--gestion-neutral);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#ordenLeccionEliminacion {
+    color: var(--gestion-primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* =====================================================
+   RECURSOS ASOCIADOS
+===================================================== */
+
+.gestion-delete-resources {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.gestion-delete-resources h4 {
+    color: var(--gestion-secondary);
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 3px;
+}
+
+.gestion-delete-resource {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--gestion-border);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.gestion-delete-resource > i {
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+/* VIDEO MP4 */
+
+#videoEliminacion {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #047857;
+}
+
+/* DOCUMENTO PDF */
+
+#documentoEliminacion {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    color: #B91C1C;
+}
+
+/* SIN RECURSOS */
+
+#sinRecursosEliminacion {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+    color: var(--gestion-neutral);
+}
+
+/* =====================================================
+   ADVERTENCIA DE ELIMINACION PERMANENTE
+===================================================== */
+
+.gestion-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    border-left: 4px solid var(--gestion-danger);
+    border-radius: 11px;
+}
+
+.gestion-delete-warning > i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--gestion-danger);
+    font-size: 21px;
+}
+
+.gestion-delete-warning > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.gestion-delete-warning strong {
+    display: block;
+    color: #991B1B;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.gestion-delete-warning p {
+    margin-top: 6px;
+    color: #7F1D1D;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.gestion-delete-warning p + p {
+    margin-top: 9px;
+}
+
+/* =====================================================
+   CONFIRMACION EXPLICITA
+===================================================== */
+
+.gestion-delete-confirmation {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    background: #F8FAFC;
+    border: 1px solid var(--gestion-border);
+    border-radius: 11px;
+}
+
+.gestion-delete-confirmation .gestion-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--gestion-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.gestion-delete-confirmation .gestion-checkbox-label span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#confirmarEliminacionLeccion {
+    appearance: auto;
+    display: inline-block;
+    position: static;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    padding: 0;
+    margin: 2px 0 0;
+    accent-color: var(--gestion-danger);
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#confirmarEliminacionLeccion:focus-visible {
+    outline: 3px solid #FCA5A5;
+    outline-offset: 3px;
+}
+
+#confirmarEliminacionLeccion:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.gestion-delete-confirmation:has(
+    #confirmarEliminacionLeccion:checked
+) {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+}
+
+/* =====================================================
+   INDICADOR DE PROCESAMIENTO
+===================================================== */
+
+.gestion-delete-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 11px;
+    color: var(--gestion-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.gestion-delete-loading > i {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.gestion-delete-loading > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   MENSAJES DEL FORMULARIO
+===================================================== */
+
+#mensajeFormularioEliminacion:not([hidden]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    color: #B91C1C;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#mensajeFormularioEliminacion.success:not([hidden]),
+#mensajeFormularioEliminacion.exito:not([hidden]) {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #047857;
+}
+
+#mensajeFormularioEliminacion.error:not([hidden]) {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+    color: #B91C1C;
+}
+
+#mensajeFormularioEliminacion.info:not([hidden]) {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: var(--gestion-primary);
+}
+
+#mensajeFormularioEliminacion.warning:not([hidden]) {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+
+/* =====================================================
+   BOTONES INFERIORES DEL MODAL
+===================================================== */
+
+#modalEliminarLeccion .gestion-modal-footer {
+    position: static !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 12px;
+    padding: 18px 28px;
+    background: var(--gestion-white);
+    border-top: 1px solid var(--gestion-border);
+}
+
+/* BOTON CANCELAR */
+
+#btnCancelarEliminacion {
+    min-height: 44px;
+    background: var(--gestion-white);
+    border-color: var(--gestion-border);
+    color: var(--gestion-secondary);
+}
+
+#btnCancelarEliminacion:not(:disabled):hover {
+    background: #EFF6FF;
+    border-color: var(--gestion-primary);
+    color: var(--gestion-primary);
+}
+
+/* BOTON ELIMINAR */
+
+.gestion-btn-danger,
+#btnConfirmarEliminacion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 11px 19px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--gestion-danger);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--gestion-transition);
+}
+
+.gestion-btn-danger:not(:disabled):hover,
+#btnConfirmarEliminacion:not(:disabled):hover {
+    background: #B91C1C;
+    border-color: #B91C1C;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, .2);
+    transform: translateY(-1px);
+}
+
+#btnConfirmarEliminacion:not(:disabled):active {
+    transform: translateY(0);
+}
+
+.gestion-btn-danger:disabled,
+#btnConfirmarEliminacion:disabled {
+    background: #E2E8F0;
+    border-color: #CBD5E1;
+    color: #64748B;
+    opacity: 1;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+#btnConfirmarEliminacion:focus-visible {
+    outline: 3px solid #FCA5A5;
+    outline-offset: 3px;
+}
+
+/* ESTADO DE PROCESAMIENTO */
+
+#formEliminarLeccion[aria-busy="true"] {
+    cursor: progress;
+}
+
+#formEliminarLeccion[aria-busy="true"]
+.gestion-delete-confirmation {
+    opacity: .7;
+}
+
+/* ELEMENTOS OCULTOS */
+
+#modalEliminarLeccion [hidden] {
+    display: none !important;
+}
+
+/* =====================================================
+   RESPONSIVE - TABLETAS
+===================================================== */
+
+@media (max-width: 768px) {
+
+    #modalEliminarLeccion {
+        width: min(580px, calc(100% - 24px));
+        border-radius: 16px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header {
+        padding: 20px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-body {
+        padding: 20px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-footer {
+        padding: 16px 20px;
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE - CELULARES
+===================================================== */
+
+@media (max-width: 600px) {
+
+    #modalEliminarLeccion {
+        width: calc(100% - 20px);
+        max-height: 94vh;
+        max-height: 94dvh;
+        border-radius: 15px;
+    }
+
+    #modalEliminarLeccion > .gestion-modal-container {
+        max-height: 94vh;
+        max-height: 94dvh;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header h2 {
+        font-size: 21px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header p {
+        font-size: 11px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-body {
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .gestion-delete-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .gestion-delete-heading h3 {
+        font-size: 21px;
+    }
+
+    .gestion-delete-heading p {
+        font-size: 12px;
+    }
+
+    .gestion-delete-summary {
+        padding: 12px;
+        gap: 11px;
+    }
+
+    .gestion-delete-summary-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    .gestion-delete-summary-info strong {
+        font-size: 14px;
+    }
+
+    .gestion-delete-warning {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .gestion-delete-warning > i {
+        font-size: 18px;
+    }
+
+    .gestion-delete-confirmation {
+        padding: 12px;
+    }
+
+    .gestion-delete-confirmation .gestion-checkbox-label {
+        font-size: 12px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-footer {
+        flex-wrap: wrap;
+        gap: 9px;
+        padding: 12px 16px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-footer .gestion-btn {
+        flex: 1 1 140px;
+        min-height: 44px;
+    }
+
+    .gestion-lesson-actions .gestion-delete {
+        width: 44px;
+        height: 44px;
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE - CELULARES PEQUENOS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    #modalEliminarLeccion {
+        width: calc(100% - 12px);
+        border-radius: 12px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header,
+    #modalEliminarLeccion .gestion-modal-body {
+        padding: 12px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-footer {
+        padding: 12px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-footer .gestion-btn {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .gestion-delete-heading h3 {
+        font-size: 19px;
+    }
+
+}
+
+/* =====================================================
+   PANTALLAS CON POCA ALTURA
+===================================================== */
+
+@media (max-height: 500px) {
+
+    #modalEliminarLeccion {
+        max-height: 96vh;
+        max-height: 96dvh;
+    }
+
+    #modalEliminarLeccion > .gestion-modal-container {
+        max-height: 96vh;
+        max-height: 96dvh;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header {
+        padding: 8px 14px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header h2 {
+        font-size: 19px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-header p {
+        display: none;
+    }
+
+    #modalEliminarLeccion .gestion-modal-body {
+        padding: 12px;
+    }
+
+    #modalEliminarLeccion .gestion-modal-footer {
+        padding: 8px 12px;
+    }
+
+}
+
+/* =====================================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #modalEliminarLeccion[open] {
+        animation: none;
+    }
+
+    .gestion-lesson-actions .gestion-delete,
+    #btnConfirmarEliminacion,
+    #btnCerrarModalEliminacion {
+        transition: none;
+    }
+
+    .gestion-lesson-actions .gestion-delete:hover,
+    #btnConfirmarEliminacion:hover {
+        transform: none;
+    }
+
+}
+
+/* =====================================================
+   FIN DE ESTILOS DE ELIMINACION DE LECCIONES
+===================================================== */

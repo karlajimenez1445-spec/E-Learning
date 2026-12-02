@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | JJM E-learning</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/auth.css}">
+
+</head>
+
+<body>
+
+<main class="auth-page">
+
+    <div class="auth-container">
+
+        <section class="auth-form-section">
+
+            <div class="auth-brand">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="Logo JJM Tecnologías">
+
+                <div>
+                    <h2>JJM TECNOLOGÍAS</h2>
+                    <span>CAMPUS VIRTUAL</span>
+                </div>
+
+            </div>
+
+            <h1 class="auth-title">
+                Bienvenido de nuevo
+            </h1>
+
+            <p class="auth-description">
+                Accede a tus cursos, conferencias,
+                materiales educativos y certificaciones.
+            </p>
+
+            <div class="alert-success"
+                 th:if="${param.registrado}">
+
+                Tu cuenta se creó correctamente.
+                Ya puedes iniciar sesión.
+
+            </div>
+
+            <div class="alert-error"
+                 th:if="${param.error}">
+
+                Correo o contraseña incorrectos,
+                o cuenta deshabilitada.
+
+            </div>
+
+            <div class="alert-success"
+                 th:if="${param.logout}">
+
+                Has cerrado sesión correctamente.
+
+            </div>
+
+            <form th:action="@{/login}"
+                  method="post">
+
+                <div class="form-group">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input type="email"
+                           id="correo"
+                           name="correo"
+                           placeholder="correo@ejemplo.com"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Ingresa tu contraseña"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="password">
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn-primary">
+
+                    Iniciar sesión en el Campus
+
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+
+                ¿No tienes una cuenta?
+
+                <a th:href="@{/registro}">
+                    Regístrate aquí
+                </a>
+
+            </p>
+
+            <p class="auth-link">
+
+                <a th:href="@{/}">
+                    Volver al inicio
+                </a>
+
+            </p>
+
+        </section>
+
+        <aside class="auth-info-section">
+
+            <h2>Programas de especialización</h2>
+
+            <div class="info-card">
+                <h3>Desarrollo Web Full Stack</h3>
+                <p>20 horas de formación</p>
+                <strong>$250 MXN</strong>
+            </div>
+
+            <div class="info-card">
+                <h3>Desarrollo de Aplicaciones Móviles</h3>
+                <p>25 horas de formación</p>
+                <strong>$399 MXN</strong>
+            </div>
+
+            <div class="info-card">
+                <h3>Bases de Datos</h3>
+                <p>30 horas de formación</p>
+                <strong>$450 MXN</strong>
+            </div>
+
+            <div class="info-card">
+                <h3>Ciberseguridad</h3>
+                <p>25 horas de formación</p>
+                <strong>$399 MXN</strong>
+            </div>
+
+            <div class="info-card">
+                <h3>Arquitectura Cloud y DevOps</h3>
+                <p>30 horas de formación</p>
+                <strong>$450 MXN</strong>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer class="auth-footer">
+
+        © 2026 JJM TECNOLOGÍAS INNOVADORAS,
+        S.A. DE C.V.
+
+    </footer>
+
+</main>
+
+<script th:src="@{/js/auth.js}"></script>
+
+</body>
+</html>

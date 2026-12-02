@@ -1,0 +1,892 @@
+/* ==================================================
+   JJM E-LEARNING
+   MODULO ADMINISTRATIVO DE ASIGNACIONES
+   Archivo: asignaciones.css
+================================================== */
+
+
+/* ==================================================
+   1. VARIABLES DEL MODULO
+================================================== */
+
+.admin-body {
+
+    --asignacion-primary: #1D4ED8;
+    --asignacion-primary-hover: #1E40AF;
+    --asignacion-dark: #0F172A;
+    --asignacion-secondary: #0284C7;
+    --asignacion-muted: #64748B;
+    --asignacion-border: #E2E8F0;
+    --asignacion-background: #F8FAFC;
+    --asignacion-white: #FFFFFF;
+    --asignacion-danger: #DC2626;
+    --asignacion-success: #15803D;
+
+}
+
+
+/* ==================================================
+   2. TARJETAS PRINCIPALES
+================================================== */
+
+.asignacion-card {
+
+    width: 100%;
+    min-width: 0;
+
+    background: var(--asignacion-white);
+
+    border: 1px solid var(--asignacion-border);
+    border-radius: 18px;
+
+    padding: 28px;
+    margin-bottom: 24px;
+
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+
+}
+
+.asignacion-card .admin-section-heading {
+
+    margin-bottom: 24px;
+
+}
+
+.asignacion-card .admin-section-heading h2 {
+
+    color: var(--asignacion-dark);
+
+    font-family: "Hanken Grotesk", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+
+    margin: 0 0 6px;
+
+}
+
+.asignacion-card .admin-section-heading p {
+
+    color: var(--asignacion-muted);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin: 0;
+
+}
+
+
+/* ==================================================
+   3. FORMULARIO
+================================================== */
+
+.asignacion-formulario {
+
+    width: 100%;
+
+}
+
+.asignacion-form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+}
+
+.asignacion-form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+.asignacion-form-group label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--asignacion-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+
+}
+
+.asignacion-form-group label i {
+
+    color: var(--asignacion-primary);
+
+    font-size: 15px;
+
+}
+
+.asignacion-form-group select {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+
+    padding: 12px 16px;
+
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+
+    background-color: var(--asignacion-background);
+
+    color: var(--asignacion-dark);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+
+}
+
+.asignacion-form-group select:hover {
+
+    border-color: var(--asignacion-primary);
+
+}
+
+.asignacion-form-group select:focus {
+
+    outline: none;
+
+    border-color: var(--asignacion-primary);
+
+    background-color: var(--asignacion-white);
+
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+
+}
+
+.asignacion-form-actions {
+
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 24px;
+
+}
+
+
+/* ==================================================
+   4. BOTON PRINCIPAL
+================================================== */
+
+.asignacion-btn-primary {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 13px 24px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--asignacion-primary);
+
+    color: var(--asignacion-white);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.asignacion-btn-primary:hover:not(:disabled) {
+
+    background-color: var(--asignacion-primary-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(29, 78, 216, 0.22);
+
+}
+
+.asignacion-btn-primary:active:not(:disabled) {
+
+    transform: translateY(0);
+
+}
+
+.asignacion-btn-primary:disabled {
+
+    background-color: #CBD5E1;
+
+    color: #475569;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==================================================
+   5. MENSAJES DE EXITO Y ERROR
+================================================== */
+
+.asignacion-alerta {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.asignacion-alerta i {
+
+    flex-shrink: 0;
+
+    font-size: 20px;
+
+}
+
+.alerta-exito {
+
+    background-color: #F0FDF4;
+
+    border-color: #BBF7D0;
+
+    color: #166534;
+
+}
+
+.alerta-error {
+
+    background-color: #FEF2F2;
+
+    border-color: #FECACA;
+
+    color: #B91C1C;
+
+}
+
+
+/* ==================================================
+   6. TABLA DE ASIGNACIONES
+================================================== */
+
+.asignacion-table-wrapper {
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--asignacion-border);
+    border-radius: 12px;
+
+}
+
+.asignacion-table {
+
+    width: 100%;
+
+    min-width: 720px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+    font-size: 14px;
+
+}
+
+.asignacion-table thead {
+
+    background-color: #EFF6FF;
+
+}
+
+.asignacion-table th {
+
+    padding: 17px 18px;
+
+    color: var(--asignacion-dark);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #DBEAFE;
+
+}
+
+.asignacion-table td {
+
+    padding: 18px;
+
+    color: #334155;
+
+    vertical-align: middle;
+
+    border-bottom: 1px solid var(--asignacion-border);
+
+}
+
+.asignacion-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.asignacion-table tbody tr {
+
+    transition: background-color 0.2s ease;
+
+}
+
+.asignacion-table tbody tr:hover {
+
+    background-color: #F8FAFC;
+
+}
+
+.asignacion-table td:first-child {
+
+    color: var(--asignacion-muted);
+
+    font-weight: 700;
+
+}
+
+.asignacion-table td:last-child {
+
+    white-space: nowrap;
+
+}
+
+.asignacion-table td form {
+
+    margin: 0;
+
+}
+
+
+/* ==================================================
+   7. INFORMACION DEL INSTRUCTOR
+================================================== */
+
+.asignacion-instructor {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+.asignacion-instructor > div:last-child {
+
+    min-width: 0;
+
+}
+
+.asignacion-avatar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+
+    background-color: #DBEAFE;
+
+    color: var(--asignacion-primary);
+
+    font-size: 18px;
+
+}
+
+.asignacion-instructor strong {
+
+    display: block;
+
+    color: var(--asignacion-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.asignacion-instructor small {
+
+    display: block;
+
+    color: var(--asignacion-muted);
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==================================================
+   8. BOTON RETIRAR ASIGNACION
+================================================== */
+
+.asignacion-btn-danger {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 10px 16px;
+
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+
+    background-color: #FEF2F2;
+
+    color: #B91C1C;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.asignacion-btn-danger:hover:not(:disabled) {
+
+    background-color: var(--asignacion-danger);
+
+    border-color: var(--asignacion-danger);
+
+    color: var(--asignacion-white);
+
+}
+
+.asignacion-btn-danger:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==================================================
+   9. ESTADO VACIO
+================================================== */
+
+.asignacion-empty {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 24px;
+
+    background-color: #F8FAFC;
+
+    border: 2px dashed #CBD5E1;
+    border-radius: 14px;
+
+    text-align: center;
+
+}
+
+.asignacion-empty-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin-bottom: 20px;
+
+    border-radius: 22px;
+
+    background-color: #DBEAFE;
+
+    color: var(--asignacion-primary);
+
+    font-size: 32px;
+
+}
+
+.asignacion-empty h3 {
+
+    color: var(--asignacion-dark);
+
+    font-family: "Hanken Grotesk", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+
+    margin: 0 0 10px;
+
+}
+
+.asignacion-empty p {
+
+    max-width: 420px;
+
+    color: var(--asignacion-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0;
+
+}
+
+
+/* ==================================================
+   10. TARJETA INFORMATIVA
+================================================== */
+
+.asignacion-info {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 22px;
+
+    margin-bottom: 28px;
+
+    background-color: #EFF6FF;
+
+    border: 1px solid #BFDBFE;
+    border-radius: 14px;
+
+}
+
+.asignacion-info > i {
+
+    flex-shrink: 0;
+
+    color: var(--asignacion-primary);
+
+    font-size: 23px;
+
+    margin-top: 3px;
+
+}
+
+.asignacion-info h3 {
+
+    color: #1E3A8A;
+
+    font-family: "Hanken Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+
+    margin: 0 0 8px;
+
+}
+
+.asignacion-info p {
+
+    color: #334155;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0;
+
+}
+
+
+/* ==================================================
+   11. ACCESIBILIDAD
+================================================== */
+
+.asignacion-btn-primary:focus-visible,
+.asignacion-btn-danger:focus-visible {
+
+    outline: 3px solid #60A5FA;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==================================================
+   12. ADAPTACION PARA TABLETAS
+================================================== */
+
+@media (max-width: 900px) {
+
+    .asignacion-card {
+
+        padding: 22px;
+
+        border-radius: 15px;
+
+    }
+
+    .asignacion-form-grid {
+
+        gap: 18px;
+
+    }
+
+    .asignacion-table th,
+    .asignacion-table td {
+
+        padding: 14px;
+
+    }
+
+}
+
+
+/* ==================================================
+   13. ADAPTACION PARA CELULARES
+================================================== */
+
+@media (max-width: 600px) {
+
+    .asignacion-card {
+
+        padding: 17px;
+
+        margin-bottom: 18px;
+
+        border-radius: 13px;
+
+    }
+
+    .asignacion-card .admin-section-heading {
+
+        margin-bottom: 18px;
+
+    }
+
+    .asignacion-card .admin-section-heading h2 {
+
+        font-size: 20px;
+
+    }
+
+    .asignacion-card .admin-section-heading p {
+
+        font-size: 13px;
+
+    }
+
+    .asignacion-form-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+
+    }
+
+    .asignacion-form-group select {
+
+        min-height: 50px;
+
+        font-size: 16px;
+
+    }
+
+    .asignacion-form-actions {
+
+        margin-top: 20px;
+
+    }
+
+    .asignacion-btn-primary {
+
+        width: 100%;
+
+        min-height: 48px;
+
+    }
+
+    .asignacion-alerta {
+
+        align-items: flex-start;
+
+        padding: 14px;
+
+        font-size: 13px;
+
+    }
+
+    .asignacion-table {
+
+        min-width: 650px;
+
+    }
+
+    .asignacion-empty {
+
+        padding: 30px 15px;
+
+    }
+
+    .asignacion-empty-icon {
+
+        width: 60px;
+        height: 60px;
+
+        font-size: 26px;
+
+    }
+
+    .asignacion-empty h3 {
+
+        font-size: 18px;
+
+    }
+
+    .asignacion-empty p {
+
+        font-size: 13px;
+
+    }
+
+    .asignacion-info {
+
+        padding: 16px;
+
+        gap: 12px;
+
+    }
+
+    .asignacion-info > i {
+
+        font-size: 20px;
+
+    }
+
+    .asignacion-info h3 {
+
+        font-size: 16px;
+
+    }
+
+    .asignacion-info p {
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* ==================================================
+   14. PANTALLAS MUY PEQUENAS
+================================================== */
+
+@media (max-width: 360px) {
+
+    .asignacion-card {
+
+        padding: 13px;
+
+    }
+
+    .asignacion-form-group select {
+
+        padding: 10px;
+
+    }
+
+    .asignacion-btn-primary {
+
+        padding: 12px;
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* ==================================================
+   15. REDUCIR ANIMACIONES
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .asignacion-btn-primary,
+    .asignacion-btn-danger,
+    .asignacion-form-group select,
+    .asignacion-table tbody tr {
+
+        transition: none;
+
+    }
+
+    .asignacion-btn-primary:hover {
+
+        transform: none;
+
+    }
+
+}

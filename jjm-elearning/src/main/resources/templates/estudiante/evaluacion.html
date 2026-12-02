@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf"
+          th:content="${_csrf.token}">
+
+    <meta name="_csrf_header"
+          th:content="${_csrf.headerName}">
+
+    <title>Evaluación | JJM E-learning</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/evaluacion.css}">
+
+    <script th:src="@{/js/evaluacion.js}"
+            defer></script>
+
+</head>
+
+<body class="evaluacion-body"
+      th:attr="data-curso-id=${idCurso},
+               data-modulo-id=${idModulo}">
+
+    <!-- ENCABEZADO -->
+
+    <header class="evaluacion-header">
+
+        <a th:href="@{/mi-aprendizaje}"
+           class="evaluacion-marca">
+
+            <img th:src="@{/img/logo1.jpeg}"
+                 alt="JJM E-learning">
+
+            <span>JJM E-learning</span>
+
+        </a>
+
+        <a th:href="@{/mi-aprendizaje}"
+           class="btn-volver">
+
+            Volver a mi aprendizaje
+
+        </a>
+
+    </header>
+
+    <main class="evaluacion-contenedor">
+
+        <!-- PRESENTACION -->
+
+        <section class="evaluacion-banner">
+
+            <span class="evaluacion-etiqueta">
+                EVALUACIÓN ACADÉMICA
+            </span>
+
+            <h1 id="tituloEvaluacion">
+                Evaluación del curso
+            </h1>
+
+            <p id="descripcionEvaluacion">
+                Demuestra los conocimientos adquiridos.
+            </p>
+
+            <div class="evaluacion-estadisticas">
+
+                <article>
+
+                    <strong id="totalPreguntas">—</strong>
+
+                    <span>Preguntas</span>
+
+                </article>
+
+                <article>
+
+                    <strong id="intentosMaximos">3</strong>
+
+                    <span>Intentos máximos</span>
+
+                </article>
+
+                <article>
+
+                    <strong id="intentosRestantes">—</strong>
+
+                    <span>Intentos restantes</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- MENSAJES -->
+
+        <div id="mensajeEvaluacion"
+             class="evaluacion-mensaje"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <!-- INSTRUCCIONES -->
+
+        <section id="pantallaInicio"
+                 class="evaluacion-tarjeta">
+
+            <h2>Antes de comenzar</h2>
+
+            <p>
+                Lee cuidadosamente las instrucciones
+                de la evaluación.
+            </p>
+
+            <ul class="evaluacion-instrucciones">
+
+                <li>
+                    Selecciona una respuesta por pregunta.
+                </li>
+
+                <li>
+                    Revisa tus respuestas antes de finalizar.
+                </li>
+
+                <li>
+                    Dispones de un máximo de tres intentos.
+                </li>
+
+                <li>
+                    Tu calificación se calculará automáticamente.
+                </li>
+
+                <li>
+                    No podrás modificar un intento finalizado.
+                </li>
+
+            </ul>
+
+            <button type="button"
+                    id="btnIniciarEvaluacion"
+                    class="btn-evaluacion btn-primario"
+                    disabled>
+
+                Iniciar evaluación
+
+            </button>
+
+        </section>
+
+        <!-- PANTALLA DEL EXAMEN -->
+
+        <section id="pantallaExamen"
+                 hidden>
+
+            <div class="evaluacion-progreso">
+
+                <div class="progreso-encabezado">
+
+                    <span>Progreso de la evaluación</span>
+
+                    <strong id="textoProgreso">
+                        0 de 0
+                    </strong>
+
+                </div>
+
+                <progress id="barraProgreso"
+                          value="0"
+                          max="100">
+                </progress>
+
+            </div>
+
+            <div class="evaluacion-distribucion">
+
+                <!-- PREGUNTA ACTUAL -->
+
+                <article class="evaluacion-tarjeta">
+
+                    <span id="numeroPregunta"
+                          class="pregunta-numero">
+
+                        Pregunta 1
+
+                    </span>
+
+                    <h2 id="enunciadoPregunta">
+                        Cargando pregunta...
+                    </h2>
+
+                    <fieldset id="contenedorOpciones"
+                              class="evaluacion-opciones"
+                              aria-labelledby="enunciadoPregunta">
+                    </fieldset>
+
+                    <div class="evaluacion-navegacion">
+
+                        <button type="button"
+                                id="btnPreguntaAnterior"
+                                class="btn-evaluacion btn-secundario">
+
+                            Anterior
+
+                        </button>
+
+                        <button type="button"
+                                id="btnPreguntaSiguiente"
+                                class="btn-evaluacion btn-primario">
+
+                            Siguiente
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- NAVEGADOR DE PREGUNTAS -->
+
+                <aside class="evaluacion-tarjeta">
+
+                    <h3>Preguntas</h3>
+
+                    <div id="navegadorPreguntas"
+                         class="preguntas-cuadricula">
+                    </div>
+
+                    <div class="evaluacion-leyenda">
+
+                        <span>
+                            <i class="indicador-respondida"></i>
+                            Respondida
+                        </span>
+
+                        <span>
+                            <i class="indicador-pendiente"></i>
+                            Pendiente
+                        </span>
+
+                    </div>
+
+                    <button type="button"
+                            id="btnFinalizarEvaluacion"
+                            class="btn-evaluacion btn-finalizar"
+                            disabled>
+
+                        Finalizar evaluación
+
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- RESULTADO -->
+
+        <section id="pantallaResultado"
+                 class="evaluacion-tarjeta resultado-tarjeta"
+                 hidden>
+
+            <span id="estadoResultado"
+                  class="resultado-estado">
+            </span>
+
+            <h2>Resultado de tu evaluación</h2>
+
+            <div class="resultado-calificacion">
+
+                <strong id="calificacionResultado">
+                    —
+                </strong>
+
+                <span> / 100</span>
+
+            </div>
+
+            <p id="mensajeResultado"></p>
+
+            <div class="resultado-acciones">
+
+                <button type="button"
+                        id="btnReintentar"
+                        class="btn-evaluacion btn-primario"
+                        hidden>
+
+                    Realizar otro intento
+
+                </button>
+
+                <a th:href="@{/mi-aprendizaje}"
+                   class="btn-evaluacion btn-secundario">
+
+                    Volver a mi aprendizaje
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORIAL -->
+
+        <section class="evaluacion-tarjeta historial-tarjeta">
+
+            <h2>Historial de intentos</h2>
+
+            <div class="historial-scroll">
+
+                <table class="historial-tabla">
+
+                    <thead>
+
+                        <tr>
+                            <th>Intento</th>
+                            <th>Calificación</th>
+                            <th>Estado</th>
+                            <th>Resultado</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historialIntentos">
+
+                        <tr>
+
+                            <td colspan="4">
+                                Cargando historial...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="evaluacion-footer">
+
+        <p>
+            JJM E-learning | Formación tecnológica
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

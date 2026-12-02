@@ -1,0 +1,36 @@
+# ARCHIVOS COMPILADOS
+target/
+*.class
+
+# ALMACENAMIENTO PRIVADO
+almacenamiento/
+*.mp4
+*.pdf
+
+# RESPALDOS
+respaldo_*/
+
+# BASE DE DATOS
+database/
+*.sql
+
+# ARCHIVOS DE REGISTRO
+*.log
+error-arranque.txt
+
+# CONFIGURACION PRIVADA
+.env
+.env.*
+!.env.example
+application-local.properties
+*.pem
+*.key
+
+# EDITORES
+.vscode/
+.idea/
+
+# ARCHIVOS TEMPORALES
+*.tmp
+.DS_Store
+Thumbs.db

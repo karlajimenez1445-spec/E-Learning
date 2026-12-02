@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0F172A">
+
+    <title>Asignación de cursos | JJM E-learning</title>
+
+    <!-- FAVICON -->
+
+    <link rel="icon"
+          type="image/jpeg"
+          th:href="@{/img/logo1.jpeg}">
+
+    <!-- TIPOGRAFÍAS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/asignaciones.css}">
+
+</head>
+
+<body class="admin-body">
+
+    <!-- =========================================
+         FONDO DEL MENÚ MÓVIL
+    ========================================== -->
+
+    <div class="admin-sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =========================================
+         MENÚ LATERAL
+    ========================================== -->
+
+    <aside class="admin-sidebar"
+           id="adminSidebar">
+
+        <!-- LOGOTIPO -->
+
+        <div class="admin-sidebar-brand">
+
+            <a th:href="@{/admin/panel}"
+               class="admin-brand-link">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="JJM Tecnologías Innovadoras"
+                     class="admin-brand-logo">
+
+                <div class="admin-brand-text">
+
+                    <strong>JJM E-learning</strong>
+
+                    <span>Administración</span>
+
+                </div>
+
+            </a>
+
+            <button type="button"
+                    class="admin-sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Cerrar menú"
+                    hidden>
+
+                <i class="fa-solid fa-xmark"
+                   aria-hidden="true"></i>
+
+            </button>
+
+        </div>
+
+        <!-- PERFIL DEL ADMINISTRADOR -->
+
+        <div class="admin-sidebar-profile">
+
+            <div class="admin-profile-avatar">
+
+                <i class="fa-solid fa-user-shield"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="admin-profile-information">
+
+                <strong th:text="${nombreCompleto}">
+                    Administrador
+                </strong>
+
+                <span>Administrador</span>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+             NAVEGACIÓN ADMINISTRATIVA
+        ====================================== -->
+
+        <nav class="admin-sidebar-navigation"
+             aria-label="Menú administrativo">
+
+            <p class="admin-navigation-title">
+                ADMINISTRACIÓN
+            </p>
+
+            <!-- INICIO -->
+
+            <a th:href="@{/admin/panel}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-house"
+                   aria-hidden="true"></i>
+
+                <span>Inicio</span>
+
+            </a>
+
+            <!-- USUARIOS HABILITADOS -->
+
+            <a th:href="@{/admin/usuarios}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-users"
+                   aria-hidden="true"></i>
+
+                <span>Usuarios</span>
+
+            </a>
+
+            <!-- INSTRUCTORES HABILITADOS -->
+
+            <a th:href="@{/admin/instructores}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-chalkboard-user"
+                   aria-hidden="true"></i>
+
+                <span>Instructores</span>
+
+            </a>
+
+            <!-- CURSOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-book-open"
+                   aria-hidden="true"></i>
+
+                <span>Cursos</span>
+
+            </button>
+
+            <!-- ASIGNACIONES: PÁGINA ACTUAL -->
+
+            <a th:href="@{/admin/asignaciones}"
+               class="admin-nav-link active"
+               aria-current="page">
+
+                <i class="fa-solid fa-clipboard-list"
+                   aria-hidden="true"></i>
+
+                <span>Asignaciones</span>
+
+            </a>
+
+            <p class="admin-navigation-title">
+                GESTIÓN EDUCATIVA
+            </p>
+
+            <!-- CONTENIDO EDUCATIVO -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-folder-open"
+                   aria-hidden="true"></i>
+
+                <span>Contenido educativo</span>
+
+            </button>
+
+            <!-- PAGOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-credit-card"
+                   aria-hidden="true"></i>
+
+                <span>Pagos</span>
+
+            </button>
+
+            <!-- CERTIFICADOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-award"
+                   aria-hidden="true"></i>
+
+                <span>Certificados</span>
+
+            </button>
+
+            <!-- SALAS EN VIVO -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-video"
+                   aria-hidden="true"></i>
+
+                <span>Salas en vivo</span>
+
+            </button>
+
+            <!-- GRABACIONES -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-circle-play"
+                   aria-hidden="true"></i>
+
+                <span>Grabaciones</span>
+
+            </button>
+
+            <p class="admin-navigation-title">
+                CUENTA
+            </p>
+
+            <!-- CONFIGURACIÓN -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-gear"
+                   aria-hidden="true"></i>
+
+                <span>Configuración</span>
+
+            </button>
+
+            <!-- SITIO WEB -->
+
+            <a th:href="@{/}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-globe"
+                   aria-hidden="true"></i>
+
+                <span>Ver sitio web</span>
+
+            </a>
+
+        </nav>
+
+        <!-- CERRAR SESIÓN -->
+
+        <div class="admin-sidebar-footer">
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="admin-logout-button">
+
+                    <i class="fa-solid fa-right-from-bracket"
+                       aria-hidden="true"></i>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================================
+         CONTENEDOR PRINCIPAL
+    ========================================== -->
+
+    <div class="admin-layout"
+         id="adminLayout">
+
+        <!-- ENCABEZADO -->
+
+        <header class="admin-header">
+
+            <div class="admin-header-left">
+
+                <button type="button"
+                        class="admin-menu-toggle"
+                        id="menuToggle"
+                        aria-label="Abrir menú"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false"
+                        hidden>
+
+                    <i class="fa-solid fa-bars"
+                       aria-hidden="true"></i>
+
+                </button>
+
+                <div class="admin-breadcrumb">
+
+                    <span>Administración</span>
+
+                    <i class="fa-solid fa-chevron-right"
+                       aria-hidden="true"></i>
+
+                    <strong>Asignaciones</strong>
+
+                </div>
+
+            </div>
+
+            <div class="admin-header-right">
+
+                <div class="admin-header-profile">
+
+                    <div class="admin-header-avatar">
+
+                        <i class="fa-solid fa-user-shield"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="admin-header-profile-text">
+
+                        <strong th:text="${nombreCompleto}">
+                            Administrador
+                        </strong>
+
+                        <span>Administrador</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             CONTENIDO PRINCIPAL
+        ====================================== -->
+
+        <main class="admin-main"
+              id="contenidoPrincipal">
+
+            <!-- TÍTULO -->
+
+            <section class="admin-page-heading">
+
+                <div>
+
+                    <h1>Asignación de cursos</h1>
+
+                    <p>
+                        Gestiona los cursos asignados
+                        a los instructores.
+                    </p>
+
+                </div>
+
+                <div class="admin-role-badge">
+
+                    <i class="fa-solid fa-shield-halved"
+                       aria-hidden="true"></i>
+
+                    Acceso administrativo
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 MENSAJE EXITOSO
+            ================================== -->
+
+            <div class="asignacion-alerta alerta-exito"
+                 role="status"
+                 th:if="${mensajeExito != null}">
+
+                <i class="fa-solid fa-circle-check"
+                   aria-hidden="true"></i>
+
+                <span th:text="${mensajeExito}">
+                    Operación realizada correctamente.
+                </span>
+
+            </div>
+
+            <!-- =================================
+                 MENSAJE DE ERROR
+            ================================== -->
+
+            <div class="asignacion-alerta alerta-error"
+                 role="alert"
+                 th:if="${mensajeError != null}">
+
+                <i class="fa-solid fa-circle-exclamation"
+                   aria-hidden="true"></i>
+
+                <span th:text="${mensajeError}">
+                    No fue posible realizar la operación.
+                </span>
+
+            </div>
+
+            <!-- =================================
+                 ESTADÍSTICAS
+            ================================== -->
+
+            <section class="admin-statistics-section">
+
+                <div class="admin-statistics-grid">
+
+                    <!-- INSTRUCTORES ACTIVOS -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-blue">
+
+                            <i class="fa-solid fa-chalkboard-user"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Instructores activos</span>
+
+                            <strong th:text="${#lists.size(instructores)}">
+                                0
+                            </strong>
+
+                            <small>
+                                Disponibles para asignación
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- CURSOS ACTIVOS -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-cyan">
+
+                            <i class="fa-solid fa-book-open"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Cursos activos</span>
+
+                            <strong th:text="${#lists.size(cursos)}">
+                                0
+                            </strong>
+
+                            <small>Oferta educativa</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ASIGNACIONES REALIZADAS -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-green">
+
+                            <i class="fa-solid fa-clipboard-check"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Asignaciones realizadas</span>
+
+                            <strong th:text="${#lists.size(asignaciones)}">
+                                0
+                            </strong>
+
+                            <small>Vínculos registrados</small>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 FORMULARIO DE ASIGNACIÓN
+            ================================== -->
+
+            <section class="asignacion-card">
+
+                <div class="admin-section-heading">
+
+                    <h2>Nueva asignación</h2>
+
+                    <p>
+                        Selecciona un instructor y el curso
+                        que estará autorizado para gestionar.
+                    </p>
+
+                </div>
+
+                <!-- VALIDAR DISPONIBILIDAD -->
+
+                <div class="asignacion-alerta alerta-error"
+                     th:if="${#lists.isEmpty(instructores) or #lists.isEmpty(cursos)}">
+
+                    <i class="fa-solid fa-circle-info"
+                       aria-hidden="true"></i>
+
+                    No existen instructores o cursos activos
+                    disponibles para realizar una asignación.
+
+                </div>
+
+                <!-- FORMULARIO -->
+
+                <form th:action="@{/admin/asignaciones/crear}"
+                      method="post"
+                      class="asignacion-formulario">
+
+                    <div class="asignacion-form-grid">
+
+                        <!-- SELECCIONAR INSTRUCTOR -->
+
+                        <div class="asignacion-form-group">
+
+                            <label for="idInstructor">
+
+                                <i class="fa-solid fa-chalkboard-user"
+                                   aria-hidden="true"></i>
+
+                                Instructor
+
+                            </label>
+
+                            <select id="idInstructor"
+                                    name="idInstructor"
+                                    required>
+
+                                <option value="">
+                                    Selecciona un instructor
+                                </option>
+
+                                <option th:each="instructor : ${instructores}"
+                                        th:value="${instructor.idUsuario}"
+                                        th:text="${instructor.nombreCompleto}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- SELECCIONAR CURSO -->
+
+                        <div class="asignacion-form-group">
+
+                            <label for="idCurso">
+
+                                <i class="fa-solid fa-book-open"
+                                   aria-hidden="true"></i>
+
+                                Curso
+
+                            </label>
+
+                            <select id="idCurso"
+                                    name="idCurso"
+                                    required>
+
+                                <option value="">
+                                    Selecciona un curso
+                                </option>
+
+                                <option th:each="curso : ${cursos}"
+                                        th:value="${curso.idCurso}"
+                                        th:text="${curso.nombre}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTÓN ASIGNAR CURSO -->
+
+                    <div class="asignacion-form-actions">
+
+                        <button type="submit"
+                                class="asignacion-btn-primary"
+                                th:disabled="${#lists.isEmpty(instructores) or #lists.isEmpty(cursos)}">
+
+                            <i class="fa-solid fa-plus"
+                               aria-hidden="true"></i>
+
+                            Asignar curso
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- =================================
+                 LISTADO DE ASIGNACIONES
+            ================================== -->
+
+            <section class="asignacion-card">
+
+                <div class="admin-section-heading">
+
+                    <h2>Asignaciones actuales</h2>
+
+                    <p>
+                        Consulta los cursos vinculados
+                        a cada instructor.
+                    </p>
+
+                </div>
+
+                <!-- ESTADO VACÍO -->
+
+                <div class="asignacion-empty"
+                     th:if="${#lists.isEmpty(asignaciones)}">
+
+                    <div class="asignacion-empty-icon">
+
+                        <i class="fa-solid fa-clipboard-list"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h3>No existen asignaciones</h3>
+
+                    <p>
+                        Utiliza el formulario anterior
+                        para realizar la primera asignación.
+                    </p>
+
+                </div>
+
+                <!-- TABLA DE ASIGNACIONES -->
+
+                <div class="asignacion-table-wrapper"
+                     th:unless="${#lists.isEmpty(asignaciones)}"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Tabla de asignaciones actuales">
+
+                    <table class="asignacion-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    ID
+                                </th>
+
+                                <th scope="col">
+                                    Instructor
+                                </th>
+
+                                <th scope="col">
+                                    Curso asignado
+                                </th>
+
+                                <th scope="col">
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="asignacion : ${asignaciones}">
+
+                                <!-- ID DE ASIGNACIÓN -->
+
+                                <td th:text="${asignacion.idAsignacion}">
+                                    1
+                                </td>
+
+                                <!-- INFORMACIÓN DEL INSTRUCTOR -->
+
+                                <td>
+
+                                    <div class="asignacion-instructor">
+
+                                        <div class="asignacion-avatar">
+
+                                            <i class="fa-solid fa-user"
+                                               aria-hidden="true"></i>
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong th:text="${asignacion.nombreInstructor}">
+                                                Instructor
+                                            </strong>
+
+                                            <small th:text="${asignacion.correoInstructor}">
+                                                correo
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- CURSO ASIGNADO -->
+
+                                <td th:text="${asignacion.nombreCurso}">
+                                    Curso
+                                </td>
+
+                                <!-- RETIRAR ASIGNACIÓN -->
+
+                                <td>
+
+                                    <form th:action="@{/admin/asignaciones/retirar}"
+                                          method="post"
+                                          data-confirmar="¿Estás seguro de retirar este curso al instructor?">
+
+                                        <input type="hidden"
+                                               name="idCurso"
+                                               th:value="${asignacion.idCurso}">
+
+                                        <input type="hidden"
+                                               name="idInstructor"
+                                               th:value="${asignacion.idInstructor}">
+
+                                        <button type="submit"
+                                                class="asignacion-btn-danger">
+
+                                            <i class="fa-solid fa-trash"
+                                               aria-hidden="true"></i>
+
+                                            Retirar
+
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 INFORMACIÓN SOBRE PERMISOS
+            ================================== -->
+
+            <section class="asignacion-info">
+
+                <i class="fa-solid fa-circle-info"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h3>Permisos de los instructores</h3>
+
+                    <p>
+                        Los instructores únicamente podrán
+                        gestionar el contenido educativo de
+                        los cursos que tengan asignados.
+                        Retirar una asignación no elimina
+                        el curso ni sus materiales.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 PIE DE PÁGINA
+            ================================== -->
+
+            <footer class="admin-footer">
+
+                <p>
+
+                    &copy;
+
+                    <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">
+                        2026
+                    </span>
+
+                    JJM Tecnologías Innovadoras.
+
+                </p>
+
+                <span>
+                    Panel administrativo de JJM E-learning.
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- =========================================
+         NAVEGACIÓN INFERIOR PARA CELULARES
+    ========================================== -->
+
+    <nav class="admin-mobile-navigation"
+         id="mobileNavigation"
+         aria-label="Navegación móvil"
+         hidden>
+
+        <!-- INICIO -->
+
+        <a th:href="@{/admin/panel}"
+           class="admin-mobile-link">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            <span>Inicio</span>
+
+        </a>
+
+        <!-- USUARIOS HABILITADOS -->
+
+        <a th:href="@{/admin/usuarios}"
+           class="admin-mobile-link">
+
+            <i class="fa-solid fa-users"
+               aria-hidden="true"></i>
+
+            <span>Usuarios</span>
+
+        </a>
+
+        <!-- INSTRUCTORES HABILITADOS EN CELULARES -->
+
+        <a th:href="@{/admin/instructores}"
+           class="admin-mobile-link">
+
+            <i class="fa-solid fa-chalkboard-user"
+               aria-hidden="true"></i>
+
+            <span>Instructores</span>
+
+        </a>
+
+        <!-- ASIGNACIONES: PÁGINA ACTUAL -->
+
+        <a th:href="@{/admin/asignaciones}"
+           class="admin-mobile-link active"
+           aria-current="page">
+
+            <i class="fa-solid fa-clipboard-list"
+               aria-hidden="true"></i>
+
+            <span>Asignar</span>
+
+        </a>
+
+    </nav>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script th:src="@{/js/admin.js}"
+            defer>
+    </script>
+
+</body>
+
+</html>

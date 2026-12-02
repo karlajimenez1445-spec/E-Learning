@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Instructores | JJM E-learning</title>
+
+    <link rel="icon"
+          type="image/jpeg"
+          th:href="@{/img/logo1.jpeg}">
+
+    <!-- TIPOGRAFIAS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/instructores.css}">
+
+</head>
+
+<body class="admin-body">
+
+    <!-- =========================================
+         FONDO DEL MENU MOVIL
+    ========================================== -->
+
+    <div class="admin-sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =========================================
+         BARRA LATERAL ADMINISTRATIVA
+    ========================================== -->
+
+    <aside class="admin-sidebar"
+           id="adminSidebar">
+
+        <div class="admin-sidebar-brand">
+
+            <a class="admin-brand-link"
+               th:href="@{/admin/panel}">
+
+                <img class="admin-brand-logo"
+                     th:src="@{/img/logo1.jpeg}"
+                     alt="Logo JJM">
+
+                <div class="admin-brand-text">
+
+                    <strong>JJM E-learning</strong>
+
+                    <span>Administración</span>
+
+                </div>
+
+            </a>
+
+            <button type="button"
+                    class="admin-sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Cerrar menú"
+                    hidden>
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <!-- PERFIL DEL ADMINISTRADOR -->
+
+        <div class="admin-sidebar-profile">
+
+            <div class="admin-profile-avatar">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <div class="admin-profile-information">
+
+                <strong th:text="${nombreCompleto}">
+                    Administrador
+                </strong>
+
+                <span>Administrador</span>
+
+            </div>
+
+        </div>
+
+        <!-- NAVEGACION -->
+
+        <nav class="admin-sidebar-navigation"
+             aria-label="Navegación administrativa">
+
+            <span class="admin-navigation-title">
+                GENERAL
+            </span>
+
+            <a class="admin-nav-link"
+               th:href="@{/admin/panel}">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Inicio</span>
+
+            </a>
+
+            <a class="admin-nav-link"
+               th:href="@{/admin/usuarios}">
+
+                <i class="fa-solid fa-users"></i>
+
+                <span>Usuarios</span>
+
+            </a>
+
+            <a class="admin-nav-link active"
+               th:href="@{/admin/instructores}"
+               aria-current="page">
+
+                <i class="fa-solid fa-chalkboard-user"></i>
+
+                <span>Instructores</span>
+
+            </a>
+
+            <span class="admin-navigation-title">
+                GESTIÓN ACADÉMICA
+            </span>
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <span>Cursos</span>
+
+            </button>
+
+            <a class="admin-nav-link"
+               th:href="@{/admin/asignaciones}">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <span>Asignaciones</span>
+
+            </a>
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <span>Contenido educativo</span>
+
+            </button>
+
+            <span class="admin-navigation-title">
+                OPERACIONES
+            </span>
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <span>Pagos</span>
+
+            </button>
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-award"></i>
+
+                <span>Certificados</span>
+
+            </button>
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-video"></i>
+
+                <span>Salas en vivo</span>
+
+            </button>
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-circle-play"></i>
+
+                <span>Grabaciones</span>
+
+            </button>
+
+            <span class="admin-navigation-title">
+                SISTEMA
+            </span>
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>Configuración</span>
+
+            </button>
+
+            <a class="admin-nav-link"
+               th:href="@{/}">
+
+                <i class="fa-solid fa-globe"></i>
+
+                <span>Ver sitio web</span>
+
+            </a>
+
+        </nav>
+
+        <!-- CERRAR SESION -->
+
+        <div class="admin-sidebar-footer">
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="admin-logout-button">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
+    <div class="admin-layout"
+         id="adminLayout">
+
+        <!-- ENCABEZADO -->
+
+        <header class="admin-header">
+
+            <div class="admin-header-left">
+
+                <button type="button"
+                        class="admin-menu-toggle"
+                        id="menuToggle"
+                        aria-label="Abrir menú"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false"
+                        hidden>
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div class="admin-breadcrumb">
+
+                    <span>Administración</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <strong>Instructores</strong>
+
+                </div>
+
+            </div>
+
+            <div class="admin-header-right">
+
+                <div class="admin-header-profile">
+
+                    <div class="admin-header-avatar">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+                    <div class="admin-header-profile-text">
+
+                        <strong th:text="${nombreCompleto}">
+                            Administrador
+                        </strong>
+
+                        <span>Administrador</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="admin-main instructores-main"
+              id="contenidoPrincipal">
+
+            <!-- =================================
+                 TITULO DE LA PAGINA
+            ================================== -->
+
+            <section class="admin-page-heading">
+
+                <div>
+
+                    <h1>Administración de instructores</h1>
+
+                    <p>
+                        Gestiona las cuentas de instructores
+                        y supervisa los cursos asignados.
+                    </p>
+
+                </div>
+
+                <span class="admin-role-badge">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Administrador
+
+                </span>
+
+            </section>
+
+            <!-- =================================
+                 MENSAJES DEL SISTEMA
+            ================================== -->
+
+            <div class="instructores-alert alerta-exito"
+                 th:if="${mensajeExito != null}"
+                 role="status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span th:text="${mensajeExito}"></span>
+
+            </div>
+
+            <div class="instructores-alert alerta-error"
+                 th:if="${mensajeError != null}"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <span th:text="${mensajeError}"></span>
+
+            </div>
+
+            <!-- =================================
+                 ESTADISTICAS DE INSTRUCTORES
+            ================================== -->
+
+            <section class="instructores-estadisticas"
+                     aria-label="Estadísticas de instructores">
+
+                <div class="instructores-estadisticas-grid">
+
+                    <!-- TOTAL -->
+
+                    <article class="instructores-stat-card">
+
+                        <div class="instructores-stat-icon icon-blue">
+
+                            <i class="fa-solid fa-chalkboard-user"></i>
+
+                        </div>
+
+                        <div class="instructores-stat-info">
+
+                            <span>Total instructores</span>
+
+                            <strong th:text="${totalInstructores}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ACTIVOS -->
+
+                    <article class="instructores-stat-card">
+
+                        <div class="instructores-stat-icon icon-green">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                        <div class="instructores-stat-info">
+
+                            <span>Instructores activos</span>
+
+                            <strong th:text="${instructoresActivos}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <!-- INACTIVOS -->
+
+                    <article class="instructores-stat-card">
+
+                        <div class="instructores-stat-icon icon-red">
+
+                            <i class="fa-solid fa-user-slash"></i>
+
+                        </div>
+
+                        <div class="instructores-stat-info">
+
+                            <span>Instructores inactivos</span>
+
+                            <strong th:text="${instructoresInactivos}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <!-- CURSOS -->
+
+                    <article class="instructores-stat-card">
+
+                        <div class="instructores-stat-icon icon-cyan">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                        </div>
+
+                        <div class="instructores-stat-info">
+
+                            <span>Cursos asignados</span>
+
+                            <strong th:text="${totalCursosAsignados}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 ESTADISTICAS ACADEMICAS
+            ================================== -->
+
+            <section class="instructores-contenido-card">
+
+                <div class="instructores-section-heading">
+
+                    <div>
+
+                        <h2>
+
+                            <i class="fa-solid fa-chart-simple"></i>
+
+                            Contenido educativo
+
+                        </h2>
+
+                        <p>
+                            Estadísticas de los cursos asignados.
+                        </p>
+
+                    </div>
+
+                    <span class="instructores-asignaciones-badge">
+
+                        <i class="fa-solid fa-list-check"></i>
+
+                        <strong th:text="${totalAsignaciones}">
+                            0
+                        </strong>
+
+                        asignaciones
+
+                    </span>
+
+                </div>
+
+                <div class="instructores-contenido-grid">
+
+                    <article class="instructores-contenido-item">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <strong th:text="${totalModulos}">
+                            0
+                        </strong>
+
+                        <span>Módulos</span>
+
+                    </article>
+
+                    <article class="instructores-contenido-item">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <strong th:text="${totalLecciones}">
+                            0
+                        </strong>
+
+                        <span>Lecciones</span>
+
+                    </article>
+
+                    <article class="instructores-contenido-item">
+
+                        <i class="fa-solid fa-circle-play"></i>
+
+                        <strong th:text="${totalVideos}">
+                            0
+                        </strong>
+
+                        <span>Videos</span>
+
+                    </article>
+
+                    <article class="instructores-contenido-item">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        <strong th:text="${totalDocumentos}">
+                            0
+                        </strong>
+
+                        <span>Documentos</span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 LISTADO DE INSTRUCTORES
+            ================================== -->
+
+            <section class="instructores-listado-card">
+
+                <div class="instructores-listado-header">
+
+                    <div>
+
+                        <h2>
+
+                            <i class="fa-solid fa-users"></i>
+
+                            Instructores registrados
+
+                        </h2>
+
+                        <p>
+                            Consulta y administra las cuentas
+                            de los instructores.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="instructores-btn-nuevo"
+                            id="btnNuevoInstructor"
+                            aria-haspopup="dialog"
+                            aria-controls="modalInstructor">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Nuevo instructor
+
+                    </button>
+
+                </div>
+
+                <!-- FILTROS -->
+
+                <div class="instructores-filtros">
+
+                    <div class="instructores-filtro-grupo instructores-buscador">
+
+                        <label for="buscarInstructor">
+                            Buscar instructor
+                        </label>
+
+                        <div class="instructores-input-wrapper">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="search"
+                                   id="buscarInstructor"
+                                   placeholder="Nombre o correo electrónico..."
+                                   autocomplete="off"
+                                   aria-controls="tablaInstructores">
+
+                        </div>
+
+                    </div>
+
+                    <div class="instructores-filtro-grupo">
+
+                        <label for="filtroEstadoInstructor">
+                            Estado
+                        </label>
+
+                        <select id="filtroEstadoInstructor">
+
+                            <option value="TODOS">
+                                Todos los estados
+                            </option>
+
+                            <option value="ACTIVO">
+                                Activos
+                            </option>
+
+                            <option value="INACTIVO">
+                                Inactivos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="button"
+                            class="instructores-btn-limpiar"
+                            id="limpiarFiltrosInstructor">
+
+                        <i class="fa-solid fa-filter-circle-xmark"></i>
+
+                        Limpiar
+
+                    </button>
+
+                </div>
+
+                <!-- TABLA -->
+
+                <div class="instructores-tabla-wrapper"
+                     th:if="${!#lists.isEmpty(instructores)}"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Tabla de instructores">
+
+                    <table class="instructores-tabla"
+                           id="tablaInstructores">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">ID</th>
+
+                                <th scope="col">Instructor</th>
+
+                                <th scope="col">Correo electrónico</th>
+
+                                <th scope="col">Estado</th>
+
+                                <th scope="col">Cursos</th>
+
+                                <th scope="col">Lecciones</th>
+
+                                <th scope="col">Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="cuerpoTablaInstructores">
+
+                            <tr class="instructor-fila"
+                                th:each="instructor : ${instructores}"
+                                th:attr="data-nombre=${instructor.nombreCompleto},
+                                         data-correo=${instructor.correo},
+                                         data-estado=${instructor.activo == true ? 'ACTIVO' : 'INACTIVO'}">
+
+                                <!-- ID -->
+
+                                <td class="instructor-id"
+                                    th:text="${instructor.idUsuario}">
+                                    1
+                                </td>
+
+                                <!-- NOMBRE -->
+
+                                <td>
+
+                                    <div class="instructor-identidad">
+
+                                        <div class="instructor-avatar">
+
+                                            <i class="fa-solid fa-chalkboard-user"></i>
+
+                                        </div>
+
+                                        <div class="instructor-identidad-info">
+
+                                            <strong th:text="${instructor.nombreCompleto}">
+                                                Nombre del instructor
+                                            </strong>
+
+                                            <span>Instructor</span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- CORREO -->
+
+                                <td class="instructor-correo"
+                                    th:text="${instructor.correo}">
+
+                                    correo@ejemplo.com
+
+                                </td>
+
+                                <!-- ESTADO -->
+
+                                <td>
+
+                                    <span class="instructor-estado-badge"
+                                          th:classappend="${instructor.activo == true ? 'instructor-activo' : 'instructor-inactivo'}">
+
+                                        <span class="instructor-estado-dot"></span>
+
+                                        <span th:text="${instructor.activo == true ? 'Activo' : 'Inactivo'}">
+                                            Activo
+                                        </span>
+
+                                    </span>
+
+                                </td>
+
+                                <!-- CURSOS -->
+
+                                <td>
+
+                                    <span class="instructor-contador">
+
+                                        <i class="fa-solid fa-book-open"></i>
+
+                                        <strong th:text="${instructor.totalCursos}">
+                                            0
+                                        </strong>
+
+                                    </span>
+
+                                </td>
+
+                                <!-- LECCIONES -->
+
+                                <td>
+
+                                    <span class="instructor-contador">
+
+                                        <i class="fa-solid fa-book"></i>
+
+                                        <strong th:text="${instructor.totalLecciones}">
+                                            0
+                                        </strong>
+
+                                    </span>
+
+                                </td>
+
+                                <!-- ACCIONES -->
+
+                                <td>
+
+                                    <div class="instructor-acciones">
+
+                                        <!-- CONSULTAR DETALLES -->
+
+                                        <a class="instructor-btn-detalles"
+                                           th:href="@{/admin/instructores/{id}(id=${instructor.idUsuario})}"
+                                           th:attr="aria-label=|Consultar detalles de ${instructor.nombreCompleto}|">
+
+                                            <i class="fa-solid fa-eye"></i>
+
+                                            <span>Detalles</span>
+
+                                        </a>
+
+                                        <!-- DESACTIVAR -->
+
+                                        <form th:if="${instructor.activo == true}"
+                                              th:action="@{/admin/instructores/{id}/desactivar(id=${instructor.idUsuario})}"
+                                              method="post"
+                                              data-confirmar="¿Deseas desactivar la cuenta de este instructor?">
+
+                                            <button type="submit"
+                                                    class="instructor-btn-desactivar">
+
+                                                <i class="fa-solid fa-user-slash"></i>
+
+                                                <span>Desactivar</span>
+
+                                            </button>
+
+                                        </form>
+
+                                        <!-- ACTIVAR -->
+
+                                        <form th:if="${instructor.activo != true}"
+                                              th:action="@{/admin/instructores/{id}/activar(id=${instructor.idUsuario})}"
+                                              method="post"
+                                              data-confirmar="¿Deseas activar la cuenta de este instructor?">
+
+                                            <button type="submit"
+                                                    class="instructor-btn-activar">
+
+                                                <i class="fa-solid fa-user-check"></i>
+
+                                                <span>Activar</span>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- SIN INSTRUCTORES REGISTRADOS -->
+
+                <div class="instructores-empty-state"
+                     th:if="${#lists.isEmpty(instructores)}">
+
+                    <div class="instructores-empty-icon">
+
+                        <i class="fa-solid fa-chalkboard-user"></i>
+
+                    </div>
+
+                    <h3>No hay instructores registrados</h3>
+
+                    <p>
+                        Registra un instructor para comenzar
+                        a asignarle cursos.
+                    </p>
+
+                </div>
+
+                <!-- SIN RESULTADOS DE BUSQUEDA -->
+
+                <div class="instructores-empty-state"
+                     id="sinResultadosInstructores"
+                     hidden>
+
+                    <div class="instructores-empty-icon">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </div>
+
+                    <h3>No se encontraron resultados</h3>
+
+                    <p>
+                        Intenta utilizar otro nombre,
+                        correo electrónico o estado.
+                    </p>
+
+                    <button type="button"
+                            class="instructores-btn-restablecer"
+                            id="restablecerBusquedaInstructor">
+
+                        Restablecer búsqueda
+
+                    </button>
+
+                </div>
+
+                <!-- CONTADOR DE RESULTADOS -->
+
+                <div class="instructores-listado-footer">
+
+                    <p id="contadorResultadosInstructores"
+                       role="status"
+                       aria-live="polite">
+
+                        Mostrando
+
+                        <strong id="instructoresVisibles"
+                                th:text="${totalInstructores}">
+                            0
+                        </strong>
+
+                        de
+
+                        <strong id="instructoresRegistrados"
+                                th:text="${totalInstructores}">
+                            0
+                        </strong>
+
+                        instructores.
+
+                    </p>
+
+                    <a class="instructores-link-asignaciones"
+                       th:href="@{/admin/asignaciones}">
+
+                        <i class="fa-solid fa-list-check"></i>
+
+                        Gestionar asignaciones
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 AVISO DE SUPERVISION
+            ================================== -->
+
+            <section class="instructores-aviso">
+
+                <div class="instructores-aviso-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Supervisión administrativa</h3>
+
+                    <p>
+                        El administrador puede gestionar las
+                        cuentas y asignaciones de los instructores,
+                        así como consultar su información académica.
+                        La edición del contenido educativo
+                        corresponde a los instructores autorizados.
+                    </p>
+
+                    <p>
+                        Las estadísticas representan el contenido
+                        de los cursos asignados y no necesariamente
+                        las publicaciones individuales de cada
+                        instructor.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- PIE DE PAGINA -->
+
+        <footer class="admin-footer">
+
+            <p>
+
+                &copy;
+
+                <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">
+                    2026
+                </span>
+
+                JJM Tecnologías Innovadoras.
+
+                Todos los derechos reservados.
+
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- =========================================
+         NAVEGACION MOVIL
+    ========================================== -->
+
+    <nav class="admin-mobile-navigation"
+         id="mobileNavigation"
+         aria-label="Navegación móvil"
+         hidden>
+
+        <a class="admin-mobile-link"
+           th:href="@{/admin/panel}">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Inicio</span>
+
+        </a>
+
+        <a class="admin-mobile-link"
+           th:href="@{/admin/usuarios}">
+
+            <i class="fa-solid fa-users"></i>
+
+            <span>Usuarios</span>
+
+        </a>
+
+        <a class="admin-mobile-link active"
+           th:href="@{/admin/instructores}"
+           aria-current="page">
+
+            <i class="fa-solid fa-chalkboard-user"></i>
+
+            <span>Instructores</span>
+
+        </a>
+
+        <a class="admin-mobile-link"
+           th:href="@{/admin/asignaciones}">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <span>Asignar</span>
+
+        </a>
+
+    </nav>
+
+    <!-- =========================================
+         MODAL DE REGISTRO DE INSTRUCTORES
+    ========================================== -->
+
+    <dialog class="instructores-modal"
+            id="modalInstructor"
+            aria-labelledby="tituloModalInstructor"
+            th:attr="data-abrir=${abrirFormulario == true}">
+
+        <div class="instructores-modal-content">
+
+            <!-- ENCABEZADO DEL MODAL -->
+
+            <div class="instructores-modal-header">
+
+                <div class="instructores-modal-icon">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                </div>
+
+                <div class="instructores-modal-heading">
+
+                    <h2 id="tituloModalInstructor">
+                        Registrar instructor
+                    </h2>
+
+                    <p>
+                        Crea una nueva cuenta de instructor.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="instructores-modal-close"
+                        id="cerrarModalInstructor"
+                        aria-label="Cerrar formulario">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <!-- ERROR DE REGISTRO -->
+
+            <div class="instructores-alert alerta-error"
+                 th:if="${abrirFormulario == true and mensajeError != null}"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <span th:text="${mensajeError}"></span>
+
+            </div>
+
+            <!-- FORMULARIO -->
+
+            <form class="instructores-form"
+                  id="formRegistroInstructor"
+                  th:action="@{/admin/instructores/registrar}"
+                  th:object="${registroInstructor}"
+                  method="post">
+
+                <!-- NOMBRE COMPLETO -->
+
+                <div class="instructores-form-group">
+
+                    <label for="nombreInstructor">
+
+                        Nombre completo
+
+                        <span class="campo-obligatorio">*</span>
+
+                    </label>
+
+                    <div class="instructores-form-input">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input type="text"
+                               id="nombreInstructor"
+                               th:field="*{nombreCompleto}"
+                               placeholder="Nombre y apellidos"
+                               autocomplete="name"
+                               minlength="3"
+                               maxlength="150"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- CORREO -->
+
+                <div class="instructores-form-group">
+
+                    <label for="correoInstructor">
+
+                        Correo electrónico
+
+                        <span class="campo-obligatorio">*</span>
+
+                    </label>
+
+                    <div class="instructores-form-input">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input type="email"
+                               id="correoInstructor"
+                               th:field="*{correo}"
+                               placeholder="instructor@ejemplo.com"
+                               autocomplete="email"
+                               maxlength="150"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTRASENA -->
+
+                <div class="instructores-form-group">
+
+                    <label for="passwordInstructor">
+
+                        Contraseña
+
+                        <span class="campo-obligatorio">*</span>
+
+                    </label>
+
+                    <div class="instructores-form-input">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="passwordInstructor"
+                               name="password"
+                               placeholder="Mínimo 8 caracteres"
+                               autocomplete="new-password"
+                               minlength="8"
+                               maxlength="72"
+                               aria-describedby="ayudaPasswordInstructor"
+                               required>
+
+                        <button type="button"
+                                class="instructores-toggle-password"
+                                data-password-target="passwordInstructor"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <small id="ayudaPasswordInstructor">
+
+                        Utiliza al menos 8 caracteres.
+                        Máximo 72 bytes.
+
+                    </small>
+
+                </div>
+
+                <!-- CONFIRMAR CONTRASENA -->
+
+                <div class="instructores-form-group">
+
+                    <label for="confirmarPasswordInstructor">
+
+                        Confirmar contraseña
+
+                        <span class="campo-obligatorio">*</span>
+
+                    </label>
+
+                    <div class="instructores-form-input">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="confirmarPasswordInstructor"
+                               name="confirmarPassword"
+                               placeholder="Repite la contraseña"
+                               autocomplete="new-password"
+                               minlength="8"
+                               maxlength="72"
+                               required>
+
+                        <button type="button"
+                                class="instructores-toggle-password"
+                                data-password-target="confirmarPasswordInstructor"
+                                aria-label="Mostrar confirmación de contraseña"
+                                aria-pressed="false">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <small class="instructores-password-error"
+                           id="errorPasswordInstructor"
+                           role="alert"
+                           hidden>
+
+                        Las contraseñas no coinciden.
+
+                    </small>
+
+                </div>
+
+                <!-- INFORMACION DEL ROL -->
+
+                <div class="instructores-form-aviso">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+                        La cuenta se registrará automáticamente
+                        con el rol Instructor y estará activa.
+                        Los cursos podrán asignarse posteriormente
+                        desde el módulo de Asignaciones.
+                    </p>
+
+                </div>
+
+                <!-- BOTONES -->
+
+                <div class="instructores-modal-actions">
+
+                    <button type="button"
+                            class="instructores-btn-cancelar"
+                            id="cancelarRegistroInstructor">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            class="instructores-btn-guardar"
+                            id="guardarInstructor">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Registrar instructor
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- =========================================
+         ARCHIVOS JAVASCRIPT
+    ========================================== -->
+
+    <script th:src="@{/js/admin.js}"
+            defer>
+    </script>
+
+    <script th:src="@{/js/instructores.js}"
+            defer>
+    </script>
+
+</body>
+
+</html>

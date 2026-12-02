@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JJM Tecnologías | Campus Virtual</title>
+
+    <link rel="icon" th:href="@{/img/logo1.jpeg}">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/inicio.css}">
+
+</head>
+
+<body>
+
+    <!-- MENU DE NAVEGACION -->
+
+    <header class="header">
+
+        <div class="nav-container">
+
+            <a class="marca" th:href="@{/}">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="Logo JJM Tecnologías">
+
+                <div>
+                    <strong>JJM TECNOLOGÍAS</strong>
+                    <span>CAMPUS VIRTUAL</span>
+                </div>
+
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="navegacion" id="navegacion">
+
+                <a th:href="@{/}" class="activo">
+                    Inicio
+                </a>
+
+                <a href="#catalogo">
+                    Catálogo
+                </a>
+
+                <button type="button"
+                        data-pendiente="Salas en vivo">
+                    Salas en vivo
+                </button>
+
+                <a th:href="@{/mi-aprendizaje}">
+                    Mi aprendizaje
+                </a>
+
+                <a th:href="@{/registro}"
+                   class="btn">
+                    Registrarse
+                </a>
+
+                <a th:href="@{/login}"
+                   class="btn btn-primary">
+                    Iniciar sesión
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- BIENVENIDA -->
+
+        <section class="bienvenida">
+
+            <span class="etiqueta">
+                CAMPUS VIRTUAL JJM
+            </span>
+
+            <h1>Construye tu futuro profesional.</h1>
+
+            <p>
+                Desarrolla nuevas habilidades tecnológicas,
+                aprende a tu ritmo y obtén tu certificado.
+            </p>
+
+        </section>
+
+        <!-- CURSO DESTACADO -->
+
+        <section class="destacado"
+                 th:if="${not #lists.isEmpty(cursos)}"
+                 th:with="curso=${cursos[0]}">
+
+            <div class="destacado-contenido">
+
+                <span class="etiqueta">
+                    CURSO DESTACADO
+                </span>
+
+                <h2 th:text="${curso.nombre}"></h2>
+
+                <p th:text="${curso.descripcion}"></p>
+
+                <div class="datos-curso">
+
+                    <span>5 módulos</span>
+
+                    <span th:text="${curso.horas + ' horas'}">
+                    </span>
+
+                    <span th:text="${curso.nivel}"></span>
+
+                </div>
+
+                <div class="precio-destacado"
+                     th:text="${'$' + curso.precio + ' MXN'}">
+                </div>
+
+                <a href="#catalogo" class="btn btn-primary">
+                    Explorar cursos →
+                </a>
+
+            </div>
+
+            <img class="destacado-imagen"
+                 th:src="@{${curso.imagen}}"
+                 th:alt="${curso.nombre}">
+
+        </section>
+
+        <!-- CATALOGO -->
+
+        <section id="catalogo" class="catalogo">
+
+            <div class="catalogo-encabezado">
+
+                <div>
+
+                    <span class="etiqueta">
+                        FORMACIÓN PROFESIONAL
+                    </span>
+
+                    <h2>Catálogo oficial de cursos</h2>
+
+                    <p th:text="${totalCursos + ' cursos disponibles'}">
+                    </p>
+
+                </div>
+
+                <input type="search"
+                       id="buscarCurso"
+                       placeholder="Buscar curso..."
+                       aria-label="Buscar curso">
+
+            </div>
+
+            <!-- FILTROS DE CURSOS -->
+
+            <div class="filtros">
+
+                <button class="filtro seleccionado"
+                        data-categoria="Todos">
+                    Todos
+                </button>
+
+                <button class="filtro"
+                        data-categoria="Desarrollo Web">
+                    Desarrollo Web
+                </button>
+
+                <button class="filtro"
+                        data-categoria="Desarrollo Móvil">
+                    Desarrollo Móvil
+                </button>
+
+                <button class="filtro"
+                        data-categoria="Bases de Datos">
+                    Bases de Datos
+                </button>
+
+                <button class="filtro"
+                        data-categoria="Ciberseguridad">
+                    Ciberseguridad
+                </button>
+
+                <button class="filtro"
+                        data-categoria="Cloud y DevOps">
+                    Cloud y DevOps
+                </button>
+
+            </div>
+
+            <!-- TARJETAS DE CURSOS -->
+
+            <div class="cursos-grid">
+
+                <article class="curso-card"
+                         th:each="curso : ${cursos}"
+                         th:attr="data-categoria=${curso.categoria}">
+
+                    <div class="curso-imagen">
+
+                        <img th:src="@{${curso.imagen}}"
+                             th:alt="${curso.nombre}"
+                             loading="lazy">
+
+                        <span class="nivel"
+                              th:text="${curso.nivel}">
+                        </span>
+
+                    </div>
+
+                    <div class="curso-contenido">
+
+                        <span class="categoria"
+                              th:text="${curso.categoria}">
+                        </span>
+
+                        <h3 th:text="${curso.nombre}"></h3>
+
+                        <p th:text="${curso.descripcion}"></p>
+
+                        <div class="datos-curso">
+
+                            <span>5 módulos</span>
+
+                            <span th:text="${curso.horas + ' horas'}">
+                            </span>
+
+                        </div>
+
+                        <span class="certificado">
+                            ✓ Certificado incluido
+                        </span>
+
+                        <div class="curso-footer">
+
+                            <div>
+
+                                <small>Pago único</small>
+
+                                <strong class="precio"
+                                        th:text="${'$' + curso.precio + ' MXN'}">
+                                </strong>
+
+                            </div>
+
+                            <!-- BOTON CONECTADO AL SISTEMA DE COMPRAS -->
+
+                            <a class="btn btn-primary"
+                               th:href="@{/compras/{id}(id=${curso.idCurso})}">
+
+                                Comprar
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p id="sinResultados" hidden>
+                No se encontraron cursos.
+            </p>
+
+        </section>
+
+        <!-- BENEFICIOS -->
+
+        <section class="beneficios">
+
+            <article>
+                <h3>Aprende a tu ritmo</h3>
+                <p>Completa los módulos de cada curso.</p>
+            </article>
+
+            <article>
+                <h3>Pago independiente</h3>
+                <p>Compra únicamente los cursos que necesites.</p>
+            </article>
+
+            <article>
+                <h3>Certificado digital</h3>
+                <p>Obtén tu certificado al finalizar los cinco módulos.</p>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer class="footer">
+
+        <div class="contenedor">
+
+            <strong>JJM TECNOLOGÍAS</strong>
+
+            <p>
+                INNOVADORAS, S.A. DE C.V.
+            </p>
+
+            <small>
+                © 2026 JJM Tecnologías.
+                Todos los derechos reservados.
+            </small>
+
+        </div>
+
+    </footer>
+
+    <script th:src="@{/js/inicio.js}"></script>
+
+</body>
+
+</html>

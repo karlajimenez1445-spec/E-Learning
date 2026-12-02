@@ -1,0 +1,1843 @@
+/* ==================================================
+   JJM E-LEARNING
+   PANEL DEL INSTRUCTOR
+   ================================================== */
+
+/* ==================================================
+   1. VARIABLES Y CONFIGURACION GENERAL
+   ================================================== */
+
+.instructor-body {
+    --ins-primary: #1D4ED8;
+    --ins-primary-hover: #1E40AF;
+    --ins-secondary: #0F172A;
+    --ins-tertiary: #0284C7;
+    --ins-text: #334155;
+    --ins-muted: #64748B;
+    --ins-background: #F1F5F9;
+    --ins-white: #FFFFFF;
+    --ins-border: #E2E8F0;
+
+    --ins-sidebar-width: 270px;
+    --ins-header-height: 76px;
+
+    --ins-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --ins-transition: 0.25s ease;
+
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    background: var(--ins-background);
+    color: var(--ins-text);
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.instructor-body *,
+.instructor-body *::before,
+.instructor-body *::after {
+    box-sizing: border-box;
+}
+
+.instructor-body h1,
+.instructor-body h2,
+.instructor-body h3 {
+    font-family: 'Hanken Grotesk', sans-serif;
+    color: var(--ins-secondary);
+    line-height: 1.25;
+    margin: 0;
+}
+
+.instructor-body p {
+    margin: 0;
+}
+
+.instructor-body a {
+    text-decoration: none;
+}
+
+.instructor-body button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.instructor-body button:disabled {
+    cursor: not-allowed;
+}
+
+.instructor-body a:focus-visible,
+.instructor-body button:focus-visible {
+    outline: 3px solid #38BDF8;
+    outline-offset: 3px;
+}
+
+.instructor-body img {
+    max-width: 100%;
+}
+
+.instructor-body [hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   2. MENU LATERAL
+   ================================================== */
+
+.instructor-body .instructor-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: var(--ins-sidebar-width);
+    height: 100vh;
+    height: 100dvh;
+
+    background: var(--ins-secondary);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 18px;
+
+    color: var(--ins-white);
+
+    overflow-y: auto;
+
+    z-index: 1100;
+
+    transition: transform var(--ins-transition);
+}
+
+.instructor-body .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 4px 24px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.instructor-body .sidebar-logo {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+
+    background: var(--ins-white);
+
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.instructor-body .brand-information {
+    min-width: 0;
+}
+
+.instructor-body .brand-information h2 {
+    color: var(--ins-white);
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.instructor-body .brand-information span {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+
+/* ==================================================
+   3. INFORMACION DEL INSTRUCTOR
+   ================================================== */
+
+.instructor-body .sidebar-user {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 22px 0;
+    padding: 14px 12px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.instructor-body .sidebar-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    background: var(--ins-primary);
+    color: var(--ins-white);
+
+    border-radius: 50%;
+
+    font-size: 17px;
+}
+
+.instructor-body .sidebar-user-information {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.instructor-body .sidebar-user-information strong {
+    color: var(--ins-white);
+
+    font-size: 13px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.instructor-body .sidebar-user-information span {
+    color: #94A3B8;
+
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   4. NAVEGACION LATERAL
+   ================================================== */
+
+.instructor-body .sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    flex: 1;
+}
+
+.instructor-body .navigation-title {
+    color: #94A3B8;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    margin: 20px 10px 8px;
+}
+
+.instructor-body .sidebar-link {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    min-height: 46px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: #CBD5E1;
+
+    text-align: left;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background var(--ins-transition),
+        color var(--ins-transition);
+}
+
+.instructor-body .sidebar-link i {
+    width: 19px;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    flex-shrink: 0;
+}
+
+.instructor-body .sidebar-link span {
+    flex: 1;
+}
+
+.instructor-body .sidebar-link:hover:not(:disabled) {
+    background: #1E293B;
+    color: var(--ins-white);
+}
+
+.instructor-body .sidebar-link.active {
+    background: var(--ins-primary);
+    color: var(--ins-white);
+}
+
+.instructor-body .sidebar-link:disabled {
+    opacity: 0.55;
+}
+
+.instructor-body .sidebar-link small {
+    color: #CBD5E1;
+    font-size: 9px;
+}
+
+
+/* ==================================================
+   5. CERRAR SESION
+   ================================================== */
+
+.instructor-body .sidebar-footer {
+    margin-top: 24px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.instructor-body .sidebar-footer form {
+    margin: 0;
+}
+
+.instructor-body .logout-button {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    min-height: 46px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: var(--ins-white);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background var(--ins-transition),
+        border-color var(--ins-transition);
+}
+
+.instructor-body .logout-button:hover {
+    background: #B91C1C;
+    border-color: #B91C1C;
+}
+
+
+/* ==================================================
+   6. CONTENEDOR PRINCIPAL
+   ================================================== */
+
+.instructor-body .instructor-layout {
+    margin-left: var(--ins-sidebar-width);
+
+    min-width: 0;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==================================================
+   7. ENCABEZADO SUPERIOR
+   ================================================== */
+
+.instructor-body .instructor-header {
+    position: sticky;
+
+    top: 0;
+
+    min-height: var(--ins-header-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding: 14px 32px;
+
+    background: var(--ins-white);
+
+    border-bottom: 1px solid var(--ins-border);
+
+    z-index: 900;
+}
+
+.instructor-body .header-left,
+.instructor-body .header-right {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    min-width: 0;
+}
+
+.instructor-body .header-breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--ins-muted);
+
+    font-size: 13px;
+}
+
+.instructor-body .header-breadcrumb i {
+    font-size: 10px;
+}
+
+.instructor-body .header-breadcrumb strong {
+    color: var(--ins-secondary);
+}
+
+.instructor-body .menu-toggle,
+.instructor-body .notification-button {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--ins-border);
+
+    border-radius: 10px;
+
+    background: var(--ins-white);
+
+    color: var(--ins-secondary);
+
+    font-size: 18px;
+}
+
+.instructor-body .menu-toggle {
+    display: none;
+}
+
+.instructor-body .notification-button:disabled {
+    opacity: 0.55;
+}
+
+.instructor-body .header-profile {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.instructor-body .header-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #DBEAFE;
+
+    color: var(--ins-primary);
+}
+
+.instructor-body .header-profile-information {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.instructor-body .header-profile-information strong {
+    color: var(--ins-secondary);
+
+    font-size: 13px;
+
+    max-width: 200px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.instructor-body .header-profile-information span {
+    font-size: 12px;
+    color: var(--ins-muted);
+}
+
+
+/* ==================================================
+   8. CONTENIDO PRINCIPAL
+   ================================================== */
+
+.instructor-body .instructor-main {
+    width: 100%;
+
+    max-width: 1600px;
+
+    margin: 0 auto;
+
+    padding: 30px 32px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.instructor-body .page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.instructor-body .page-heading h1 {
+    font-size: 30px;
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+.instructor-body .page-heading p {
+    color: var(--ins-muted);
+}
+
+.instructor-body .role-badge {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    background: #DBEAFE;
+
+    color: var(--ins-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    flex-shrink: 0;
+}
+
+
+/* ==================================================
+   9. TARJETA DE BIENVENIDA
+   ================================================== */
+
+.instructor-body .welcome-banner {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    min-height: 220px;
+
+    padding: 34px;
+
+    margin-bottom: 28px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        120deg,
+        #1E40AF,
+        #1D4ED8,
+        #0284C7
+    );
+
+    overflow: hidden;
+
+    box-shadow: var(--ins-shadow);
+}
+
+.instructor-body .welcome-content {
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 680px;
+
+    min-width: 0;
+}
+
+.instructor-body .welcome-label {
+    color: #DBEAFE;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.instructor-body .welcome-content h2 {
+    color: var(--ins-white);
+
+    font-size: clamp(25px, 3vw, 36px);
+
+    font-weight: 800;
+
+    margin: 12px 0;
+
+    overflow-wrap: anywhere;
+}
+
+.instructor-body .welcome-content p {
+    color: #EFF6FF;
+
+    max-width: 560px;
+
+    margin-bottom: 22px;
+}
+
+.instructor-body .welcome-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border-radius: 9px;
+
+    background: var(--ins-white);
+
+    color: var(--ins-primary);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    transition: background var(--ins-transition);
+}
+
+.instructor-body .welcome-button:hover {
+    background: #DBEAFE;
+}
+
+.instructor-body .welcome-decoration {
+    color: rgba(255, 255, 255, 0.18);
+
+    font-size: clamp(70px, 10vw, 150px);
+
+    line-height: 1;
+
+    padding: 12px;
+
+    flex-shrink: 0;
+}
+
+
+/* ==================================================
+   10. TARJETAS DE ESTADISTICAS
+   ================================================== */
+
+.instructor-body .statistics-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 36px;
+}
+
+.instructor-body .stat-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--ins-white);
+
+    border: 1px solid var(--ins-border);
+
+    border-radius: 14px;
+
+    box-shadow: var(--ins-shadow);
+
+    transition:
+        transform var(--ins-transition),
+        box-shadow var(--ins-transition);
+}
+
+.instructor-body .stat-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+}
+
+.instructor-body .stat-icon {
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+.instructor-body .stat-icon-blue {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.instructor-body .stat-icon-cyan {
+    background: #E0F2FE;
+    color: #0369A1;
+}
+
+.instructor-body .stat-icon-green {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.instructor-body .stat-icon-purple {
+    background: #EDE9FE;
+    color: #7C3AED;
+}
+
+.instructor-body .stat-information {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.instructor-body .stat-information > span {
+    color: var(--ins-muted);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.instructor-body .stat-information strong {
+    font-family: 'Hanken Grotesk', sans-serif;
+
+    color: var(--ins-secondary);
+
+    font-size: 32px;
+    font-weight: 800;
+
+    line-height: 1.3;
+
+    margin: 4px 0;
+
+    overflow-wrap: anywhere;
+}
+
+.instructor-body .stat-information small {
+    color: var(--ins-muted);
+
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   11. ENCABEZADOS DE SECCIONES
+   ================================================== */
+
+.instructor-body .assigned-courses,
+.instructor-body .instructor-tools {
+    margin-bottom: 36px;
+
+    scroll-margin-top: calc(var(--ins-header-height) + 20px);
+}
+
+.instructor-body .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.instructor-body .section-heading h2 {
+    font-size: 24px;
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+.instructor-body .section-heading p {
+    color: var(--ins-muted);
+
+    font-size: 13px;
+}
+
+.instructor-body .courses-counter {
+    background: #DBEAFE;
+
+    color: var(--ins-primary);
+
+    padding: 8px 14px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    flex-shrink: 0;
+}
+
+
+/* ==================================================
+   12. TARJETAS DE CURSOS
+   ================================================== */
+
+.instructor-body .instructor-courses-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+.instructor-body .instructor-course-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--ins-white);
+
+    border: 1px solid var(--ins-border);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: var(--ins-shadow);
+
+    transition:
+        transform var(--ins-transition),
+        box-shadow var(--ins-transition);
+}
+
+.instructor-body .instructor-course-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+}
+
+.instructor-body .course-image-container {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    background: #DBEAFE;
+
+    overflow: hidden;
+}
+
+.instructor-body .instructor-course-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.35s ease;
+}
+
+.instructor-body .instructor-course-card:hover
+.instructor-course-image {
+    transform: scale(1.04);
+}
+
+.instructor-body .course-image-placeholder {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #DBEAFE,
+        #BFDBFE
+    );
+
+    color: var(--ins-primary);
+
+    font-size: 48px;
+}
+
+.instructor-body .course-status {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: #DCFCE7;
+
+    color: #166534;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* ==================================================
+   13. INFORMACION DE LOS CURSOS
+   ================================================== */
+
+.instructor-body .course-card-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 20px;
+
+    min-width: 0;
+}
+
+.instructor-body .course-category {
+    color: var(--ins-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+}
+
+.instructor-body .course-card-content h3 {
+    font-size: 20px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.instructor-body .course-description {
+    color: var(--ins-muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+    overflow-wrap: anywhere;
+}
+
+.instructor-body .course-metadata {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    color: var(--ins-muted);
+
+    font-size: 12px;
+
+    margin-top: auto;
+
+    padding: 14px 0;
+
+    border-top: 1px solid var(--ins-border);
+
+    border-bottom: 1px solid var(--ins-border);
+}
+
+.instructor-body .course-metadata > span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+.instructor-body .course-metadata i {
+    color: var(--ins-primary);
+}
+
+
+/* ==================================================
+   14. ESTADISTICAS DE CADA CURSO
+   ================================================== */
+
+.instructor-body .course-statistics {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin: 16px 0;
+}
+
+.instructor-body .course-statistics > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 3px;
+
+    padding: 12px 8px;
+
+    border-radius: 10px;
+
+    background: #F8FAFC;
+}
+
+.instructor-body .course-statistics i {
+    color: var(--ins-primary);
+
+    font-size: 17px;
+}
+
+.instructor-body .course-statistics strong {
+    color: var(--ins-secondary);
+
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.instructor-body .course-statistics span {
+    color: var(--ins-muted);
+
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   15. BOTON GESTIONAR CONTENIDO
+   ================================================== */
+
+.instructor-body .manage-course-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--ins-primary);
+
+    color: var(--ins-white);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    text-align: center;
+
+    transition: background var(--ins-transition);
+}
+
+.instructor-body .manage-course-button:hover:not(:disabled) {
+    background: var(--ins-primary-hover);
+}
+
+.instructor-body .manage-course-button:disabled {
+    background: #E2E8F0;
+
+    color: #475569;
+}
+
+
+/* ==================================================
+   16. ESTADO SIN CURSOS ASIGNADOS
+   ================================================== */
+
+.instructor-body .empty-courses {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 48px 24px;
+
+    background: var(--ins-white);
+
+    border: 1px dashed #CBD5E1;
+
+    border-radius: 16px;
+}
+
+.instructor-body .empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 84px;
+    height: 84px;
+
+    margin-bottom: 20px;
+
+    border-radius: 50%;
+
+    background: #EFF6FF;
+
+    color: var(--ins-primary);
+
+    font-size: 34px;
+}
+
+.instructor-body .empty-courses h3 {
+    font-size: 22px;
+    font-weight: 800;
+
+    margin-bottom: 12px;
+}
+
+.instructor-body .empty-courses p {
+    max-width: 460px;
+
+    color: var(--ins-muted);
+}
+
+
+/* ==================================================
+   17. HERRAMIENTAS DEL INSTRUCTOR
+   ================================================== */
+
+.instructor-body .tools-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.instructor-body .tool-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    border: 1px solid var(--ins-border);
+
+    border-radius: 14px;
+
+    background: var(--ins-white);
+
+    box-shadow: var(--ins-shadow);
+}
+
+.instructor-body .tool-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 16px;
+
+    border-radius: 12px;
+
+    background: #EFF6FF;
+
+    color: var(--ins-primary);
+
+    font-size: 21px;
+}
+
+.instructor-body .tool-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.instructor-body .tool-card p {
+    color: var(--ins-muted);
+
+    font-size: 12px;
+
+    margin-bottom: 20px;
+}
+
+.instructor-body .tool-button {
+    width: 100%;
+
+    min-height: 44px;
+
+    margin-top: auto;
+
+    padding: 10px;
+
+    border: 1px solid #CBD5E1;
+
+    border-radius: 8px;
+
+    background: var(--ins-white);
+
+    color: var(--ins-primary);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.instructor-body .tool-button:disabled {
+    background: #F1F5F9;
+
+    color: #475569;
+}
+
+
+/* ==================================================
+   18. PIE DE PAGINA
+   ================================================== */
+
+.instructor-body .instructor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 20px 32px;
+
+    border-top: 1px solid var(--ins-border);
+
+    background: var(--ins-white);
+
+    color: var(--ins-muted);
+
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   19. ELEMENTOS DE NAVEGACION MOVIL
+   ================================================== */
+
+.instructor-body .sidebar-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.60);
+
+    z-index: 1050;
+}
+
+.instructor-body .mobile-navigation {
+    display: none;
+}
+
+
+/* ==================================================
+   20. RESPONSIVE - COMPUTADORAS MEDIANAS
+   ================================================== */
+
+@media (max-width: 1400px) {
+
+    .instructor-body .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-body .instructor-courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-body .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==================================================
+   21. RESPONSIVE - LAPTOPS Y TABLETAS
+   ================================================== */
+
+@media (max-width: 1100px) {
+
+    .instructor-body {
+        --ins-sidebar-width: 240px;
+    }
+
+    .instructor-body .instructor-main {
+        padding: 24px;
+    }
+
+    .instructor-body .instructor-header {
+        padding: 14px 24px;
+    }
+
+    .instructor-body .welcome-banner {
+        padding: 28px;
+    }
+
+    .instructor-body .welcome-decoration {
+        font-size: 85px;
+    }
+
+    .instructor-body .stat-card {
+        padding: 16px;
+    }
+
+}
+
+
+/* ==================================================
+   22. RESPONSIVE - MENU DESPLEGABLE
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .instructor-body {
+        --ins-sidebar-width: 280px;
+        --ins-header-height: 68px;
+    }
+
+    .instructor-body .instructor-sidebar {
+        transform: translateX(-100%);
+
+        width: min(280px, 85vw);
+
+        visibility: hidden;
+    }
+
+    .instructor-body .instructor-sidebar.is-open {
+        transform: translateX(0);
+
+        visibility: visible;
+    }
+
+    .instructor-body.sidebar-open {
+        overflow: hidden;
+    }
+
+    .instructor-body .instructor-layout {
+        margin-left: 0;
+    }
+
+    .instructor-body .menu-toggle {
+        display: grid;
+    }
+
+    .instructor-body .instructor-main {
+        padding: 24px;
+    }
+
+    .instructor-body .welcome-banner {
+        min-height: 200px;
+    }
+
+}
+
+
+/* ==================================================
+   23. RESPONSIVE - CELULARES
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .instructor-body {
+        font-size: 13px;
+    }
+
+    .instructor-body .instructor-header {
+        padding: 10px 14px;
+
+        gap: 10px;
+    }
+
+    .instructor-body .header-left,
+    .instructor-body .header-right {
+        gap: 10px;
+    }
+
+    .instructor-body .header-breadcrumb {
+        font-size: 12px;
+
+        gap: 6px;
+    }
+
+    .instructor-body .header-profile-information {
+        display: none;
+    }
+
+    .instructor-body .notification-button {
+        display: none;
+    }
+
+    .instructor-body .instructor-main {
+        padding: 18px 14px;
+    }
+
+    .instructor-body .page-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        margin-bottom: 18px;
+    }
+
+    .instructor-body .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .instructor-body .role-badge {
+        display: none;
+    }
+
+    .instructor-body .welcome-banner {
+        min-height: auto;
+
+        padding: 24px 20px;
+
+        border-radius: 14px;
+
+        margin-bottom: 20px;
+    }
+
+    .instructor-body .welcome-content h2 {
+        font-size: 26px;
+    }
+
+    .instructor-body .welcome-content p {
+        font-size: 13px;
+    }
+
+    .instructor-body .welcome-decoration {
+        display: none;
+    }
+
+    .instructor-body .welcome-button {
+        width: 100%;
+    }
+
+    .instructor-body .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+        margin-bottom: 28px;
+    }
+
+    .instructor-body .stat-card {
+        flex-direction: column;
+
+        gap: 10px;
+
+        padding: 14px;
+
+        border-radius: 12px;
+    }
+
+    .instructor-body .stat-icon {
+        width: 38px;
+        height: 38px;
+
+        font-size: 17px;
+    }
+
+    .instructor-body .stat-information strong {
+        font-size: 28px;
+    }
+
+    .instructor-body .stat-information > span {
+        font-size: 11px;
+    }
+
+    .instructor-body .stat-information small {
+        font-size: 10px;
+    }
+
+    .instructor-body .section-heading {
+        flex-wrap: wrap;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .instructor-body .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .instructor-body .instructor-courses-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 18px;
+    }
+
+    .instructor-body .course-card-content {
+        padding: 18px;
+    }
+
+    .instructor-body .course-card-content h3 {
+        font-size: 20px;
+    }
+
+    .instructor-body .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .instructor-body .tool-card {
+        padding: 15px;
+    }
+
+    .instructor-body .tool-card h3 {
+        font-size: 15px;
+    }
+
+    .instructor-body .empty-courses {
+        padding: 36px 18px;
+    }
+
+    .instructor-body .empty-courses h3 {
+        font-size: 19px;
+    }
+
+    .instructor-body .instructor-footer {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 20px 14px;
+    }
+
+    /* NAVEGACION INFERIOR */
+
+    .instructor-body .mobile-navigation {
+        position: fixed;
+
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        display: grid;
+
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        min-height: 65px;
+
+        padding: 6px 8px
+            calc(6px + env(safe-area-inset-bottom, 0px));
+
+        background: var(--ins-white);
+
+        border-top: 1px solid var(--ins-border);
+
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+
+        z-index: 1000;
+    }
+
+    .instructor-body .mobile-nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 4px;
+
+        min-height: 48px;
+
+        padding: 5px 2px;
+
+        border: none;
+
+        border-radius: 8px;
+
+        background: transparent;
+
+        color: var(--ins-muted);
+
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .instructor-body .mobile-nav-link i {
+        font-size: 19px;
+    }
+
+    .instructor-body .mobile-nav-link.active {
+        background: #EFF6FF;
+
+        color: var(--ins-primary);
+    }
+
+    .instructor-body .mobile-nav-link:disabled {
+        opacity: 0.5;
+    }
+
+    .instructor-body.mobile-nav-enabled
+    .instructor-layout {
+        padding-bottom:
+            calc(75px + env(safe-area-inset-bottom, 0px));
+    }
+
+}
+
+
+/* ==================================================
+   24. RESPONSIVE - CELULARES PEQUENOS
+   ================================================== */
+
+@media (max-width: 360px) {
+
+    .instructor-body .instructor-main {
+        padding: 14px 10px;
+    }
+
+    .instructor-body .welcome-banner {
+        padding: 20px 16px;
+    }
+
+    .instructor-body .welcome-content h2 {
+        font-size: 23px;
+    }
+
+    .instructor-body .stat-card {
+        padding: 12px;
+    }
+
+    .instructor-body .tools-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .instructor-body .header-breadcrumb {
+        gap: 4px;
+    }
+
+}
+
+
+/* ==================================================
+   25. ACCESIBILIDAD
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instructor-body *,
+    .instructor-body *::before,
+    .instructor-body *::after {
+        transition: none !important;
+
+        animation: none !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* ==================================================
+   26. BOTON PARA CERRAR EL MENU MOVIL
+   ================================================== */
+
+.instructor-body .sidebar-close {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+
+    border-radius: 9px;
+
+    background: #1E293B;
+
+    color: var(--ins-white);
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition:
+        background var(--ins-transition),
+        border-color var(--ins-transition);
+}
+
+.instructor-body .sidebar-close:hover {
+    background: #334155;
+
+    border-color: rgba(255, 255, 255, 0.40);
+}
+
+.instructor-body .sidebar-close:active {
+    background: var(--ins-primary);
+}
+
+.instructor-body .sidebar-close:focus-visible {
+    outline: 3px solid #38BDF8;
+
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   27. ADAPTACION DEL BOTON A TABLETAS Y CELULARES
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .instructor-body .sidebar-brand {
+        position: relative;
+
+        padding-top: 48px;
+    }
+
+    .instructor-body .sidebar-close {
+        position: absolute;
+
+        top: 0;
+        right: 0;
+
+        display: grid;
+
+        place-items: center;
+    }
+
+    .instructor-body .instructor-sidebar {
+        overscroll-behavior: contain;
+
+        padding-bottom:
+            calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .instructor-body .sidebar-link {
+        flex-shrink: 0;
+    }
+
+    .instructor-body .sidebar-footer {
+        flex-shrink: 0;
+    }
+
+}
+
+
+/* ==================================================
+   28. AJUSTES PARA CELULARES PEQUENOS
+   ================================================== */
+
+@media (max-width: 360px) {
+
+    .instructor-body .instructor-sidebar {
+        padding-left: 12px;
+
+        padding-right: 12px;
+    }
+
+    .instructor-body .sidebar-logo {
+        width: 42px;
+
+        height: 42px;
+    }
+
+    .instructor-body .brand-information h2 {
+        font-size: 17px;
+    }
+
+    .instructor-body .sidebar-link {
+        gap: 8px;
+
+        padding: 10px;
+
+        font-size: 12px;
+    }
+
+    .instructor-body .sidebar-link small {
+        font-size: 8px;
+    }
+
+}
+
+/* ==================================================
+   FIN DE INSTRUCTOR.CSS
+   ================================================== */

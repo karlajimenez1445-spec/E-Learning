@@ -1,0 +1,1397 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   1. VARIABLES INSTITUCIONALES
+========================================== */
+
+:root {
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --secondary: #0F172A;
+    --tertiary: #0284C7;
+    --neutral: #64748B;
+    --background: #F1F5F9;
+    --white: #FFFFFF;
+    --border: #E2E8F0;
+    --blue-light: #DBEAFE;
+    --blue-soft: #EFF6FF;
+    --success: #15803D;
+    --success-light: #DCFCE7;
+    --warning: #B45309;
+    --warning-light: #FFFBEB;
+    --danger: #DC2626;
+    --danger-light: #FEF2F2;
+}
+
+/* ==========================================
+   2. ESTILOS GENERALES
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.contenido-body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--secondary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.contenido-body h1,
+.contenido-body h2,
+.contenido-body h3 {
+    font-family: 'Hanken Grotesk', sans-serif;
+    line-height: 1.25;
+}
+
+.contenido-body a {
+    text-decoration: none;
+}
+
+.contenido-body button {
+    font-family: inherit;
+}
+
+.contenido-body [hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   3. ENCABEZADO
+========================================== */
+
+.contenido-header {
+    width: 100%;
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.contenido-nav {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.contenido-logo,
+.contenido-marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--white);
+}
+
+.contenido-logo img,
+.contenido-marca img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: var(--white);
+}
+
+.contenido-logo span,
+.contenido-marca span,
+.contenido-marca strong {
+    color: var(--white);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.contenido-acciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contenido-acciones form {
+    margin: 0;
+}
+
+/* ==========================================
+   4. BOTONES
+========================================== */
+
+.contenido-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.contenido-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.contenido-btn-secundario {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.contenido-btn-secundario:hover:not(:disabled) {
+    background: var(--blue-soft);
+    color: var(--primary-hover);
+}
+
+.contenido-btn:disabled {
+    background: #E2E8F0;
+    border-color: #CBD5E1;
+    color: #64748B;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.contenido-btn:focus-visible,
+.modulo-item:focus-visible,
+.modulo-enlace:focus-visible,
+.leccion-enlace:focus-visible {
+    outline: 3px solid #38BDF8;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   5. CONTENEDOR PRINCIPAL
+========================================== */
+
+.contenido-contenedor {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 75vh;
+    margin: 0 auto;
+    padding: 35px 40px 60px;
+}
+
+/* ==========================================
+   6. INFORMACION DEL CURSO
+========================================== */
+
+.curso-encabezado {
+    margin-bottom: 28px;
+}
+
+.curso-categoria,
+.contenido-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+    border-radius: 30px;
+    background: var(--blue-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.curso-encabezado h1 {
+    margin: 0 0 12px;
+    color: var(--secondary);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+}
+
+.curso-encabezado p {
+    max-width: 950px;
+    margin: 0;
+    color: var(--neutral);
+    font-size: 15px;
+}
+
+/* ==========================================
+   7. RESUMEN DEL PROGRESO ACADEMICO
+========================================== */
+
+.progreso-resumen {
+    width: 100%;
+    margin-bottom: 28px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.progreso-resumen-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.progreso-resumen-encabezado h2 {
+    margin: 0 0 6px;
+    color: var(--secondary);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.progreso-resumen-encabezado p {
+    margin: 0;
+    color: var(--neutral);
+    font-size: 14px;
+}
+
+.progreso-porcentaje {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+}
+
+.progreso-porcentaje strong {
+    color: var(--primary);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.progreso-porcentaje span {
+    margin-top: 4px;
+    color: var(--neutral);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   8. BARRA DE PROGRESO
+========================================== */
+
+.progreso-barra-contenedor {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.progreso-barra {
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    border: none;
+    border-radius: 20px;
+    background: #E2E8F0;
+}
+
+.progreso-barra::-webkit-progress-bar {
+    background: #E2E8F0;
+    border-radius: 20px;
+}
+
+.progreso-barra::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #1D4ED8,
+        #0284C7
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.progreso-barra::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        #1D4ED8,
+        #0284C7
+    );
+    border-radius: 20px;
+}
+
+/* ==========================================
+   9. ESTADISTICAS DEL PROGRESO
+========================================== */
+
+.progreso-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.progreso-estadistica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 20px 12px;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    background: var(--blue-soft);
+    text-align: center;
+}
+
+.progreso-estadistica span {
+    color: var(--neutral);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.progreso-estadistica strong {
+    color: var(--primary);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.progreso-completados {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+}
+
+.progreso-completados strong {
+    color: var(--success);
+}
+
+.progreso-pendientes {
+    background: var(--warning-light);
+    border-color: #FDE68A;
+}
+
+.progreso-pendientes strong {
+    color: var(--warning);
+}
+
+.progreso-curso-finalizado {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #86EFAC;
+    border-radius: 10px;
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.progreso-curso-finalizado strong {
+    font-size: 18px;
+}
+
+.progreso-curso-finalizado p {
+    margin: 4px 0 0;
+}
+
+/* ==========================================
+   10. DISTRIBUCION DEL CONTENIDO
+========================================== */
+
+.contenido-distribucion {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+    gap: 25px;
+}
+
+/* ==========================================
+   11. MENU LATERAL
+========================================== */
+
+.modulos-sidebar {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--white);
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+}
+
+.modulos-sidebar h2 {
+    margin: 0 0 8px;
+    color: var(--secondary);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.modulos-sidebar > p,
+.sidebar-descripcion {
+    margin: 0 0 20px;
+    color: var(--neutral);
+    font-size: 13px;
+}
+
+.modulos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modulo-grupo {
+    width: 100%;
+}
+
+/* ==========================================
+   12. TARJETAS DE LOS MODULOS
+========================================== */
+
+.modulo-item,
+.modulo-enlace {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #F8FAFC;
+    color: var(--secondary);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.modulo-item:hover,
+.modulo-enlace:hover {
+    background: var(--blue-soft);
+    border-color: #93C5FD;
+}
+
+.modulo-activo {
+    background: var(--blue-soft);
+    border-color: var(--primary);
+    box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.modulo-numero {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.modulo-activo .modulo-numero {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.modulo-info,
+.modulo-datos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+.modulo-info strong,
+.modulo-datos strong {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.modulo-info small,
+.modulo-datos small {
+    color: var(--neutral);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.modulo-estado {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.modulo-estado-pendiente {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.modulo-estado-completado {
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.modulo-completado {
+    border-color: #86EFAC;
+}
+
+.modulo-completado:not(.modulo-activo) {
+    background: #F0FDF4;
+}
+
+.modulo-completado .modulo-numero {
+    background: var(--success);
+    color: var(--white);
+}
+
+.modulo-check {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--success-light);
+    color: var(--success);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* ==========================================
+   13. LISTA DE LECCIONES
+========================================== */
+
+.lecciones-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 4px 15px;
+    padding: 8px 0 8px 12px;
+    border-left: 2px solid #BFDBFE;
+}
+
+.lecciones-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    padding: 0 4px;
+}
+
+.lecciones-encabezado strong {
+    color: var(--neutral);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lecciones-encabezado span {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--blue-soft);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.leccion-enlace {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: #F8FAFC;
+    color: var(--secondary);
+    transition: background 0.2s ease;
+}
+
+.leccion-enlace:hover {
+    background: var(--blue-soft);
+}
+
+.leccion-activa {
+    border-color: #93C5FD;
+    background: var(--blue-light);
+}
+
+.leccion-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: var(--neutral);
+    font-size: 10px;
+}
+
+.leccion-activa .leccion-icono {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.leccion-datos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.leccion-datos strong {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.leccion-activa .leccion-datos strong {
+    color: var(--primary);
+}
+
+.leccion-datos small {
+    color: var(--neutral);
+    font-size: 10px;
+}
+
+.lecciones-vacias {
+    padding: 14px 10px;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    background: #F8FAFC;
+    color: var(--neutral);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ==========================================
+   14. CONTENIDO PRINCIPAL DEL MODULO
+========================================== */
+
+.modulo-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.leccion-encabezado,
+.modulo-detalle,
+.material-card,
+.progreso-card,
+.navegacion-card {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--white);
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+.leccion-indicadores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.leccion-indicadores > span:first-child {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.leccion-contador {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--blue-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.leccion-encabezado h2 {
+    margin: 0;
+    color: var(--secondary);
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   15. REPRODUCTOR DE VIDEO
+========================================== */
+
+.video-contenedor {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #000000;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.reproductor-video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    object-fit: contain;
+}
+
+.video-pendiente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 250px;
+    aspect-ratio: 16 / 9;
+    padding: 25px;
+    background: var(--secondary);
+    color: var(--white);
+    text-align: center;
+}
+
+.video-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border: 1px solid #475569;
+    border-radius: 50%;
+    background: #334155;
+    color: var(--white);
+    font-size: 25px;
+}
+
+.video-pendiente h3 {
+    margin: 0;
+    color: var(--white);
+    font-size: 23px;
+}
+
+.video-pendiente p {
+    max-width: 420px;
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+/* ==========================================
+   16. INFORMACION DE LA LECCION
+========================================== */
+
+.modulo-detalle h2,
+.material-card h2,
+.progreso-card h2,
+.navegacion-card h2 {
+    margin: 0 0 18px;
+    color: var(--secondary);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.modulo-detalle h3 {
+    margin: 0 0 10px;
+    color: var(--secondary);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.modulo-detalle p {
+    margin: 0;
+    color: var(--neutral);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.leccion-descripcion {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.leccion-descripcion p {
+    white-space: pre-wrap;
+}
+
+.modulo-duracion {
+    display: inline-flex;
+    margin-top: 15px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: var(--blue-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   17. DOCUMENTOS PDF
+========================================== */
+
+.documento-disponible,
+.documento-pendiente {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #F8FAFC;
+}
+
+.documento-disponible {
+    border-color: #BFDBFE;
+    background: var(--blue-soft);
+}
+
+.pdf-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 58px;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    background: var(--danger-light);
+    color: var(--danger);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.documento-informacion {
+    flex: 1;
+    min-width: 0;
+}
+
+.documento-disponible strong,
+.documento-pendiente strong {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.documento-disponible p,
+.documento-pendiente p {
+    margin: 5px 0 0;
+    color: var(--neutral);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.documento-btn {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   18. PROGRESO DEL MODULO
+========================================== */
+
+.progreso-card {
+    border-left: 4px solid var(--primary);
+}
+
+.progreso-modulo-pendiente {
+    margin-bottom: 18px;
+}
+
+.progreso-modulo-pendiente p {
+    margin: 0;
+    color: var(--neutral);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.progreso-modulo-finalizado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+    padding: 18px;
+    border: 1px solid #BBF7D0;
+    border-radius: 11px;
+    background: #F0FDF4;
+}
+
+.progreso-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--success);
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.progreso-modulo-finalizado strong {
+    color: var(--success);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.progreso-modulo-finalizado p {
+    margin: 5px 0 0;
+    color: var(--success);
+    font-size: 13px;
+}
+
+/* ==========================================
+   19. BOTON COMPLETAR MODULO
+========================================== */
+
+.btn-completar-modulo {
+    min-height: 48px;
+    padding: 13px 24px;
+    border-color: var(--success);
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-completar-modulo:hover:not(:disabled) {
+    border-color: #166534;
+    background: #166534;
+    color: var(--white);
+}
+
+.btn-completar-modulo:disabled {
+    border-color: #CBD5E1;
+    background: #E2E8F0;
+    color: var(--neutral);
+}
+
+.btn-modulo-completado:disabled {
+    border-color: #BBF7D0;
+    background: var(--success-light);
+    color: var(--success);
+}
+
+/* ==========================================
+   20. MENSAJES DEL PROGRESO
+========================================== */
+
+.progreso-mensaje {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.progreso-exito {
+    border-color: #BBF7D0;
+    background: #F0FDF4;
+    color: var(--success);
+}
+
+.progreso-error {
+    border-color: #FECACA;
+    background: var(--danger-light);
+    color: #B91C1C;
+}
+
+.progreso-informacion {
+    border-color: #BFDBFE;
+    background: var(--blue-soft);
+    color: var(--primary);
+}
+
+/* ==========================================
+   21. NAVEGACION ENTRE LECCIONES
+========================================== */
+
+.navegacion-lecciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.navegacion-lecciones .contenido-btn {
+    min-width: 150px;
+}
+
+/* ==========================================
+   22. PIE DE PAGINA
+========================================== */
+
+.contenido-footer {
+    width: 100%;
+    padding: 35px 20px;
+    background: var(--secondary);
+    color: var(--white);
+    text-align: center;
+}
+
+.contenido-footer strong {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.contenido-footer p {
+    margin: 5px 0 15px;
+    color: #CBD5E1;
+    font-size: 13px;
+}
+
+.contenido-footer small {
+    color: #CBD5E1;
+    font-size: 12px;
+}
+
+/* ==========================================
+   23. TABLETAS
+========================================== */
+
+@media (max-width: 1024px) {
+
+    .contenido-nav {
+        padding: 16px 25px;
+    }
+
+    .contenido-contenedor {
+        padding: 28px 25px 45px;
+    }
+
+    .contenido-distribucion {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .modulos-sidebar {
+        padding: 16px;
+    }
+
+    .modulo-item,
+    .modulo-enlace {
+        padding: 12px 10px;
+        gap: 9px;
+    }
+
+    .progreso-resumen {
+        padding: 22px;
+    }
+
+    .progreso-estadisticas {
+        gap: 12px;
+    }
+
+    .leccion-encabezado,
+    .modulo-detalle,
+    .material-card,
+    .progreso-card,
+    .navegacion-card {
+        padding: 20px;
+    }
+
+    .documento-disponible {
+        flex-wrap: wrap;
+    }
+
+    .documento-btn {
+        width: 100%;
+    }
+
+}
+
+/* ==========================================
+   24. CELULARES
+========================================== */
+
+@media (max-width: 768px) {
+
+    .contenido-nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .contenido-logo img,
+    .contenido-marca img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .contenido-logo span,
+    .contenido-marca span {
+        font-size: 19px;
+    }
+
+    .contenido-acciones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .contenido-acciones .contenido-btn {
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .contenido-contenedor {
+        padding: 24px 16px 40px;
+    }
+
+    .curso-encabezado {
+        margin-bottom: 20px;
+    }
+
+    .curso-encabezado h1 {
+        font-size: 28px;
+    }
+
+    .curso-encabezado p {
+        font-size: 13px;
+    }
+
+    .progreso-resumen {
+        margin-bottom: 20px;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .progreso-resumen-encabezado {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .progreso-resumen-encabezado h2 {
+        font-size: 21px;
+    }
+
+    .progreso-resumen-encabezado p {
+        font-size: 12px;
+    }
+
+    .progreso-porcentaje {
+        min-width: 65px;
+    }
+
+    .progreso-porcentaje strong {
+        font-size: 30px;
+    }
+
+    .progreso-porcentaje span {
+        font-size: 10px;
+    }
+
+    .progreso-estadisticas {
+        gap: 8px;
+    }
+
+    .progreso-estadistica {
+        padding: 12px 5px;
+    }
+
+    .progreso-estadistica span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .progreso-estadistica strong {
+        font-size: 26px;
+    }
+
+    .contenido-distribucion {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .modulos-sidebar {
+        position: static;
+        max-height: 450px;
+        overflow-y: auto;
+        padding: 16px;
+    }
+
+    .modulos-sidebar h2 {
+        font-size: 20px;
+    }
+
+    .modulo-contenido {
+        gap: 16px;
+    }
+
+    .leccion-encabezado,
+    .modulo-detalle,
+    .material-card,
+    .progreso-card,
+    .navegacion-card {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .leccion-encabezado h2 {
+        font-size: 24px;
+    }
+
+    .leccion-contador {
+        font-size: 10px;
+    }
+
+    .video-contenedor {
+        border-radius: 11px;
+    }
+
+    .reproductor-video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .video-pendiente {
+        min-height: 220px;
+        aspect-ratio: auto;
+        padding: 20px;
+    }
+
+    .video-pendiente h3 {
+        font-size: 19px;
+    }
+
+    .modulo-detalle h2,
+    .material-card h2,
+    .progreso-card h2,
+    .navegacion-card h2 {
+        font-size: 21px;
+    }
+
+    .documento-disponible,
+    .documento-pendiente {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .documento-btn {
+        width: 100%;
+    }
+
+    .progreso-card .contenido-btn {
+        width: 100%;
+    }
+
+    .navegacion-lecciones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .navegacion-lecciones .contenido-btn {
+        min-width: 0;
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+}
+
+/* ==========================================
+   25. CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .contenido-contenedor {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .progreso-resumen {
+        padding: 14px;
+    }
+
+    .progreso-resumen-encabezado h2 {
+        font-size: 19px;
+    }
+
+    .progreso-estadistica strong {
+        font-size: 23px;
+    }
+
+    .progreso-estadistica span {
+        font-size: 9px;
+    }
+
+    .curso-encabezado h1 {
+        font-size: 25px;
+    }
+
+    .leccion-encabezado h2 {
+        font-size: 21px;
+    }
+
+    .navegacion-lecciones {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* ==========================================
+   26. ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .contenido-body *,
+    .contenido-body *::before,
+    .contenido-body *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* ==========================================
+   FIN DE CONTENIDO-CURSO.CSS
+========================================== */

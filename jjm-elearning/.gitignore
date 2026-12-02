@@ -1,0 +1,36 @@
+# Archivos compilados
+target/
+*.class
+
+# Almacenamiento local
+almacenamiento/
+*.mp4
+*.pdf
+
+# Respaldos
+respaldo_*/
+
+# Base de datos local
+database/
+*.sql
+
+# Registros
+*.log
+error-arranque.txt
+
+# Variables privadas
+.env
+.env.*
+!.env.example
+application-local.properties
+*.pem
+*.key
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+.DS_Store
+Thumbs.db

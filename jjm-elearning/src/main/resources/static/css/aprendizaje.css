@@ -1,0 +1,1212 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   1. COLORES INSTITUCIONALES
+========================================== */
+
+:root {
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --secondary: #0F172A;
+    --tertiary: #0284C7;
+    --neutral: #64748B;
+    --background: #F1F5F9;
+    --white: #FFFFFF;
+    --border: #E2E8F0;
+
+    --success: #15803D;
+    --success-light: #DCFCE7;
+
+    --warning: #B45309;
+    --warning-light: #FFFBEB;
+
+    --blue-light: #DBEAFE;
+    --blue-soft: #EFF6FF;
+
+    --danger: #DC2626;
+    --danger-light: #FEF2F2;
+}
+
+/* ==========================================
+   2. ESTILOS GENERALES
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--secondary);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Hanken Grotesk', sans-serif;
+    line-height: 1.3;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ==========================================
+   3. ENCABEZADO
+========================================== */
+
+.aprendizaje-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.aprendizaje-nav {
+    max-width: 1280px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--secondary);
+}
+
+.marca img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.marca strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.marca span {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.acciones-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.acciones-nav form {
+    margin: 0;
+}
+
+/* ==========================================
+   4. BOTONES
+========================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    background: #F8FAFC;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    background: #E2E8F0;
+    border-color: #CBD5E1;
+    color: var(--neutral);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn:focus-visible,
+.marca:focus-visible {
+    outline: 3px solid #93C5FD;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   5. CONTENIDO PRINCIPAL
+========================================== */
+
+.aprendizaje-contenedor {
+    max-width: 1280px;
+    min-height: 75vh;
+    margin: auto;
+    padding: 40px 24px 60px;
+}
+
+/* ==========================================
+   6. BIENVENIDA
+========================================== */
+
+.aprendizaje-bienvenida {
+    margin-bottom: 30px;
+}
+
+.etiqueta {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.aprendizaje-bienvenida h1 {
+    margin: 12px 0;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.aprendizaje-bienvenida h2 {
+    margin: 8px 0;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.aprendizaje-bienvenida p {
+    color: var(--neutral);
+    line-height: 1.7;
+}
+
+/* ==========================================
+   7. ESTADISTICAS DEL ESTUDIANTE
+========================================== */
+
+.estadisticas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.estadistica-card {
+    min-width: 0;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.estadistica-card span {
+    display: block;
+    color: var(--neutral);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.estadistica-card strong {
+    display: block;
+    margin-top: 12px;
+    color: var(--primary);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* ==========================================
+   8. PROGRESO ACADEMICO GENERAL
+========================================== */
+
+.progreso-general-card {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 40px;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.progreso-general-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.progreso-general-titulo {
+    flex: 1;
+    min-width: 0;
+}
+
+.progreso-general-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    background: var(--blue-soft);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.progreso-general-titulo h2 {
+    margin: 0 0 8px;
+    color: var(--secondary);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.progreso-general-titulo p {
+    margin: 0;
+    color: var(--neutral);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   9. PORCENTAJE GENERAL
+========================================== */
+
+.progreso-general-porcentaje {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+}
+
+.progreso-general-porcentaje strong {
+    color: var(--primary);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.progreso-general-porcentaje span {
+    margin-top: 6px;
+    color: var(--neutral);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   10. BARRAS DE PROGRESO
+========================================== */
+
+.progreso-general-barra-contenedor {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.progreso-curso-barra-contenedor {
+    width: 100%;
+    margin: 10px 0 12px;
+}
+
+.progreso-general-barra,
+.progreso-curso-barra {
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 30px;
+    background: #E2E8F0;
+    overflow: hidden;
+}
+
+.progreso-general-barra {
+    height: 14px;
+}
+
+.progreso-curso-barra {
+    height: 9px;
+}
+
+/* CHROME, EDGE Y SAFARI */
+
+.progreso-general-barra::-webkit-progress-bar,
+.progreso-curso-barra::-webkit-progress-bar {
+    background: #E2E8F0;
+    border-radius: 30px;
+}
+
+.progreso-general-barra::-webkit-progress-value,
+.progreso-curso-barra::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #1D4ED8,
+        #0284C7
+    );
+    border-radius: 30px;
+    transition: width 0.4s ease;
+}
+
+/* FIREFOX */
+
+.progreso-general-barra::-moz-progress-bar,
+.progreso-curso-barra::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        #1D4ED8,
+        #0284C7
+    );
+    border-radius: 30px;
+}
+
+/* ==========================================
+   11. ESTADISTICAS ACADEMICAS
+========================================== */
+
+.progreso-general-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.progreso-general-estadistica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 22px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.progreso-general-estadistica span {
+    color: var(--neutral);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.progreso-general-estadistica strong {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* TOTAL DE MODULOS */
+
+.progreso-total {
+    background: var(--blue-soft);
+    border-color: #BFDBFE;
+}
+
+.progreso-total strong {
+    color: var(--primary);
+}
+
+/* MODULOS COMPLETADOS */
+
+.progreso-completados {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+}
+
+.progreso-completados strong {
+    color: var(--success);
+}
+
+/* MODULOS PENDIENTES */
+
+.progreso-pendientes {
+    background: var(--warning-light);
+    border-color: #FDE68A;
+}
+
+.progreso-pendientes strong {
+    color: var(--warning);
+}
+
+/* ==========================================
+   12. CURSOS CON MODULOS FINALIZADOS
+========================================== */
+
+.progreso-general-finalizados {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid #BBF7D0;
+    border-radius: 12px;
+    background: #F0FDF4;
+}
+
+.progreso-finalizado-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--success);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.progreso-general-finalizados > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.progreso-general-finalizados strong {
+    color: var(--success);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.progreso-general-finalizados p {
+    margin: 5px 0;
+    color: #166534;
+    font-size: 13px;
+}
+
+.progreso-general-finalizados small {
+    display: block;
+    color: #166534;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   13. ENCABEZADO DE MIS CURSOS
+========================================== */
+
+.mis-cursos-encabezado {
+    margin-bottom: 25px;
+}
+
+.mis-cursos-encabezado h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.mis-cursos-encabezado p {
+    margin: 0;
+    color: var(--neutral);
+}
+
+/* ==========================================
+   14. DISTRIBUCION DE CURSOS
+========================================== */
+
+.aprendizaje-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.aprendizaje-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.aprendizaje-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================
+   15. IMAGENES DE LOS CURSOS
+========================================== */
+
+.aprendizaje-imagen {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--secondary);
+    overflow: hidden;
+}
+
+.aprendizaje-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   16. INFORMACION DEL CURSO
+========================================== */
+
+.aprendizaje-card-contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 22px;
+}
+
+.curso-categoria {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.aprendizaje-card h3 {
+    margin: 12px 0;
+    color: var(--secondary);
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.aprendizaje-card p {
+    color: var(--neutral);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.curso-informacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.curso-informacion span {
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--blue-soft);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   17. ESTADO DE LOS CURSOS
+========================================== */
+
+.estado-curso {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.estado-activo {
+    background: var(--success-light);
+    color: #166534;
+}
+
+.estado-completado {
+    background: var(--blue-light);
+    color: var(--primary-hover);
+}
+
+.estado-no-disponible {
+    background: var(--danger-light);
+    color: #B91C1C;
+}
+
+/* ==========================================
+   18. PROGRESO INDIVIDUAL DEL CURSO
+========================================== */
+
+.progreso-curso {
+    margin: 24px 0 18px;
+    padding: 16px 14px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.progreso-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progreso-encabezado > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.progreso-curso-porcentaje {
+    flex-shrink: 0;
+    color: var(--primary);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* ==========================================
+   19. DETALLES DEL PROGRESO
+========================================== */
+
+.progreso-curso-detalle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: var(--neutral);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progreso-curso-pendientes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    color: var(--warning);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.progreso-pendiente {
+    margin: 10px 0 0;
+    color: var(--neutral);
+    font-size: 12px !important;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   20. TODOS LOS MODULOS COMPLETADOS
+========================================== */
+
+.progreso-curso-finalizado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px;
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: 8px;
+    color: var(--success);
+}
+
+.progreso-curso-finalizado > span {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--success);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.progreso-curso-finalizado strong {
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   21. BOTON DE ACCESO AL CURSO
+========================================== */
+
+.btn-curso {
+    width: 100%;
+    min-height: 46px;
+    margin-top: auto;
+}
+
+.btn-curso-deshabilitado,
+.btn-curso-deshabilitado:disabled {
+    background: #E2E8F0;
+    border-color: #CBD5E1;
+    color: var(--neutral);
+    cursor: not-allowed;
+}
+
+.aviso-curso {
+    display: block;
+    margin-top: 12px;
+    color: var(--neutral);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ==========================================
+   22. ESTUDIANTE SIN CURSOS
+========================================== */
+
+.sin-cursos {
+    padding: 60px 24px;
+    background: var(--white);
+    border: 1px dashed #CBD5E1;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.sin-cursos-icono {
+    font-size: 48px;
+    line-height: 1.3;
+}
+
+.sin-cursos h3 {
+    margin: 18px 0 10px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.sin-cursos p {
+    margin-bottom: 25px;
+    color: var(--neutral);
+}
+
+/* ==========================================
+   23. EXPLORAR NUEVOS CURSOS
+========================================== */
+
+.explorar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 320px;
+    padding: 30px;
+    border: 2px dashed #CBD5E1;
+    border-radius: 16px;
+    background: #F8FAFC;
+    text-align: center;
+}
+
+.explorar-card h3 {
+    margin: 15px 0 8px;
+    color: var(--secondary);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.explorar-card p {
+    margin-bottom: 24px;
+    color: var(--neutral);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   24. PIE DE PAGINA
+========================================== */
+
+.aprendizaje-footer {
+    padding: 35px 20px;
+    background: var(--secondary);
+    color: var(--white);
+    text-align: center;
+}
+
+.aprendizaje-footer strong {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.aprendizaje-footer p {
+    margin: 5px 0 15px;
+    color: #CBD5E1;
+    font-size: 13px;
+}
+
+.aprendizaje-footer small {
+    color: #CBD5E1;
+    font-size: 12px;
+}
+
+/* ==========================================
+   25. RESPONSIVE - TABLETAS
+========================================== */
+
+@media (max-width: 1024px) {
+
+    .aprendizaje-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .estadisticas-grid {
+        gap: 15px;
+    }
+
+    .estadistica-card {
+        padding: 22px;
+    }
+
+    .progreso-general-card {
+        padding: 24px;
+    }
+
+    .progreso-general-estadisticas {
+        gap: 12px;
+    }
+
+    .progreso-general-estadistica {
+        padding: 18px 10px;
+    }
+
+}
+
+/* ==========================================
+   26. RESPONSIVE - CELULARES
+========================================== */
+
+@media (max-width: 640px) {
+
+    /* ENCABEZADO */
+
+    .aprendizaje-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .marca {
+        justify-content: center;
+    }
+
+    .marca img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .acciones-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .acciones-nav .btn {
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+
+    .aprendizaje-contenedor {
+        padding: 25px 16px 40px;
+    }
+
+    .aprendizaje-bienvenida {
+        margin-bottom: 22px;
+    }
+
+    .aprendizaje-bienvenida h1 {
+        font-size: 32px;
+    }
+
+    .aprendizaje-bienvenida h2 {
+        font-size: 20px;
+    }
+
+    .aprendizaje-bienvenida p {
+        font-size: 13px;
+    }
+
+    /* ESTADISTICAS DE INSCRIPCIONES */
+
+    .estadisticas-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .estadistica-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 18px;
+    }
+
+    .estadistica-card span {
+        font-size: 13px;
+    }
+
+    .estadistica-card strong {
+        margin: 0;
+        font-size: 30px;
+    }
+
+    /* PROGRESO GENERAL */
+
+    .progreso-general-card {
+        margin-bottom: 30px;
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .progreso-general-encabezado {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .progreso-general-etiqueta {
+        padding: 5px 8px;
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .progreso-general-titulo h2 {
+        font-size: 22px;
+    }
+
+    .progreso-general-titulo p {
+        font-size: 12px;
+    }
+
+    .progreso-general-porcentaje {
+        min-width: 65px;
+    }
+
+    .progreso-general-porcentaje strong {
+        font-size: 32px;
+    }
+
+    .progreso-general-porcentaje span {
+        font-size: 10px;
+    }
+
+    .progreso-general-barra {
+        height: 11px;
+    }
+
+    .progreso-general-barra-contenedor {
+        margin-bottom: 18px;
+    }
+
+    /* ESTADISTICAS ACADEMICAS */
+
+    .progreso-general-estadisticas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .progreso-general-estadistica {
+        padding: 14px 5px;
+        gap: 5px;
+        border-radius: 9px;
+    }
+
+    .progreso-general-estadistica span {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .progreso-general-estadistica strong {
+        font-size: 27px;
+    }
+
+    /* CONTENIDO FINALIZADO */
+
+    .progreso-general-finalizados {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .progreso-finalizado-icono {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+    }
+
+    .progreso-general-finalizados strong {
+        font-size: 13px;
+    }
+
+    .progreso-general-finalizados p {
+        font-size: 12px;
+    }
+
+    /* CURSOS ADQUIRIDOS */
+
+    .aprendizaje-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .aprendizaje-card-contenido {
+        padding: 18px;
+    }
+
+    .aprendizaje-card h3 {
+        font-size: 21px;
+    }
+
+    .mis-cursos-encabezado h2 {
+        font-size: 25px;
+    }
+
+    .mis-cursos-encabezado p {
+        font-size: 13px;
+    }
+
+    /* PROGRESO INDIVIDUAL */
+
+    .progreso-curso {
+        margin: 20px 0 16px;
+        padding: 14px;
+    }
+
+    .progreso-curso-porcentaje {
+        font-size: 24px;
+    }
+
+    .btn-curso {
+        min-height: 46px;
+    }
+
+    /* EXPLORAR CURSOS */
+
+    .explorar-card {
+        min-height: 260px;
+        padding: 24px;
+    }
+
+    .sin-cursos {
+        padding: 40px 20px;
+    }
+
+}
+
+/* ==========================================
+   27. RESPONSIVE - CELULARES PEQUENOS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .aprendizaje-contenedor {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .aprendizaje-bienvenida h1 {
+        font-size: 29px;
+    }
+
+    .aprendizaje-bienvenida h2 {
+        font-size: 18px;
+    }
+
+    .progreso-general-card {
+        padding: 14px;
+    }
+
+    .progreso-general-titulo h2 {
+        font-size: 19px;
+    }
+
+    .progreso-general-porcentaje strong {
+        font-size: 28px;
+    }
+
+    .progreso-general-estadisticas {
+        gap: 5px;
+    }
+
+    .progreso-general-estadistica span {
+        font-size: 9px;
+    }
+
+    .progreso-general-estadistica strong {
+        font-size: 23px;
+    }
+
+    .aprendizaje-card-contenido {
+        padding: 15px;
+    }
+
+}
+
+/* ==========================================
+   28. ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* ==========================================
+   FIN DE APRENDIZAJE.CSS
+========================================== */

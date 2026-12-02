@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Administración de usuarios de JJM E-learning">
+
+    <title>Administración de usuarios | JJM E-learning</title>
+
+    <!-- FAVICON -->
+
+    <link rel="icon"
+          type="image/jpeg"
+          th:href="@{/img/logo1.jpeg}">
+
+    <!-- TIPOGRAFÍAS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/usuarios.css}">
+
+</head>
+
+<body class="admin-body">
+
+    <!-- =========================================
+         FONDO DEL MENÚ RESPONSIVE
+    ========================================== -->
+
+    <div class="admin-sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =========================================
+         MENÚ LATERAL
+    ========================================== -->
+
+    <aside class="admin-sidebar"
+           id="adminSidebar">
+
+        <div class="admin-sidebar-brand">
+
+            <a class="admin-brand-link"
+               th:href="@{/admin/panel}">
+
+                <img class="admin-brand-logo"
+                     th:src="@{/img/logo1.jpeg}"
+                     alt="Logo JJM E-learning">
+
+                <div class="admin-brand-text">
+
+                    <strong>JJM E-learning</strong>
+
+                    <span>Administración</span>
+
+                </div>
+
+            </a>
+
+            <button type="button"
+                    class="admin-sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Cerrar menú"
+                    hidden>
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <!-- PERFIL ADMINISTRATIVO -->
+
+        <div class="admin-sidebar-profile">
+
+            <div class="admin-profile-avatar">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <div class="admin-profile-information">
+
+                <strong th:text="${nombreCompleto}">
+                    Administrador
+                </strong>
+
+                <span>Administrador</span>
+
+            </div>
+
+        </div>
+
+        <!-- NAVEGACIÓN -->
+
+        <nav class="admin-sidebar-navigation"
+             aria-label="Navegación administrativa">
+
+            <p class="admin-navigation-title">
+                PRINCIPAL
+            </p>
+
+            <a class="admin-nav-link"
+               th:href="@{/admin/panel}">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>Inicio</span>
+
+            </a>
+
+            <p class="admin-navigation-title">
+                ADMINISTRACIÓN
+            </p>
+
+            <!-- USUARIOS -->
+
+            <a class="admin-nav-link active"
+               th:href="@{/admin/usuarios}"
+               aria-current="page">
+
+                <i class="fa-solid fa-users"></i>
+
+                <span>Usuarios</span>
+
+            </a>
+
+            <!-- INSTRUCTORES HABILITADOS -->
+
+            <a class="admin-nav-link"
+               th:href="@{/admin/instructores}">
+
+                <i class="fa-solid fa-chalkboard-user"></i>
+
+                <span>Instructores</span>
+
+            </a>
+
+            <!-- CURSOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <span>Cursos</span>
+
+            </button>
+
+            <!-- ASIGNACIONES -->
+
+            <a class="admin-nav-link"
+               th:href="@{/admin/asignaciones}">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <span>Asignaciones</span>
+
+            </a>
+
+            <!-- CONTENIDO EDUCATIVO -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <span>Contenido educativo</span>
+
+            </button>
+
+            <p class="admin-navigation-title">
+                OPERACIONES
+            </p>
+
+            <!-- PAGOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <span>Pagos</span>
+
+            </button>
+
+            <!-- CERTIFICADOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-certificate"></i>
+
+                <span>Certificados</span>
+
+            </button>
+
+            <!-- SALAS EN VIVO -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-video"></i>
+
+                <span>Salas en vivo</span>
+
+            </button>
+
+            <!-- GRABACIONES -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-circle-play"></i>
+
+                <span>Grabaciones</span>
+
+            </button>
+
+            <p class="admin-navigation-title">
+                SISTEMA
+            </p>
+
+            <!-- CONFIGURACIÓN -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>Configuración</span>
+
+            </button>
+
+            <!-- SITIO WEB -->
+
+            <a class="admin-nav-link"
+               th:href="@{/}">
+
+                <i class="fa-solid fa-globe"></i>
+
+                <span>Ver sitio web</span>
+
+            </a>
+
+        </nav>
+
+        <!-- CERRAR SESIÓN -->
+
+        <div class="admin-sidebar-footer">
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="admin-logout-button">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================================
+         CONTENEDOR PRINCIPAL
+    ========================================== -->
+
+    <div class="admin-layout"
+         id="adminLayout">
+
+        <!-- ENCABEZADO -->
+
+        <header class="admin-header">
+
+            <div class="admin-header-left">
+
+                <button type="button"
+                        class="admin-menu-toggle"
+                        id="menuToggle"
+                        aria-label="Abrir menú"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false"
+                        hidden>
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div class="admin-breadcrumb">
+
+                    <span>Administración</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <strong>Usuarios</strong>
+
+                </div>
+
+            </div>
+
+            <div class="admin-header-right">
+
+                <div class="admin-header-profile">
+
+                    <div class="admin-header-avatar">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+                    <div class="admin-header-profile-text">
+
+                        <strong th:text="${nombreCompleto}">
+                            Administrador
+                        </strong>
+
+                        <span>Administrador</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             CONTENIDO DE USUARIOS
+        ====================================== -->
+
+        <main class="admin-main usuarios-main"
+              id="contenidoPrincipal">
+
+            <!-- TÍTULO -->
+
+            <section class="admin-page-heading">
+
+                <div>
+
+                    <h1>Administración de usuarios</h1>
+
+                    <p>
+                        Consulta y supervisa los usuarios
+                        registrados en JJM E-learning.
+                    </p>
+
+                </div>
+
+                <span class="admin-role-badge">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Administrador
+
+                </span>
+
+            </section>
+
+            <!-- =================================
+                 ESTADÍSTICAS DE USUARIOS
+            ================================== -->
+
+            <section class="usuarios-estadisticas"
+                     aria-label="Estadísticas de usuarios">
+
+                <div class="usuarios-estadisticas-grid">
+
+                    <!-- TOTAL DE USUARIOS -->
+
+                    <article class="usuarios-stat-card">
+
+                        <div class="usuarios-stat-icon usuarios-icon-blue">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                        <div class="usuarios-stat-info">
+
+                            <span>Total de usuarios</span>
+
+                            <strong id="totalUsuarios"
+                                    th:text="${#lists.size(usuarios)}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ESTUDIANTES -->
+
+                    <article class="usuarios-stat-card">
+
+                        <div class="usuarios-stat-icon usuarios-icon-cyan">
+
+                            <i class="fa-solid fa-user-graduate"></i>
+
+                        </div>
+
+                        <div class="usuarios-stat-info">
+
+                            <span>Estudiantes</span>
+
+                            <strong id="totalEstudiantes"
+                                    th:text="${#lists.size(usuarios.?[rol.name() == 'ESTUDIANTE'])}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <!-- INSTRUCTORES -->
+
+                    <article class="usuarios-stat-card">
+
+                        <div class="usuarios-stat-icon usuarios-icon-green">
+
+                            <i class="fa-solid fa-chalkboard-user"></i>
+
+                        </div>
+
+                        <div class="usuarios-stat-info">
+
+                            <span>Instructores</span>
+
+                            <strong id="totalInstructores"
+                                    th:text="${#lists.size(usuarios.?[rol.name() == 'INSTRUCTOR'])}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ADMINISTRADORES -->
+
+                    <article class="usuarios-stat-card">
+
+                        <div class="usuarios-stat-icon usuarios-icon-purple">
+
+                            <i class="fa-solid fa-user-shield"></i>
+
+                        </div>
+
+                        <div class="usuarios-stat-info">
+
+                            <span>Administradores</span>
+
+                            <strong id="totalAdministradores"
+                                    th:text="${#lists.size(usuarios.?[rol.name() == 'ADMIN'])}">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 ESTADO DE LAS CUENTAS
+            ================================== -->
+
+            <section class="usuarios-estados-grid"
+                     aria-label="Estado de las cuentas">
+
+                <article class="usuarios-estado-card">
+
+                    <div class="usuarios-estado-icon estado-icon-activo">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Usuarios activos</span>
+
+                        <strong id="totalActivos"
+                                th:text="${#lists.size(usuarios.?[activo == true])}">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+                <article class="usuarios-estado-card">
+
+                    <div class="usuarios-estado-icon estado-icon-inactivo">
+
+                        <i class="fa-solid fa-user-slash"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Usuarios inactivos</span>
+
+                        <strong id="totalInactivos"
+                                th:text="${#lists.size(usuarios.?[activo != true])}">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- =================================
+                 LISTADO DE USUARIOS
+            ================================== -->
+
+            <section class="usuarios-listado-card">
+
+                <div class="usuarios-listado-header">
+
+                    <div>
+
+                        <h2>
+
+                            <i class="fa-solid fa-address-book"></i>
+
+                            Usuarios registrados
+
+                        </h2>
+
+                        <p>
+                            Consulta la información general
+                            de las cuentas de la plataforma.
+                        </p>
+
+                    </div>
+
+                    <span class="usuarios-total-badge">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <span th:text="${#lists.size(usuarios)}">
+                            0
+                        </span>
+
+                        usuarios
+
+                    </span>
+
+                </div>
+
+                <!-- =============================
+                     BÚSQUEDA Y FILTROS
+                ============================== -->
+
+                <div class="usuarios-filtros">
+
+                    <!-- BUSCAR USUARIO -->
+
+                    <div class="usuarios-filtro-grupo usuarios-buscador">
+
+                        <label for="buscarUsuario">
+                            Buscar usuario
+                        </label>
+
+                        <div class="usuarios-input-wrapper">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="search"
+                                   id="buscarUsuario"
+                                   placeholder="Nombre o correo electrónico"
+                                   autocomplete="off"
+                                   aria-controls="tablaUsuarios">
+
+                        </div>
+
+                    </div>
+
+                    <!-- FILTRAR POR ROL -->
+
+                    <div class="usuarios-filtro-grupo">
+
+                        <label for="filtroRol">
+                            Rol
+                        </label>
+
+                        <select id="filtroRol"
+                                aria-controls="tablaUsuarios">
+
+                            <option value="TODOS">
+                                Todos los roles
+                            </option>
+
+                            <option value="ESTUDIANTE">
+                                Estudiantes
+                            </option>
+
+                            <option value="INSTRUCTOR">
+                                Instructores
+                            </option>
+
+                            <option value="ADMIN">
+                                Administradores
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- FILTRAR POR ESTADO -->
+
+                    <div class="usuarios-filtro-grupo">
+
+                        <label for="filtroEstado">
+                            Estado
+                        </label>
+
+                        <select id="filtroEstado"
+                                aria-controls="tablaUsuarios">
+
+                            <option value="TODOS">
+                                Todos los estados
+                            </option>
+
+                            <option value="ACTIVO">
+                                Activos
+                            </option>
+
+                            <option value="INACTIVO">
+                                Inactivos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- LIMPIAR FILTROS -->
+
+                    <button type="button"
+                            class="usuarios-btn-limpiar"
+                            id="limpiarFiltros">
+
+                        <i class="fa-solid fa-filter-circle-xmark"></i>
+
+                        Limpiar
+
+                    </button>
+
+                </div>
+
+                <!-- =============================
+                     TABLA DE USUARIOS
+                ============================== -->
+
+                <div class="usuarios-tabla-wrapper"
+                     th:if="${!#lists.isEmpty(usuarios)}"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Tabla de usuarios registrados">
+
+                    <table class="usuarios-tabla"
+                           id="tablaUsuarios">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">ID</th>
+
+                                <th scope="col">
+                                    Nombre completo
+                                </th>
+
+                                <th scope="col">
+                                    Correo electrónico
+                                </th>
+
+                                <th scope="col">Rol</th>
+
+                                <th scope="col">Estado</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="cuerpoTablaUsuarios">
+
+                            <tr class="usuario-fila"
+                                th:each="usuario : ${usuarios}"
+                                th:attr="data-nombre=${usuario.nombreCompleto},
+                                         data-correo=${usuario.correo},
+                                         data-rol=${usuario.rol.name()},
+                                         data-estado=${usuario.activo == true ? 'ACTIVO' : 'INACTIVO'}">
+
+                                <!-- ID -->
+
+                                <td class="usuario-id"
+                                    th:text="${usuario.idUsuario}">
+
+                                    1
+
+                                </td>
+
+                                <!-- NOMBRE -->
+
+                                <td>
+
+                                    <div class="usuario-identidad">
+
+                                        <div class="usuario-avatar"
+                                             th:classappend="${usuario.rol.name() == 'ADMIN' ? 'avatar-admin' : (usuario.rol.name() == 'INSTRUCTOR' ? 'avatar-instructor' : 'avatar-estudiante')}">
+
+                                            <i th:class="${usuario.rol.name() == 'ADMIN' ? 'fa-solid fa-user-shield' : (usuario.rol.name() == 'INSTRUCTOR' ? 'fa-solid fa-chalkboard-user' : 'fa-solid fa-user-graduate')}">
+                                            </i>
+
+                                        </div>
+
+                                        <div class="usuario-identidad-info">
+
+                                            <strong th:text="${usuario.nombreCompleto}">
+                                                Nombre del usuario
+                                            </strong>
+
+                                            <span>
+                                                Usuario registrado
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- CORREO -->
+
+                                <td class="usuario-correo"
+                                    th:text="${usuario.correo}">
+
+                                    Correo electrónico
+
+                                </td>
+
+                                <!-- ROL -->
+
+                                <td>
+
+                                    <span class="usuario-rol-badge rol-estudiante"
+                                          th:if="${usuario.rol.name() == 'ESTUDIANTE'}">
+
+                                        <i class="fa-solid fa-user-graduate"></i>
+
+                                        Estudiante
+
+                                    </span>
+
+                                    <span class="usuario-rol-badge rol-instructor"
+                                          th:if="${usuario.rol.name() == 'INSTRUCTOR'}">
+
+                                        <i class="fa-solid fa-chalkboard-user"></i>
+
+                                        Instructor
+
+                                    </span>
+
+                                    <span class="usuario-rol-badge rol-admin"
+                                          th:if="${usuario.rol.name() == 'ADMIN'}">
+
+                                        <i class="fa-solid fa-user-shield"></i>
+
+                                        Administrador
+
+                                    </span>
+
+                                </td>
+
+                                <!-- ESTADO -->
+
+                                <td>
+
+                                    <span class="usuario-estado-badge usuario-activo"
+                                          th:if="${usuario.activo == true}">
+
+                                        <span class="usuario-estado-dot"></span>
+
+                                        Activo
+
+                                    </span>
+
+                                    <span class="usuario-estado-badge usuario-inactivo"
+                                          th:unless="${usuario.activo == true}">
+
+                                        <span class="usuario-estado-dot"></span>
+
+                                        Inactivo
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- =============================
+                     SIN USUARIOS REGISTRADOS
+                ============================== -->
+
+                <div class="usuarios-empty-state"
+                     th:if="${#lists.isEmpty(usuarios)}">
+
+                    <div class="usuarios-empty-icon">
+
+                        <i class="fa-solid fa-users-slash"></i>
+
+                    </div>
+
+                    <h3>No hay usuarios registrados</h3>
+
+                    <p>
+                        Los usuarios aparecerán en este
+                        apartado cuando se registren.
+                    </p>
+
+                </div>
+
+                <!-- =============================
+                     SIN RESULTADOS DE BÚSQUEDA
+                ============================== -->
+
+                <div class="usuarios-empty-state"
+                     id="sinResultadosUsuarios"
+                     hidden>
+
+                    <div class="usuarios-empty-icon">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </div>
+
+                    <h3>No se encontraron usuarios</h3>
+
+                    <p>
+                        Intenta utilizar otro nombre,
+                        correo electrónico o filtro.
+                    </p>
+
+                    <button type="button"
+                            class="usuarios-btn-restablecer"
+                            id="restablecerBusqueda">
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Restablecer búsqueda
+
+                    </button>
+
+                </div>
+
+                <!-- =============================
+                     PIE DEL LISTADO
+                ============================== -->
+
+                <div class="usuarios-listado-footer">
+
+                    <p id="contadorResultados"
+                       role="status"
+                       aria-live="polite">
+
+                        Mostrando
+
+                        <strong id="usuariosVisibles"
+                                th:text="${#lists.size(usuarios)}">
+                            0
+                        </strong>
+
+                        de
+
+                        <strong id="usuariosRegistrados"
+                                th:text="${#lists.size(usuarios)}">
+                            0
+                        </strong>
+
+                        usuarios
+
+                    </p>
+
+                    <span>
+
+                        <i class="fa-solid fa-database"></i>
+
+                        Registros de la plataforma
+
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 INFORMACIÓN DE SEGURIDAD
+            ================================== -->
+
+            <section class="usuarios-aviso-seguridad">
+
+                <div class="usuarios-aviso-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Protección de la información</h3>
+
+                    <p>
+                        La información de los usuarios es
+                        de acceso exclusivo para personal
+                        administrativo autorizado.
+                        Las contraseñas no se muestran
+                        en este apartado.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- =====================================
+             PIE DE PÁGINA
+        ====================================== -->
+
+        <footer class="admin-footer">
+
+            <p>
+
+                &copy;
+
+                <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">
+                    2026
+                </span>
+
+                JJM Tecnologías Innovadoras.
+                Todos los derechos reservados.
+
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- =========================================
+         NAVEGACIÓN INFERIOR PARA CELULARES
+    ========================================== -->
+
+    <nav class="admin-mobile-navigation"
+         id="mobileNavigation"
+         aria-label="Navegación móvil"
+         hidden>
+
+        <!-- INICIO -->
+
+        <a class="admin-mobile-link"
+           th:href="@{/admin/panel}">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Inicio</span>
+
+        </a>
+
+        <!-- USUARIOS -->
+
+        <a class="admin-mobile-link active"
+           th:href="@{/admin/usuarios}"
+           aria-current="page">
+
+            <i class="fa-solid fa-users"></i>
+
+            <span>Usuarios</span>
+
+        </a>
+
+        <!-- INSTRUCTORES HABILITADOS EN CELULARES -->
+
+        <a class="admin-mobile-link"
+           th:href="@{/admin/instructores}">
+
+            <i class="fa-solid fa-chalkboard-user"></i>
+
+            <span>Instructores</span>
+
+        </a>
+
+        <!-- ASIGNACIONES -->
+
+        <a class="admin-mobile-link"
+           th:href="@{/admin/asignaciones}">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <span>Asignar</span>
+
+        </a>
+
+    </nav>
+
+    <!-- =========================================
+         ARCHIVOS JAVASCRIPT
+    ========================================== -->
+
+    <script th:src="@{/js/admin.js}"
+            defer>
+    </script>
+
+    <script th:src="@{/js/usuarios.js}"
+            defer>
+    </script>
+
+</body>
+
+</html>

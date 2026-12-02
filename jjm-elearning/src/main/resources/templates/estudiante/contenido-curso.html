@@ -1,0 +1,1014 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf"
+          th:content="${_csrf.token}">
+
+    <meta name="_csrf_header"
+          th:content="${_csrf.headerName}">
+
+    <title th:text="${curso.nombre + ' | JJM E-learning'}">
+        JJM E-learning
+    </title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/contenido-curso.css}">
+
+</head>
+
+<body class="contenido-body">
+
+    <!-- ======================================
+         ENCABEZADO
+    ======================================= -->
+
+    <header class="contenido-header">
+
+        <nav class="contenido-nav">
+
+            <a class="contenido-logo"
+               th:href="@{/mi-aprendizaje}">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="JJM Tecnologías"
+                     width="65">
+
+                <span>JJM E-learning</span>
+
+            </a>
+
+            <div class="contenido-acciones">
+
+                <a class="contenido-btn contenido-btn-secundario"
+                   th:href="@{/mi-aprendizaje}">
+
+                    Mi aprendizaje
+
+                </a>
+
+                <form th:action="@{/logout}"
+                      method="post">
+
+                    <button class="contenido-btn"
+                            type="submit">
+
+                        Cerrar sesión
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ======================================
+         CONTENIDO PRINCIPAL
+    ======================================= -->
+
+    <main class="contenido-contenedor">
+
+        <!-- INFORMACION DEL CURSO -->
+
+        <section class="curso-encabezado">
+
+            <span class="curso-categoria"
+                  th:text="${curso.categoria}">
+                Categoría
+            </span>
+
+            <h1 th:text="${curso.nombre}">
+                Nombre del curso
+            </h1>
+
+            <p th:text="${curso.descripcion}">
+                Descripción del curso
+            </p>
+
+        </section>
+
+        <!-- ==================================
+             RESUMEN DEL PROGRESO ACADEMICO
+        =================================== -->
+
+        <section class="progreso-resumen">
+
+            <div class="progreso-resumen-encabezado">
+
+                <div>
+
+                    <h2>Mi progreso académico</h2>
+
+                    <p>
+                        Consulta tu avance dentro del curso.
+                    </p>
+
+                </div>
+
+                <div class="progreso-porcentaje">
+
+                    <strong id="porcentajeProgreso"
+                            th:text="${progreso.porcentaje() + '%'}">
+
+                        0%
+
+                    </strong>
+
+                    <span>Completado</span>
+
+                </div>
+
+            </div>
+
+            <div class="progreso-barra-contenedor">
+
+                <progress class="progreso-barra"
+                          id="barraProgreso"
+                          max="100"
+                          th:value="${progreso.porcentaje()}"
+                          aria-label="Progreso académico">
+
+                </progress>
+
+            </div>
+
+            <div class="progreso-estadisticas">
+
+                <div class="progreso-estadistica">
+
+                    <span>Total de módulos</span>
+
+                    <strong id="totalModulos"
+                            th:text="${progreso.totalModulos()}">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+                <div class="progreso-estadistica progreso-completados">
+
+                    <span>Completados</span>
+
+                    <strong id="totalCompletados"
+                            th:text="${progreso.totalCompletados()}">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+                <div class="progreso-estadistica progreso-pendientes">
+
+                    <span>Pendientes</span>
+
+                    <strong id="totalPendientes"
+                            th:text="${progreso.totalPendientes()}">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="progreso-curso-finalizado"
+                 th:if="${progreso.todosCompletados()}">
+
+                <strong>¡Felicidades!</strong>
+
+                <p>
+                    Has completado todos los módulos del curso.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==================================
+             DISTRIBUCION DEL CONTENIDO
+        =================================== -->
+
+        <div class="contenido-distribucion">
+
+            <!-- ==============================
+                 MENU LATERAL DE MODULOS
+            =============================== -->
+
+            <aside class="modulos-sidebar">
+
+                <h2>Contenido del curso</h2>
+
+                <p th:text="${totalModulos + ' módulos disponibles'}">
+                    5 módulos disponibles
+                </p>
+
+                <div class="modulos-lista">
+
+                    <div th:each="modulo : ${modulos}">
+
+                        <a class="modulo-item"
+                           th:classappend="${(modulo.idModulo == moduloActual.idModulo ? ' modulo-activo' : '') + (progreso.modulosCompletados().contains(modulo.idModulo) ? ' modulo-completado' : '')}"
+                           th:href="@{/estudiante/aprendizaje/{idCurso}/modulo/{idModulo}(idCurso=${curso.idCurso},idModulo=${modulo.idModulo})}">
+
+                            <div class="modulo-numero"
+                                 th:text="${modulo.orden}">
+
+                                1
+
+                            </div>
+
+                            <div class="modulo-info">
+
+                                <strong th:text="${modulo.nombre}">
+                                    Nombre del módulo
+                                </strong>
+
+                                <small th:text="${modulo.horas + ' horas'}">
+                                    4 horas
+                                </small>
+
+                                <span class="modulo-estado modulo-estado-completado"
+                                      th:if="${progreso.modulosCompletados().contains(modulo.idModulo)}">
+
+                                    ✓ Completado
+
+                                </span>
+
+                                <span class="modulo-estado modulo-estado-pendiente"
+                                      th:unless="${progreso.modulosCompletados().contains(modulo.idModulo)}">
+
+                                    Pendiente
+
+                                </span>
+
+                            </div>
+
+                            <span class="modulo-check"
+                                  th:if="${progreso.modulosCompletados().contains(modulo.idModulo)}">
+
+                                ✓
+
+                            </span>
+
+                        </a>
+
+                        <!-- LECCIONES DEL MODULO ACTUAL -->
+
+                        <div class="lecciones-lista"
+                             th:if="${modulo.idModulo == moduloActual.idModulo}">
+
+                            <div class="lecciones-encabezado">
+
+                                <strong>Lecciones</strong>
+
+                                <span th:text="${totalLecciones}">
+                                    0
+                                </span>
+
+                            </div>
+
+                            <a class="leccion-enlace"
+                               th:each="leccion : ${lecciones}"
+                               th:classappend="${leccionActual != null and leccion.idUnidad == leccionActual.idUnidad ? ' leccion-activa' : ''}"
+                               th:href="@{/estudiante/aprendizaje/{idCurso}/modulo/{idModulo}/leccion/{idUnidad}(idCurso=${curso.idCurso},idModulo=${moduloActual.idModulo},idUnidad=${leccion.idUnidad})}">
+
+                                <span class="leccion-icono">
+                                    ▶
+                                </span>
+
+                                <div class="leccion-datos">
+
+                                    <strong th:text="${leccion.titulo}">
+                                        Nombre de la lección
+                                    </strong>
+
+                                    <small th:text="${'Lección ' + leccion.orden}">
+                                        Lección 1
+                                    </small>
+
+                                </div>
+
+                            </a>
+
+                            <div class="lecciones-vacias"
+                                 th:unless="${tieneLecciones}">
+
+                                Todavía no hay lecciones publicadas.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+            <!-- ==============================
+                 CONTENIDO DEL MODULO
+            =============================== -->
+
+            <section class="modulo-contenido">
+
+                <!-- ENCABEZADO DE LA LECCION -->
+
+                <article class="leccion-encabezado">
+
+                    <div class="leccion-indicadores">
+
+                        <span th:text="${'Módulo ' + moduloActual.orden}">
+                            Módulo 1
+                        </span>
+
+                        <span class="leccion-contador"
+                              th:if="${tieneLecciones}"
+                              th:text="${'Lección ' + numeroLeccionActual + ' de ' + totalLecciones}">
+
+                            Lección 1 de 2
+
+                        </span>
+
+                    </div>
+
+                    <h2 th:if="${leccionActual != null}"
+                        th:text="${leccionActual.titulo}">
+
+                        Título de la lección
+
+                    </h2>
+
+                    <h2 th:if="${leccionActual == null}"
+                        th:text="${moduloActual.nombre}">
+
+                        Nombre del módulo
+
+                    </h2>
+
+                </article>
+
+                <!-- ==========================
+                     REPRODUCTOR DE VIDEO
+                =========================== -->
+
+                <div class="video-contenedor">
+
+                    <video class="reproductor-video"
+                           th:if="${videoDisponible}"
+                           controls
+                           playsinline
+                           preload="metadata">
+
+                        <source th:src="@{${videoUrl}}"
+                                type="video/mp4">
+
+                        Tu navegador no admite
+                        la reproducción de videos.
+
+                    </video>
+
+                    <div class="video-pendiente"
+                         th:unless="${videoDisponible}">
+
+                        <span class="video-icono">
+                            ▶
+                        </span>
+
+                        <h3>Video no disponible</h3>
+
+                        <p>
+                            El instructor todavía no ha
+                            publicado un video para este contenido.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ==========================
+                     INFORMACION DEL MODULO
+                =========================== -->
+
+                <article class="modulo-detalle">
+
+                    <h2>Acerca del módulo</h2>
+
+                    <h3 th:text="${moduloActual.nombre}">
+                        Nombre del módulo
+                    </h3>
+
+                    <p th:text="${moduloActual.descripcion}">
+                        Descripción del módulo
+                    </p>
+
+                    <div class="leccion-descripcion"
+                         th:if="${leccionActual != null}">
+
+                        <h3>Descripción de la lección</h3>
+
+                        <p th:if="${leccionActual.contenido != null}"
+                           th:text="${leccionActual.contenido}"
+                           style="white-space: pre-wrap;">
+
+                            Contenido de la lección
+
+                        </p>
+
+                        <p th:if="${leccionActual.contenido == null}">
+
+                            No hay una descripción disponible.
+
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- ==========================
+                     DOCUMENTOS EDUCATIVOS
+                =========================== -->
+
+                <article class="material-card">
+
+                    <h2>Material educativo</h2>
+
+                    <div class="documento-disponible"
+                         th:if="${documentoDisponible}">
+
+                        <span class="pdf-icono">
+                            PDF
+                        </span>
+
+                        <div class="documento-informacion">
+
+                            <strong>
+                                Documento de estudio
+                            </strong>
+
+                            <p>
+                                Consulta el material complementario
+                                de esta lección.
+                            </p>
+
+                        </div>
+
+                        <a class="contenido-btn documento-btn"
+                           th:href="@{${documentoUrl}}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Abrir PDF
+
+                        </a>
+
+                    </div>
+
+                    <div class="documento-pendiente"
+                         th:unless="${documentoDisponible}">
+
+                        <span class="pdf-icono">
+                            PDF
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Documentos de estudio
+                            </strong>
+
+                            <p>
+                                No hay documentos disponibles
+                                para esta lección.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ==========================
+                     PROGRESO DEL MODULO
+                =========================== -->
+
+                <article class="progreso-card">
+
+                    <h2>Progreso de aprendizaje</h2>
+
+                    <!-- MODULO COMPLETADO -->
+
+                    <div class="progreso-modulo-finalizado"
+                         th:if="${moduloActualCompletado}">
+
+                        <span class="progreso-icono">
+                            ✓
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Módulo completado
+                            </strong>
+
+                            <p>
+                                Tu avance se encuentra guardado.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <button class="contenido-btn btn-modulo-completado"
+                            th:if="${moduloActualCompletado}"
+                            type="button"
+                            disabled>
+
+                        ✓ Módulo completado
+
+                    </button>
+
+                    <!-- MODULO PENDIENTE -->
+
+                    <div class="progreso-modulo-pendiente"
+                         th:unless="${moduloActualCompletado}">
+
+                        <p th:if="${puedeCompletarModulo}">
+
+                            Cuando termines de revisar las lecciones
+                            y el material educativo, registra este
+                            módulo como completado.
+
+                        </p>
+
+                        <p th:unless="${puedeCompletarModulo}">
+
+                            Este módulo todavía no tiene
+                            lecciones disponibles.
+
+                        </p>
+
+                    </div>
+
+                    <!-- BOTON COMPLETAR MODULO -->
+
+                    <button id="btnCompletarModulo"
+                            class="contenido-btn btn-completar-modulo"
+                            type="button"
+                            th:unless="${moduloActualCompletado}"
+                            th:disabled="${!puedeCompletarModulo}"
+                            th:data-url="@{/estudiante/progreso/cursos/{idCurso}/modulos/{idModulo}/completar(idCurso=${curso.idCurso},idModulo=${moduloActual.idModulo})}">
+
+                        Marcar módulo como completado
+
+                    </button>
+
+                    <!-- MENSAJES -->
+
+                    <div id="progresoMensaje"
+                         class="progreso-mensaje"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+                </article>
+
+                <!-- ==========================
+                     NAVEGACION ENTRE LECCIONES
+                =========================== -->
+
+                <article class="navegacion-card">
+
+                    <h2>Navegación del curso</h2>
+
+                    <div class="navegacion-lecciones">
+
+                        <!-- LECCION ANTERIOR -->
+
+                        <a class="contenido-btn contenido-btn-secundario"
+                           th:if="${leccionAnterior != null}"
+                           th:href="@{/estudiante/aprendizaje/{idCurso}/modulo/{idModulo}/leccion/{idUnidad}(idCurso=${curso.idCurso},idModulo=${moduloActual.idModulo},idUnidad=${leccionAnterior.idUnidad})}">
+
+                            ← Lección anterior
+
+                        </a>
+
+                        <!-- MODULO ANTERIOR -->
+
+                        <a class="contenido-btn contenido-btn-secundario"
+                           th:if="${leccionAnterior == null and moduloAnterior != null}"
+                           th:href="@{/estudiante/aprendizaje/{idCurso}/modulo/{idModulo}(idCurso=${curso.idCurso},idModulo=${moduloAnterior.idModulo})}">
+
+                            ← Módulo anterior
+
+                        </a>
+
+                        <!-- SIN CONTENIDO ANTERIOR -->
+
+                        <button class="contenido-btn"
+                                th:if="${leccionAnterior == null and moduloAnterior == null}"
+                                type="button"
+                                disabled>
+
+                            ← Anterior
+
+                        </button>
+
+                        <!-- SIGUIENTE LECCION -->
+
+                        <a class="contenido-btn"
+                           th:if="${siguienteLeccion != null}"
+                           th:href="@{/estudiante/aprendizaje/{idCurso}/modulo/{idModulo}/leccion/{idUnidad}(idCurso=${curso.idCurso},idModulo=${moduloActual.idModulo},idUnidad=${siguienteLeccion.idUnidad})}">
+
+                            Siguiente lección →
+
+                        </a>
+
+                        <!-- SIGUIENTE MODULO -->
+
+                        <a class="contenido-btn"
+                           th:if="${siguienteLeccion == null and siguienteModulo != null}"
+                           th:href="@{/estudiante/aprendizaje/{idCurso}/modulo/{idModulo}(idCurso=${curso.idCurso},idModulo=${siguienteModulo.idModulo})}">
+
+                            Siguiente módulo →
+
+                        </a>
+
+                        <!-- FIN DEL CONTENIDO -->
+
+                        <button class="contenido-btn"
+                                th:if="${siguienteLeccion == null and siguienteModulo == null}"
+                                type="button"
+                                disabled>
+
+                            Fin del contenido
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- ======================================
+         PIE DE PAGINA
+    ======================================= -->
+
+    <footer class="contenido-footer">
+
+        <strong>JJM TECNOLOGÍAS</strong>
+
+        <p>INNOVADORAS, S.A. DE C.V.</p>
+
+        <small>
+            © 2026 JJM Tecnologías.
+            Todos los derechos reservados.
+        </small>
+
+    </footer>
+
+    <!-- ======================================
+         JAVASCRIPT DEL PROGRESO ACADEMICO
+    ======================================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                "use strict";
+
+                const boton =
+                    document.getElementById(
+                        "btnCompletarModulo"
+                    );
+
+                const mensaje =
+                    document.getElementById(
+                        "progresoMensaje"
+                    );
+
+                const csrfToken =
+                    document.querySelector(
+                        'meta[name="_csrf"]'
+                    )?.content;
+
+                const csrfHeader =
+                    document.querySelector(
+                        'meta[name="_csrf_header"]'
+                    )?.content;
+
+                let procesando = false;
+
+                // ==========================
+                // MOSTRAR MENSAJES
+                // ==========================
+
+                function mostrarMensaje(
+                    texto,
+                    tipo
+                ) {
+
+                    if (!mensaje) {
+                        return;
+                    }
+
+                    mensaje.textContent = texto;
+
+                    mensaje.classList.remove(
+                        "progreso-exito",
+                        "progreso-error",
+                        "progreso-informacion"
+                    );
+
+                    mensaje.classList.add(
+                        "progreso-" + tipo
+                    );
+
+                    mensaje.hidden = false;
+
+                }
+
+                // ==========================
+                // RECUPERAR MENSAJE
+                // ==========================
+
+                try {
+
+                    const clave =
+                        "jjm_progreso_" +
+                        window.location.pathname;
+
+                    const mensajeGuardado =
+                        sessionStorage.getItem(clave);
+
+                    if (mensajeGuardado) {
+
+                        sessionStorage.removeItem(clave);
+
+                        mostrarMensaje(
+                            mensajeGuardado,
+                            "exito"
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    console.warn(
+                        "Almacenamiento de sesión no disponible."
+                    );
+
+                }
+
+                // ==========================
+                // VALIDAR BOTON
+                // ==========================
+
+                if (!boton || boton.disabled) {
+
+                    return;
+
+                }
+
+                if (!csrfToken || !csrfHeader) {
+
+                    boton.disabled = true;
+
+                    mostrarMensaje(
+                        "No se encontró el token de seguridad. " +
+                        "Actualiza la página.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+                const url = boton.dataset.url;
+
+                if (!url) {
+
+                    boton.disabled = true;
+
+                    mostrarMensaje(
+                        "No se encontró la ruta del progreso.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+                const textoOriginal =
+                    boton.textContent.trim();
+
+                // ==========================
+                // COMPLETAR MODULO
+                // ==========================
+
+                boton.addEventListener(
+                    "click",
+                    async function () {
+
+                        if (procesando || boton.disabled) {
+
+                            return;
+
+                        }
+
+                        const confirmar = window.confirm(
+                            "¿Confirmas que terminaste de revisar " +
+                            "las lecciones de este módulo?"
+                        );
+
+                        if (!confirmar) {
+
+                            return;
+
+                        }
+
+                        procesando = true;
+
+                        boton.disabled = true;
+
+                        boton.textContent =
+                            "Guardando progreso...";
+
+                        mostrarMensaje(
+                            "Registrando tu avance académico.",
+                            "informacion"
+                        );
+
+                        let guardado = false;
+
+                        try {
+
+                            const respuesta = await fetch(
+                                url,
+                                {
+
+                                    method: "POST",
+
+                                    credentials: "same-origin",
+
+                                    cache: "no-store",
+
+                                    headers: {
+
+                                        "Accept": "application/json",
+
+                                        [csrfHeader]: csrfToken
+
+                                    }
+
+                                }
+                            );
+
+                            if (respuesta.redirected ||
+                                respuesta.status === 401) {
+
+                                throw new Error(
+                                    "Tu sesión ha expirado. " +
+                                    "Vuelve a iniciar sesión."
+                                );
+
+                            }
+
+                            if (respuesta.status === 403) {
+
+                                throw new Error(
+                                    "No tienes autorización o " +
+                                    "tu sesión ha expirado."
+                                );
+
+                            }
+
+                            const tipoContenido =
+                                respuesta.headers.get(
+                                    "content-type"
+                                ) || "";
+
+                            if (!tipoContenido.includes(
+                                    "application/json")) {
+
+                                throw new Error(
+                                    "El servidor devolvió " +
+                                    "una respuesta inesperada."
+                                );
+
+                            }
+
+                            const datos =
+                                await respuesta.json();
+
+                            if (!respuesta.ok ||
+                                datos.exito !== true ||
+                                datos.completado !== true) {
+
+                                throw new Error(
+                                    datos.mensaje ||
+                                    "No fue posible guardar el progreso."
+                                );
+
+                            }
+
+                            guardado = true;
+
+                            mostrarMensaje(
+                                datos.mensaje ||
+                                "Módulo completado correctamente.",
+                                "exito"
+                            );
+
+                            boton.textContent =
+                                "✓ Módulo completado";
+
+                            try {
+
+                                sessionStorage.setItem(
+                                    "jjm_progreso_" +
+                                    window.location.pathname,
+                                    "Módulo completado correctamente."
+                                );
+
+                            } catch (error) {
+
+                                console.warn(
+                                    "No se pudo guardar el mensaje."
+                                );
+
+                            }
+
+                            // Recargar los datos reales
+                            // desde la base de datos.
+
+                            window.location.reload();
+
+                        } catch (error) {
+
+                            console.error(
+                                "Error al registrar progreso:",
+                                error
+                            );
+
+                            mostrarMensaje(
+                                error.message ||
+                                "No fue posible registrar el avance.",
+                                "error"
+                            );
+
+                        } finally {
+
+                            if (!guardado) {
+
+                                procesando = false;
+
+                                boton.disabled = false;
+
+                                boton.textContent =
+                                    textoOriginal;
+
+                            }
+
+                        }
+
+                    }
+                );
+
+                console.info(
+                    "JJM E-learning: progreso académico habilitado."
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

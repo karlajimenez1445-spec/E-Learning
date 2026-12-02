@@ -1,0 +1,24 @@
+services:
+  jjm-elearning:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    expose:
+      - "8080"
+
+    environment:
+      PORT: "8080"
+      TZ: America/Mexico_City
+      DB_URL: ${DB_URL:?DB_URL requerida}
+      DB_USER: ${DB_USER:?DB_USER requerido}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD requerida}
+      JJM_STORAGE_PATH: /app/almacenamiento
+
+    volumes:
+      - jjm_almacenamiento:/app/almacenamiento
+
+volumes:
+  jjm_almacenamiento:

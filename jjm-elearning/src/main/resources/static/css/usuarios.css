@@ -1,0 +1,1664 @@
+/* =====================================================
+   JJM E-LEARNING
+   MÓDULO DE ADMINISTRACIÓN DE USUARIOS
+   Archivo: usuarios.css
+===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES DEL MÓDULO
+===================================================== */
+
+.usuarios-main {
+
+    --usuarios-primary: #1D4ED8;
+    --usuarios-primary-hover: #1E40AF;
+    --usuarios-secondary: #0F172A;
+    --usuarios-tertiary: #0284C7;
+
+    --usuarios-text: #334155;
+    --usuarios-muted: #64748B;
+
+    --usuarios-white: #FFFFFF;
+    --usuarios-background: #F8FAFC;
+    --usuarios-border: #E2E8F0;
+
+    --usuarios-success: #16A34A;
+    --usuarios-danger: #DC2626;
+    --usuarios-purple: #7C3AED;
+
+    --usuarios-radius: 16px;
+
+    --usuarios-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    font-family: 'Manrope', sans-serif;
+
+    min-width: 0;
+    max-width: 100%;
+
+}
+
+
+/* =====================================================
+   2. CONFIGURACIÓN GENERAL
+===================================================== */
+
+.usuarios-main *,
+.usuarios-main *::before,
+.usuarios-main *::after {
+
+    box-sizing: border-box;
+
+}
+
+.usuarios-main [hidden] {
+
+    display: none !important;
+
+}
+
+.usuarios-main h1,
+.usuarios-main h2,
+.usuarios-main h3 {
+
+    font-family: 'Hanken Grotesk', sans-serif;
+
+}
+
+.usuarios-main button,
+.usuarios-main input,
+.usuarios-main select {
+
+    font-family: inherit;
+
+}
+
+
+/* =====================================================
+   3. ESTADÍSTICAS GENERALES
+===================================================== */
+
+.usuarios-estadisticas {
+
+    width: 100%;
+    margin-top: 25px;
+    margin-bottom: 22px;
+
+}
+
+.usuarios-estadisticas-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+.usuarios-stat-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 22px 18px;
+
+    background: var(--usuarios-white);
+
+    border: 1px solid var(--usuarios-border);
+
+    border-radius: var(--usuarios-radius);
+
+    box-shadow: var(--usuarios-shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.usuarios-stat-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.08);
+
+}
+
+.usuarios-stat-icon {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    font-size: 21px;
+
+}
+
+.usuarios-icon-blue {
+
+    background: #DBEAFE;
+    color: #1D4ED8;
+
+}
+
+.usuarios-icon-cyan {
+
+    background: #E0F2FE;
+    color: #0284C7;
+
+}
+
+.usuarios-icon-green {
+
+    background: #DCFCE7;
+    color: #15803D;
+
+}
+
+.usuarios-icon-purple {
+
+    background: #F3E8FF;
+    color: #7E22CE;
+
+}
+
+.usuarios-stat-info {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+
+}
+
+.usuarios-stat-info span {
+
+    color: var(--usuarios-muted);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+}
+
+.usuarios-stat-info strong {
+
+    color: var(--usuarios-secondary);
+
+    font-family: 'Hanken Grotesk', sans-serif;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* =====================================================
+   4. ESTADO DE LAS CUENTAS
+===================================================== */
+
+.usuarios-estados-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 26px;
+
+}
+
+.usuarios-estado-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--usuarios-white);
+
+    border: 1px solid var(--usuarios-border);
+
+    border-radius: var(--usuarios-radius);
+
+    box-shadow: var(--usuarios-shadow);
+
+}
+
+.usuarios-estado-icon {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    font-size: 19px;
+
+}
+
+.estado-icon-activo {
+
+    color: #15803D;
+    background: #DCFCE7;
+
+}
+
+.estado-icon-inactivo {
+
+    color: #B91C1C;
+    background: #FEE2E2;
+
+}
+
+.usuarios-estado-card > div:last-child {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+
+}
+
+.usuarios-estado-card span {
+
+    color: var(--usuarios-muted);
+
+    font-size: 13px;
+    font-weight: 700;
+
+}
+
+.usuarios-estado-card strong {
+
+    color: var(--usuarios-secondary);
+
+    font-family: 'Hanken Grotesk', sans-serif;
+
+    font-size: 27px;
+    font-weight: 800;
+
+    line-height: 1.1;
+
+}
+
+
+/* =====================================================
+   5. CONTENEDOR DEL LISTADO
+===================================================== */
+
+.usuarios-listado-card {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 25px;
+
+    background: var(--usuarios-white);
+
+    border: 1px solid var(--usuarios-border);
+
+    border-radius: var(--usuarios-radius);
+
+    box-shadow: var(--usuarios-shadow);
+
+    margin-bottom: 25px;
+
+}
+
+.usuarios-listado-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+
+}
+
+.usuarios-listado-header > div {
+
+    min-width: 0;
+
+}
+
+.usuarios-listado-header h2 {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0 0 7px;
+
+    color: var(--usuarios-secondary);
+
+    font-size: 22px;
+    font-weight: 800;
+
+}
+
+.usuarios-listado-header h2 i {
+
+    color: var(--usuarios-primary);
+
+    font-size: 20px;
+
+}
+
+.usuarios-listado-header p {
+
+    margin: 0;
+
+    color: var(--usuarios-muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+.usuarios-total-badge {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    flex-shrink: 0;
+
+    padding: 10px 14px;
+
+    color: var(--usuarios-primary);
+
+    background: #EFF6FF;
+
+    border: 1px solid #BFDBFE;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   6. BUSCADOR Y FILTROS
+===================================================== */
+
+.usuarios-filtros {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+
+    gap: 14px;
+
+    margin-bottom: 24px;
+
+}
+
+.usuarios-filtro-grupo {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+.usuarios-filtro-grupo label {
+
+    color: var(--usuarios-text);
+
+    font-size: 12px;
+    font-weight: 800;
+
+}
+
+.usuarios-input-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+.usuarios-input-wrapper > i {
+
+    position: absolute;
+
+    top: 50%;
+    left: 14px;
+
+    transform: translateY(-50%);
+
+    color: var(--usuarios-muted);
+
+    font-size: 14px;
+
+    pointer-events: none;
+
+}
+
+.usuarios-input-wrapper input,
+.usuarios-filtro-grupo select {
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 46px;
+
+    color: var(--usuarios-secondary);
+
+    background: var(--usuarios-background);
+
+    border: 1px solid #CBD5E1;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+}
+
+.usuarios-input-wrapper input {
+
+    padding: 12px 14px 12px 40px;
+
+}
+
+.usuarios-input-wrapper input::placeholder {
+
+    color: #64748B;
+
+    font-weight: 500;
+
+}
+
+.usuarios-filtro-grupo select {
+
+    padding: 10px 12px;
+
+    cursor: pointer;
+
+}
+
+.usuarios-input-wrapper input:focus,
+.usuarios-filtro-grupo select:focus {
+
+    background: #FFFFFF;
+
+    border-color: var(--usuarios-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(29, 78, 216, 0.12);
+
+}
+
+.usuarios-btn-limpiar {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 46px;
+
+    padding: 10px 16px;
+
+    color: var(--usuarios-text);
+
+    background: #F1F5F9;
+
+    border: 1px solid #CBD5E1;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+
+}
+
+.usuarios-btn-limpiar:hover {
+
+    color: var(--usuarios-primary);
+
+    background: #DBEAFE;
+
+    border-color: #93C5FD;
+
+}
+
+
+/* =====================================================
+   7. TABLA DE USUARIOS
+===================================================== */
+
+.usuarios-tabla-wrapper {
+
+    width: 100%;
+
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--usuarios-border);
+
+    border-radius: 12px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #94A3B8 #F1F5F9;
+
+}
+
+.usuarios-tabla-wrapper::-webkit-scrollbar {
+
+    height: 7px;
+
+}
+
+.usuarios-tabla-wrapper::-webkit-scrollbar-track {
+
+    background: #F1F5F9;
+
+}
+
+.usuarios-tabla-wrapper::-webkit-scrollbar-thumb {
+
+    background: #94A3B8;
+
+    border-radius: 10px;
+
+}
+
+.usuarios-tabla {
+
+    width: 100%;
+
+    min-width: 760px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+}
+
+.usuarios-tabla thead {
+
+    background: #F1F5F9;
+
+}
+
+.usuarios-tabla th {
+
+    padding: 15px 16px;
+
+    color: #475569;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+    border-bottom:
+        1px solid var(--usuarios-border);
+
+}
+
+.usuarios-tabla td {
+
+    padding: 17px 16px;
+
+    color: var(--usuarios-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    vertical-align: middle;
+
+    border-bottom:
+        1px solid var(--usuarios-border);
+
+}
+
+.usuarios-tabla tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.usuarios-tabla tbody tr {
+
+    background: #FFFFFF;
+
+    transition: background 0.2s ease;
+
+}
+
+.usuarios-tabla tbody tr:hover {
+
+    background: #F8FAFC;
+
+}
+
+.usuarios-tabla .usuario-id {
+
+    color: var(--usuarios-muted);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* =====================================================
+   8. IDENTIDAD DEL USUARIO
+===================================================== */
+
+.usuario-identidad {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 180px;
+
+}
+
+.usuario-avatar {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+
+}
+
+.avatar-estudiante {
+
+    color: #1D4ED8;
+    background: #DBEAFE;
+
+}
+
+.avatar-instructor {
+
+    color: #15803D;
+    background: #DCFCE7;
+
+}
+
+.avatar-admin {
+
+    color: #7E22CE;
+    background: #F3E8FF;
+
+}
+
+.usuario-identidad-info {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+
+}
+
+.usuario-identidad-info strong {
+
+    color: var(--usuarios-secondary);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+}
+
+.usuario-identidad-info span {
+
+    color: var(--usuarios-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+
+}
+
+.usuarios-tabla .usuario-correo {
+
+    color: #475569;
+
+    min-width: 180px;
+    max-width: 300px;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   9. IDENTIFICADORES DE ROLES
+===================================================== */
+
+.usuario-rol-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+.usuario-rol-badge i {
+
+    font-size: 11px;
+
+}
+
+.rol-estudiante {
+
+    color: #1D4ED8;
+
+    background: #DBEAFE;
+
+    border: 1px solid #BFDBFE;
+
+}
+
+.rol-instructor {
+
+    color: #166534;
+
+    background: #DCFCE7;
+
+    border: 1px solid #BBF7D0;
+
+}
+
+.rol-admin {
+
+    color: #7E22CE;
+
+    background: #F3E8FF;
+
+    border: 1px solid #E9D5FF;
+
+}
+
+
+/* =====================================================
+   10. ESTADO DE LOS USUARIOS
+===================================================== */
+
+.usuario-estado-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+.usuario-estado-dot {
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+}
+
+.usuario-activo {
+
+    color: #166534;
+
+    background: #DCFCE7;
+
+    border: 1px solid #BBF7D0;
+
+}
+
+.usuario-activo .usuario-estado-dot {
+
+    background: #16A34A;
+
+}
+
+.usuario-inactivo {
+
+    color: #991B1B;
+
+    background: #FEE2E2;
+
+    border: 1px solid #FECACA;
+
+}
+
+.usuario-inactivo .usuario-estado-dot {
+
+    background: #DC2626;
+
+}
+
+
+/* =====================================================
+   11. ESTADOS VACÍOS
+===================================================== */
+
+.usuarios-empty-state {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 260px;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: #F8FAFC;
+
+    border: 1px dashed #CBD5E1;
+
+    border-radius: 12px;
+
+}
+
+.usuarios-empty-icon {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+
+    margin-bottom: 18px;
+
+    color: var(--usuarios-primary);
+
+    background: #DBEAFE;
+
+    border-radius: 22px;
+
+    font-size: 28px;
+
+}
+
+.usuarios-empty-state h3 {
+
+    margin: 0 0 10px;
+
+    color: var(--usuarios-secondary);
+
+    font-size: 21px;
+    font-weight: 800;
+
+}
+
+.usuarios-empty-state p {
+
+    max-width: 420px;
+
+    margin: 0;
+
+    color: var(--usuarios-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.usuarios-btn-restablecer {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    margin-top: 20px;
+
+    padding: 12px 18px;
+
+    color: #FFFFFF;
+
+    background: var(--usuarios-primary);
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+.usuarios-btn-restablecer:hover {
+
+    background: var(--usuarios-primary-hover);
+
+}
+
+
+/* =====================================================
+   12. PIE DEL LISTADO
+===================================================== */
+
+.usuarios-listado-footer {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-top: 20px;
+
+}
+
+.usuarios-listado-footer p {
+
+    margin: 0;
+
+    color: var(--usuarios-muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+.usuarios-listado-footer p strong {
+
+    color: var(--usuarios-secondary);
+
+    font-weight: 800;
+
+}
+
+.usuarios-listado-footer > span {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--usuarios-muted);
+
+    font-size: 11px;
+
+}
+
+.usuarios-listado-footer > span i {
+
+    color: var(--usuarios-primary);
+
+}
+
+
+/* =====================================================
+   13. AVISO DE SEGURIDAD
+===================================================== */
+
+.usuarios-aviso-seguridad {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 22px;
+
+    margin-bottom: 25px;
+
+    background: #EFF6FF;
+
+    border: 1px solid #BFDBFE;
+
+    border-left: 4px solid #1D4ED8;
+
+    border-radius: 12px;
+
+}
+
+.usuarios-aviso-icon {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    color: #1D4ED8;
+
+    background: #DBEAFE;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+}
+
+.usuarios-aviso-seguridad h3 {
+
+    margin: 0 0 6px;
+
+    color: #1E3A8A;
+
+    font-size: 16px;
+    font-weight: 800;
+
+}
+
+.usuarios-aviso-seguridad p {
+
+    margin: 0;
+
+    color: #1E40AF;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   14. ACCESIBILIDAD
+===================================================== */
+
+.usuarios-main button:focus-visible,
+.usuarios-main input:focus-visible,
+.usuarios-main select:focus-visible,
+.usuarios-tabla-wrapper:focus-visible {
+
+    outline: 3px solid #2563EB;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =====================================================
+   15. RESPONSIVE - COMPUTADORAS PEQUEÑAS
+===================================================== */
+
+@media (max-width: 1400px) {
+
+    .usuarios-estadisticas-grid {
+
+        gap: 14px;
+
+    }
+
+    .usuarios-stat-card {
+
+        padding: 18px 14px;
+
+        gap: 12px;
+
+    }
+
+    .usuarios-stat-icon {
+
+        width: 45px;
+        height: 45px;
+
+        font-size: 18px;
+
+    }
+
+    .usuarios-stat-info strong {
+
+        font-size: 27px;
+
+    }
+
+}
+
+
+/* =====================================================
+   16. RESPONSIVE - LAPTOPS
+===================================================== */
+
+@media (max-width: 1200px) {
+
+    .usuarios-estadisticas-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .usuarios-filtros {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .usuarios-btn-limpiar {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =====================================================
+   17. RESPONSIVE - TABLETAS
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .usuarios-listado-card {
+
+        padding: 20px;
+
+    }
+
+    .usuarios-estadisticas-grid,
+    .usuarios-estados-grid {
+
+        gap: 14px;
+
+    }
+
+    .usuarios-stat-card {
+
+        padding: 18px;
+
+    }
+
+    .usuarios-listado-header h2 {
+
+        font-size: 20px;
+
+    }
+
+}
+
+
+/* =====================================================
+   18. RESPONSIVE - CELULARES
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .usuarios-estadisticas {
+
+        margin-top: 18px;
+        margin-bottom: 16px;
+
+    }
+
+    .usuarios-estadisticas-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+    }
+
+    .usuarios-stat-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 15px;
+
+        border-radius: 12px;
+
+    }
+
+    .usuarios-stat-icon {
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 17px;
+
+        border-radius: 11px;
+
+    }
+
+    .usuarios-stat-info span {
+
+        font-size: 11px;
+
+    }
+
+    .usuarios-stat-info strong {
+
+        font-size: 27px;
+
+    }
+
+    .usuarios-estados-grid {
+
+        gap: 10px;
+
+        margin-bottom: 18px;
+
+    }
+
+    .usuarios-estado-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 15px;
+
+        border-radius: 12px;
+
+    }
+
+    .usuarios-estado-icon {
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 17px;
+
+    }
+
+    .usuarios-estado-card span {
+
+        font-size: 11px;
+
+    }
+
+    .usuarios-estado-card strong {
+
+        font-size: 25px;
+
+    }
+
+    .usuarios-listado-card {
+
+        padding: 16px;
+
+        border-radius: 13px;
+
+    }
+
+    .usuarios-listado-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        margin-bottom: 20px;
+
+    }
+
+    .usuarios-listado-header h2 {
+
+        font-size: 19px;
+
+    }
+
+    .usuarios-listado-header p {
+
+        font-size: 12px;
+
+    }
+
+    .usuarios-total-badge {
+
+        padding: 8px 12px;
+
+        font-size: 11px;
+
+    }
+
+    .usuarios-filtros {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .usuarios-buscador {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .usuarios-btn-limpiar {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .usuarios-input-wrapper input,
+    .usuarios-filtro-grupo select {
+
+        min-height: 46px;
+
+        font-size: 16px;
+
+    }
+
+    .usuarios-filtro-grupo label {
+
+        font-size: 12px;
+
+    }
+
+    .usuarios-tabla {
+
+        min-width: 720px;
+
+    }
+
+    .usuarios-tabla th,
+    .usuarios-tabla td {
+
+        padding: 13px;
+
+    }
+
+    .usuarios-listado-footer {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+    }
+
+    .usuarios-aviso-seguridad {
+
+        gap: 12px;
+
+        padding: 16px;
+
+    }
+
+    .usuarios-aviso-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 17px;
+
+    }
+
+    .usuarios-aviso-seguridad h3 {
+
+        font-size: 14px;
+
+    }
+
+    .usuarios-aviso-seguridad p {
+
+        font-size: 11px;
+
+    }
+
+    .usuarios-empty-state {
+
+        min-height: 230px;
+
+        padding: 25px 15px;
+
+    }
+
+    .usuarios-empty-state h3 {
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+/* =====================================================
+   19. RESPONSIVE - CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .usuarios-stat-card,
+    .usuarios-estado-card {
+
+        padding: 12px;
+
+    }
+
+    .usuarios-stat-info span {
+
+        font-size: 10px;
+
+    }
+
+    .usuarios-stat-info strong {
+
+        font-size: 24px;
+
+    }
+
+    .usuarios-filtros {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .usuarios-listado-card {
+
+        padding: 12px;
+
+    }
+
+    .usuarios-aviso-seguridad {
+
+        flex-direction: column;
+
+    }
+
+}
+
+
+/* =====================================================
+   20. PREFERENCIAS DE MOVIMIENTO REDUCIDO
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .usuarios-main *,
+    .usuarios-main *::before,
+    .usuarios-main *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+    .usuarios-stat-card:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   FIN DEL ARCHIVO USUARIOS.CSS
+===================================================== */
+/* =====================================================
+   21. CONTROLES DESHABILITADOS
+===================================================== */
+
+.usuarios-main button:disabled,
+.usuarios-main input:disabled,
+.usuarios-main select:disabled {
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+}
+
+.usuarios-btn-limpiar:disabled:hover {
+
+    color: var(--usuarios-text);
+
+    background: #F1F5F9;
+
+    border-color: #CBD5E1;
+
+}

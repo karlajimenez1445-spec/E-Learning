@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Comprar curso | JJM E-learning</title>
+
+    <link rel="icon" th:href="@{/img/logo1.jpeg}">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+
+    <link rel="stylesheet" th:href="@{/css/pagos.css}">
+
+</head>
+
+<body class="pagina-pagos">
+
+    <!-- ENCABEZADO -->
+
+    <header class="pago-header">
+
+        <div class="pago-header-contenido">
+
+            <a class="pago-marca" th:href="@{/}">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="JJM Tecnologías">
+
+                <div>
+                    <strong>JJM TECNOLOGÍAS</strong>
+                    <span>CAMPUS VIRTUAL</span>
+                </div>
+
+            </a>
+
+            <span class="compra-segura">
+                🔒 Compra segura
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="pago-contenedor">
+
+        <a class="volver-catalogo"
+           th:href="@{/} + '#catalogo'">
+
+            ← Volver al catálogo
+
+        </a>
+
+        <section class="pago-titulo">
+
+            <span class="pago-etiqueta">
+                INSCRIPCIÓN AL CURSO
+            </span>
+
+            <h1>Finaliza tu inscripción</h1>
+
+            <p>
+                Estás a un paso de comenzar
+                tu formación profesional.
+            </p>
+
+        </section>
+
+        <div class="pago-grid">
+
+            <!-- DATOS DEL ESTUDIANTE -->
+
+            <section class="pago-card">
+
+                <h2>Datos del estudiante</h2>
+
+                <div class="pago-campo">
+
+                    <label>Nombre completo</label>
+
+                    <input type="text"
+                           th:value="${estudiante.nombreCompleto}"
+                           readonly>
+
+                </div>
+
+                <div class="pago-campo">
+
+                    <label>Correo electrónico</label>
+
+                    <input type="email"
+                           th:value="${estudiante.correo}"
+                           readonly>
+
+                </div>
+
+                <hr>
+
+                <h2>Método de pago</h2>
+
+                <div class="metodo-pago"
+                     th:if="${pagosSimulados}">
+
+                    <span class="metodo-icono">💳</span>
+
+                    <div>
+
+                        <strong>Pago simulado</strong>
+
+                        <p>Entorno de pruebas</p>
+
+                    </div>
+
+                    <span class="metodo-check">✓</span>
+
+                </div>
+
+                <div class="aviso-pago"
+                     th:if="${pagosSimulados}">
+
+                    No se realizará ningún cargo real.
+                    Esta operación es exclusivamente
+                    para pruebas del sistema.
+
+                </div>
+
+                <div class="aviso-pago"
+                     th:unless="${pagosSimulados}">
+
+                    Los pagos todavía no están disponibles.
+
+                </div>
+
+            </section>
+
+            <!-- RESUMEN DEL CURSO -->
+
+            <section class="pago-card">
+
+                <h2>Resumen de compra</h2>
+
+                <img class="pago-curso-imagen"
+                     th:src="@{${curso.imagen}}"
+                     th:alt="${curso.nombre}">
+
+                <span class="pago-etiqueta"
+                      th:text="${curso.categoria}">
+                </span>
+
+                <h3 th:text="${curso.nombre}"></h3>
+
+                <div class="pago-beneficios">
+
+                    <p th:text="${'✓ ' + curso.horas
+                        + ' horas de formación'}">
+                    </p>
+
+                    <p>✓ 5 módulos de aprendizaje</p>
+
+                    <p>✓ Certificado digital</p>
+
+                    <p>✓ Pago único</p>
+
+                </div>
+
+                <hr>
+
+                <div class="pago-total">
+
+                    <span>Total a pagar</span>
+
+                    <strong th:text="${'$' + curso.precio
+                        + ' MXN'}">
+                    </strong>
+
+                </div>
+
+                <!-- CURSO YA ADQUIRIDO -->
+
+                <div th:if="${adquirido}">
+
+                    <div class="aviso-adquirido">
+                        Ya tienes adquirido este curso.
+                    </div>
+
+                    <a class="pago-boton"
+                       th:href="@{/mi-aprendizaje}">
+
+                        Ir a Mi Aprendizaje
+
+                    </a>
+
+                </div>
+
+                <!-- CONFIRMAR COMPRA -->
+
+                <form th:if="${not adquirido and pagosSimulados}"
+                      th:action="@{/compras/{id}/confirmar(
+                          id=${curso.idCurso})}"
+                      method="post"
+                      id="formCompra">
+
+                    <button type="submit"
+                            class="pago-boton"
+                            id="btnConfirmarCompra">
+
+                        Confirmar compra
+
+                    </button>
+
+                </form>
+
+                <button th:if="${not adquirido and not pagosSimulados}"
+                        class="pago-boton"
+                        disabled>
+
+                    Pagos no disponibles
+
+                </button>
+
+                <p class="pago-nota">
+
+                    El curso se habilitará cuando
+                    el pago sea confirmado.
+
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+
+    <footer class="pago-footer">
+
+        <strong>JJM TECNOLOGÍAS</strong>
+
+        <p>INNOVADORAS, S.A. DE C.V.</p>
+
+        <small>
+            © 2026 JJM Tecnologías.
+            Todos los derechos reservados.
+        </small>
+
+    </footer>
+
+    <script th:src="@{/js/pagos.js}"></script>
+
+</body>
+
+</html>

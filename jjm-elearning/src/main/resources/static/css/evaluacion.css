@@ -1,0 +1,1433 @@
+
+/* ==========================================
+   JJM E-LEARNING
+   INTERFAZ DE EVALUACIONES
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+
+    --ev-primary: #1D4ED8;
+    --ev-primary-hover: #1E40AF;
+    --ev-secondary: #0F172A;
+    --ev-tertiary: #0284C7;
+    --ev-neutral: #64748B;
+
+    --ev-background: #F1F5F9;
+    --ev-white: #FFFFFF;
+    --ev-border: #E2E8F0;
+    --ev-light-blue: #EFF6FF;
+
+    --ev-success: #15803D;
+    --ev-success-bg: #DCFCE7;
+
+    --ev-danger: #DC2626;
+    --ev-danger-bg: #FEE2E2;
+
+    --ev-warning: #92400E;
+    --ev-warning-bg: #FEF3C7;
+
+    --ev-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+
+}
+
+/* ==========================================
+   CONFIGURACION GENERAL
+========================================== */
+
+.evaluacion-body,
+.evaluacion-body * {
+
+    box-sizing: border-box;
+
+}
+
+.evaluacion-body {
+
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--ev-background);
+    color: var(--ev-secondary);
+
+    font-family: 'Manrope', sans-serif;
+
+}
+
+.evaluacion-body [hidden] {
+
+    display: none !important;
+
+}
+
+.evaluacion-body h1,
+.evaluacion-body h2,
+.evaluacion-body h3 {
+
+    font-family: 'Hanken Grotesk', sans-serif;
+
+}
+
+.evaluacion-body button,
+.evaluacion-body input {
+
+    font-family: inherit;
+
+}
+
+.evaluacion-body button:focus-visible,
+.evaluacion-body a:focus-visible {
+
+    outline: 3px solid var(--ev-tertiary);
+    outline-offset: 4px;
+
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.evaluacion-header {
+
+    width: 100%;
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 14px 6%;
+
+    background: var(--ev-white);
+
+    border-bottom: 1px solid var(--ev-border);
+
+    box-shadow: var(--ev-shadow);
+
+}
+
+.evaluacion-marca {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+    color: var(--ev-secondary);
+
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+
+}
+
+.evaluacion-marca img {
+
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+}
+
+.btn-volver {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border: 1px solid var(--ev-border);
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: var(--ev-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: background 0.2s ease;
+
+}
+
+.btn-volver:hover {
+
+    background: var(--ev-light-blue);
+
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+
+.evaluacion-contenedor {
+
+    width: min(1200px, 92%);
+
+    margin: 35px auto;
+
+    flex: 1;
+
+}
+
+/* ==========================================
+   BANNER PRINCIPAL
+========================================== */
+
+.evaluacion-banner {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 36px;
+
+    margin-bottom: 25px;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        125deg,
+        #0F172A 0%,
+        #1E3A8A 65%,
+        #1D4ED8 100%
+    );
+
+    color: var(--ev-white);
+
+    box-shadow: 0 12px 30px rgba(29, 78, 216, 0.15);
+
+}
+
+.evaluacion-banner::after {
+
+    content: '';
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -100px;
+    top: -140px;
+
+    border: 45px solid rgba(255, 255, 255, 0.05);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.evaluacion-etiqueta {
+
+    display: inline-block;
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #DBEAFE;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+}
+
+.evaluacion-banner h1 {
+
+    margin: 16px 0 8px;
+
+    color: var(--ev-white);
+
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+
+}
+
+.evaluacion-banner p {
+
+    margin: 0;
+
+    color: #DBEAFE;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+}
+
+.evaluacion-estadisticas {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-top: 28px;
+
+}
+
+.evaluacion-estadisticas article {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 14px;
+
+}
+
+.evaluacion-estadisticas strong {
+
+    color: var(--ev-white);
+
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+
+}
+
+.evaluacion-estadisticas span {
+
+    color: #DBEAFE;
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
+.evaluacion-tarjeta {
+
+    min-width: 0;
+
+    padding: 30px;
+
+    background: var(--ev-white);
+
+    border: 1px solid var(--ev-border);
+    border-radius: 18px;
+
+    box-shadow: var(--ev-shadow);
+
+}
+
+.evaluacion-tarjeta h2 {
+
+    margin: 0 0 15px;
+
+    color: var(--ev-secondary);
+
+    font-size: 25px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+
+}
+
+.evaluacion-tarjeta h3 {
+
+    margin: 0 0 20px;
+
+    color: var(--ev-secondary);
+
+    font-size: 20px;
+    font-weight: 800;
+
+}
+
+.evaluacion-tarjeta p {
+
+    color: var(--ev-neutral);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+}
+
+/* ==========================================
+   INSTRUCCIONES
+========================================== */
+
+.evaluacion-instrucciones {
+
+    margin: 22px 0 30px;
+
+    padding: 20px 20px 20px 40px;
+
+    background: var(--ev-light-blue);
+
+    border-left: 4px solid var(--ev-primary);
+    border-radius: 10px;
+
+}
+
+.evaluacion-instrucciones li {
+
+    margin: 10px 0;
+
+    color: #334155;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+
+.evaluacion-instrucciones li::marker {
+
+    color: var(--ev-primary);
+
+}
+
+/* ==========================================
+   BOTONES
+========================================== */
+
+.btn-evaluacion {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    padding: 13px 22px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+.btn-primario {
+
+    background: var(--ev-primary);
+
+    color: var(--ev-white);
+
+}
+
+.btn-primario:hover:not(:disabled) {
+
+    background: var(--ev-primary-hover);
+
+    box-shadow: 0 5px 15px rgba(29, 78, 216, 0.2);
+
+}
+
+.btn-secundario {
+
+    background: var(--ev-white);
+
+    color: var(--ev-secondary);
+
+    border-color: var(--ev-border);
+
+}
+
+.btn-secundario:hover:not(:disabled) {
+
+    background: var(--ev-background);
+
+}
+
+.btn-finalizar {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    background: var(--ev-success);
+
+    color: var(--ev-white);
+
+}
+
+.btn-finalizar:hover:not(:disabled) {
+
+    background: #166534;
+
+}
+
+.btn-evaluacion:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+}
+
+/* ==========================================
+   MENSAJES DEL SISTEMA
+========================================== */
+
+.evaluacion-mensaje {
+
+    padding: 16px 20px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+
+    background: var(--ev-light-blue);
+
+    color: var(--ev-primary-hover);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.evaluacion-mensaje.error {
+
+    background: var(--ev-danger-bg);
+
+    color: #991B1B;
+
+    border-color: #FECACA;
+
+}
+
+.evaluacion-mensaje.exito {
+
+    background: var(--ev-success-bg);
+
+    color: var(--ev-success);
+
+    border-color: #BBF7D0;
+
+}
+
+.evaluacion-mensaje.advertencia {
+
+    background: var(--ev-warning-bg);
+
+    color: var(--ev-warning);
+
+    border-color: #FDE68A;
+
+}
+
+/* ==========================================
+   BARRA DE PROGRESO
+========================================== */
+
+.evaluacion-progreso {
+
+    padding: 20px 24px;
+
+    margin-bottom: 22px;
+
+    background: var(--ev-white);
+
+    border: 1px solid var(--ev-border);
+    border-radius: 15px;
+
+}
+
+.progreso-encabezado {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+}
+
+.progreso-encabezado strong {
+
+    color: var(--ev-primary);
+
+    white-space: nowrap;
+
+}
+
+#barraProgreso {
+
+    display: block;
+
+    width: 100%;
+    height: 10px;
+
+    appearance: none;
+
+    border: none;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background: var(--ev-border);
+
+}
+
+#barraProgreso::-webkit-progress-bar {
+
+    background: var(--ev-border);
+
+    border-radius: 20px;
+
+}
+
+#barraProgreso::-webkit-progress-value {
+
+    background: linear-gradient(
+        90deg,
+        var(--ev-primary),
+        var(--ev-tertiary)
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+
+}
+
+#barraProgreso::-moz-progress-bar {
+
+    background: var(--ev-primary);
+
+    border-radius: 20px;
+
+}
+
+/* ==========================================
+   DISTRIBUCION DEL EXAMEN
+========================================== */
+
+.evaluacion-distribucion {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 310px;
+
+    align-items: start;
+
+    gap: 22px;
+
+}
+
+.pregunta-numero {
+
+    display: inline-block;
+
+    margin-bottom: 16px;
+
+    padding: 7px 12px;
+
+    background: var(--ev-light-blue);
+
+    color: var(--ev-primary);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.7px;
+
+}
+
+#enunciadoPregunta {
+
+    font-size: clamp(20px, 3vw, 26px);
+
+    line-height: 1.5;
+
+}
+
+/* ==========================================
+   OPCIONES DE RESPUESTA
+========================================== */
+
+.evaluacion-opciones {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 13px;
+
+    margin: 25px 0;
+
+    padding: 0;
+
+    border: none;
+
+}
+
+.evaluacion-opciones label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-height: 60px;
+
+    padding: 17px;
+
+    background: var(--ev-white);
+
+    border: 2px solid var(--ev-border);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.evaluacion-opciones label:hover {
+
+    background: #F8FAFC;
+
+    border-color: #93C5FD;
+
+}
+
+.evaluacion-opciones label:has(input:checked),
+.evaluacion-opciones label.seleccionada {
+
+    background: var(--ev-light-blue);
+
+    border-color: var(--ev-primary);
+
+    color: var(--ev-primary-hover);
+
+}
+
+.evaluacion-opciones input[type="radio"] {
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--ev-primary);
+
+    cursor: pointer;
+
+}
+
+.evaluacion-opciones label:focus-within {
+
+    outline: 2px solid var(--ev-tertiary);
+
+    outline-offset: 3px;
+
+}
+
+/* ==========================================
+   NAVEGACION ENTRE PREGUNTAS
+========================================== */
+
+.evaluacion-navegacion {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--ev-border);
+
+}
+
+.preguntas-cuadricula {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 8px;
+
+}
+
+.preguntas-cuadricula button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 40px;
+
+    padding: 5px;
+
+    background: var(--ev-background);
+
+    color: var(--ev-neutral);
+
+    border: 1px solid var(--ev-border);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+}
+
+.preguntas-cuadricula button:hover {
+
+    border-color: var(--ev-primary);
+
+    color: var(--ev-primary);
+
+}
+
+.preguntas-cuadricula button.respondida {
+
+    background: var(--ev-success-bg);
+
+    color: var(--ev-success);
+
+    border-color: #86EFAC;
+
+}
+
+.preguntas-cuadricula button.activa,
+.preguntas-cuadricula button.actual {
+
+    background: var(--ev-primary);
+
+    color: var(--ev-white);
+
+    border-color: var(--ev-primary);
+
+}
+
+.evaluacion-leyenda {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 20px;
+
+}
+
+.evaluacion-leyenda span {
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--ev-neutral);
+
+    font-size: 11px;
+    font-weight: 600;
+
+}
+
+.evaluacion-leyenda i {
+
+    display: inline-block;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 4px;
+
+}
+
+.indicador-respondida {
+
+    background: var(--ev-success-bg);
+
+    border: 1px solid #86EFAC;
+
+}
+
+.indicador-pendiente {
+
+    background: var(--ev-background);
+
+    border: 1px solid var(--ev-border);
+
+}
+
+/* ==========================================
+   RESULTADO DE LA EVALUACION
+========================================== */
+
+.resultado-tarjeta {
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+}
+
+.resultado-estado {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 22px;
+
+    margin-bottom: 22px;
+
+    background: var(--ev-light-blue);
+
+    color: var(--ev-primary);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+}
+
+.resultado-estado.aprobado {
+
+    background: var(--ev-success-bg);
+
+    color: var(--ev-success);
+
+}
+
+.resultado-estado.reprobado,
+.resultado-estado.no-aprobado {
+
+    background: var(--ev-danger-bg);
+
+    color: var(--ev-danger);
+
+}
+
+.resultado-calificacion {
+
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin: 20px 0;
+
+}
+
+.resultado-calificacion strong {
+
+    color: var(--ev-primary);
+
+    font-family: 'Hanken Grotesk', sans-serif;
+
+    font-size: clamp(60px, 10vw, 90px);
+    font-weight: 800;
+
+    line-height: 1;
+
+}
+
+.resultado-calificacion span {
+
+    color: var(--ev-neutral);
+
+    font-size: 23px;
+    font-weight: 700;
+
+}
+
+.resultado-acciones {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+}
+
+/* ==========================================
+   HISTORIAL DE INTENTOS
+========================================== */
+
+.historial-tarjeta {
+
+    margin-top: 25px;
+
+}
+
+.historial-scroll {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+.historial-tabla {
+
+    width: 100%;
+
+    min-width: 460px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+.historial-tabla thead {
+
+    background: var(--ev-background);
+
+}
+
+.historial-tabla th {
+
+    padding: 15px;
+
+    color: var(--ev-secondary);
+
+    text-align: left;
+
+    font-weight: 800;
+
+}
+
+.historial-tabla td {
+
+    padding: 17px 15px;
+
+    color: #475569;
+
+    border-bottom: 1px solid var(--ev-border);
+
+}
+
+.historial-tabla tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.historial-tabla tbody tr:hover {
+
+    background: #F8FAFC;
+
+}
+
+.historial-tabla td[colspan] {
+
+    text-align: center;
+
+    color: var(--ev-neutral);
+
+}
+
+.historial-estado {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+}
+
+.historial-estado.aprobado {
+
+    background: var(--ev-success-bg);
+
+    color: var(--ev-success);
+
+}
+
+.historial-estado.reprobado,
+.historial-estado.no-aprobado {
+
+    background: var(--ev-danger-bg);
+
+    color: var(--ev-danger);
+
+}
+
+.historial-estado.en-progreso {
+
+    background: var(--ev-warning-bg);
+
+    color: var(--ev-warning);
+
+}
+
+/* ==========================================
+   PIE DE PAGINA
+========================================== */
+
+.evaluacion-footer {
+
+    padding: 24px 15px;
+
+    background: var(--ev-white);
+
+    border-top: 1px solid var(--ev-border);
+
+    text-align: center;
+
+}
+
+.evaluacion-footer p {
+
+    margin: 0;
+
+    color: var(--ev-neutral);
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .evaluacion-distribucion {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .preguntas-cuadricula {
+
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+
+    }
+
+    .evaluacion-banner {
+
+        padding: 28px;
+
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE - CELULAR
+========================================== */
+
+@media (max-width: 600px) {
+
+    .evaluacion-header {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+        padding: 14px 5%;
+
+    }
+
+    .evaluacion-marca {
+
+        justify-content: center;
+
+        font-size: 19px;
+
+    }
+
+    .evaluacion-marca img {
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+    .btn-volver {
+
+        width: 100%;
+
+        font-size: 12px;
+
+    }
+
+    .evaluacion-contenedor {
+
+        width: 94%;
+
+        margin: 20px auto;
+
+    }
+
+    .evaluacion-banner {
+
+        padding: 23px 18px;
+
+        border-radius: 16px;
+
+    }
+
+    .evaluacion-banner h1 {
+
+        font-size: 27px;
+
+    }
+
+    .evaluacion-banner p {
+
+        font-size: 13px;
+
+    }
+
+    .evaluacion-estadisticas {
+
+        gap: 8px;
+
+        margin-top: 22px;
+
+    }
+
+    .evaluacion-estadisticas article {
+
+        padding: 13px 8px;
+
+        text-align: center;
+
+        border-radius: 10px;
+
+    }
+
+    .evaluacion-estadisticas strong {
+
+        font-size: 25px;
+
+    }
+
+    .evaluacion-estadisticas span {
+
+        font-size: 10px;
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .evaluacion-tarjeta {
+
+        padding: 20px 16px;
+
+        border-radius: 14px;
+
+    }
+
+    .evaluacion-tarjeta h2 {
+
+        font-size: 21px;
+
+    }
+
+    .evaluacion-instrucciones {
+
+        padding: 15px 15px 15px 30px;
+
+    }
+
+    .evaluacion-instrucciones li {
+
+        font-size: 13px;
+
+    }
+
+    #btnIniciarEvaluacion {
+
+        width: 100%;
+
+    }
+
+    .evaluacion-progreso {
+
+        padding: 17px 14px;
+
+    }
+
+    .progreso-encabezado {
+
+        font-size: 12px;
+
+    }
+
+    .evaluacion-opciones label {
+
+        padding: 14px;
+
+        font-size: 13px;
+
+    }
+
+    .evaluacion-navegacion {
+
+        gap: 10px;
+
+    }
+
+    .evaluacion-navegacion .btn-evaluacion {
+
+        flex: 1;
+
+        padding: 12px 8px;
+
+        font-size: 12px;
+
+    }
+
+    .preguntas-cuadricula {
+
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    }
+
+    .preguntas-cuadricula button {
+
+        min-height: 44px;
+
+    }
+
+    .resultado-acciones {
+
+        flex-direction: column;
+
+    }
+
+    .resultado-acciones .btn-evaluacion {
+
+        width: 100%;
+
+    }
+
+    .historial-tabla th,
+    .historial-tabla td {
+
+        padding: 12px 10px;
+
+        font-size: 12px;
+
+    }
+
+}
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .preguntas-cuadricula {
+
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    }
+
+    .evaluacion-estadisticas span {
+
+        font-size: 9px;
+
+    }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .evaluacion-body *,
+    .evaluacion-body *::before,
+    .evaluacion-body *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}

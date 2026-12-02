@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0F172A">
+
+    <title>Panel administrativo | JJM E-learning</title>
+
+    <!-- FAVICON -->
+
+    <link rel="icon"
+          type="image/jpeg"
+          th:href="@{/img/logo1.jpeg}">
+
+    <!-- TIPOGRAFÍAS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet"
+          th:href="@{/css/global.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin.css}">
+
+</head>
+
+<body class="admin-body">
+
+    <!-- FONDO DEL MENÚ MÓVIL -->
+
+    <div class="admin-sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside class="admin-sidebar"
+           id="adminSidebar">
+
+        <!-- LOGOTIPO -->
+
+        <div class="admin-sidebar-brand">
+
+            <a th:href="@{/admin/panel}"
+               class="admin-brand-link">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="JJM Tecnologías Innovadoras"
+                     class="admin-brand-logo">
+
+                <div class="admin-brand-text">
+
+                    <strong>JJM E-learning</strong>
+
+                    <span>Administración</span>
+
+                </div>
+
+            </a>
+
+            <button type="button"
+                    class="admin-sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Cerrar menú"
+                    hidden>
+
+                <i class="fa-solid fa-xmark"
+                   aria-hidden="true"></i>
+
+            </button>
+
+        </div>
+
+        <!-- PERFIL DEL ADMINISTRADOR -->
+
+        <div class="admin-sidebar-profile">
+
+            <div class="admin-profile-avatar">
+
+                <i class="fa-solid fa-user-shield"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="admin-profile-information">
+
+                <strong th:text="${nombreCompleto}">
+                    Administrador
+                </strong>
+
+                <span>Administrador</span>
+
+            </div>
+
+        </div>
+
+        <!-- NAVEGACIÓN PRINCIPAL -->
+
+        <nav class="admin-sidebar-navigation"
+             aria-label="Menú administrativo">
+
+            <p class="admin-navigation-title">
+                ADMINISTRACIÓN
+            </p>
+
+            <!-- INICIO -->
+
+            <a th:href="@{/admin/panel}"
+               class="admin-nav-link active"
+               aria-current="page">
+
+                <i class="fa-solid fa-house"
+                   aria-hidden="true"></i>
+
+                <span>Inicio</span>
+
+            </a>
+
+            <!-- USUARIOS HABILITADOS -->
+
+            <a th:href="@{/admin/usuarios}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-users"
+                   aria-hidden="true"></i>
+
+                <span>Usuarios</span>
+
+            </a>
+
+            <!-- INSTRUCTORES HABILITADOS -->
+
+            <a th:href="@{/admin/instructores}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-chalkboard-user"
+                   aria-hidden="true"></i>
+
+                <span>Instructores</span>
+
+            </a>
+
+            <!-- CURSOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-book-open"
+                   aria-hidden="true"></i>
+
+                <span>Cursos</span>
+
+            </button>
+
+            <!-- ASIGNACIONES HABILITADAS -->
+
+            <a th:href="@{/admin/asignaciones}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-clipboard-list"
+                   aria-hidden="true"></i>
+
+                <span>Asignaciones</span>
+
+            </a>
+
+            <p class="admin-navigation-title">
+                GESTIÓN EDUCATIVA
+            </p>
+
+            <!-- CONTENIDO EDUCATIVO -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-folder-open"
+                   aria-hidden="true"></i>
+
+                <span>Contenido educativo</span>
+
+            </button>
+
+            <!-- PAGOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-credit-card"
+                   aria-hidden="true"></i>
+
+                <span>Pagos</span>
+
+            </button>
+
+            <!-- CERTIFICADOS -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-award"
+                   aria-hidden="true"></i>
+
+                <span>Certificados</span>
+
+            </button>
+
+            <!-- SALAS EN VIVO -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-video"
+                   aria-hidden="true"></i>
+
+                <span>Salas en vivo</span>
+
+            </button>
+
+            <!-- GRABACIONES -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-circle-play"
+                   aria-hidden="true"></i>
+
+                <span>Grabaciones</span>
+
+            </button>
+
+            <p class="admin-navigation-title">
+                CUENTA
+            </p>
+
+            <!-- CONFIGURACIÓN -->
+
+            <button type="button"
+                    class="admin-nav-link"
+                    disabled>
+
+                <i class="fa-solid fa-gear"
+                   aria-hidden="true"></i>
+
+                <span>Configuración</span>
+
+            </button>
+
+            <!-- SITIO WEB -->
+
+            <a th:href="@{/}"
+               class="admin-nav-link">
+
+                <i class="fa-solid fa-globe"
+                   aria-hidden="true"></i>
+
+                <span>Ver sitio web</span>
+
+            </a>
+
+        </nav>
+
+        <!-- CERRAR SESIÓN -->
+
+        <div class="admin-sidebar-footer">
+
+            <form th:action="@{/logout}"
+                  method="post">
+
+                <button type="submit"
+                        class="admin-logout-button">
+
+                    <i class="fa-solid fa-right-from-bracket"
+                       aria-hidden="true"></i>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+
+    <div class="admin-layout"
+         id="adminLayout">
+
+        <!-- ENCABEZADO SUPERIOR -->
+
+        <header class="admin-header">
+
+            <div class="admin-header-left">
+
+                <button type="button"
+                        class="admin-menu-toggle"
+                        id="menuToggle"
+                        aria-label="Abrir menú"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false"
+                        hidden>
+
+                    <i class="fa-solid fa-bars"
+                       aria-hidden="true"></i>
+
+                </button>
+
+                <div class="admin-breadcrumb">
+
+                    <span>Administración</span>
+
+                    <i class="fa-solid fa-chevron-right"
+                       aria-hidden="true"></i>
+
+                    <strong>Inicio</strong>
+
+                </div>
+
+            </div>
+
+            <div class="admin-header-right">
+
+                <div class="admin-header-profile">
+
+                    <div class="admin-header-avatar">
+
+                        <i class="fa-solid fa-user-shield"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="admin-header-profile-text">
+
+                        <strong th:text="${nombreCompleto}">
+                            Administrador
+                        </strong>
+
+                        <span>Administrador</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main class="admin-main"
+              id="contenidoPrincipal">
+
+            <!-- TÍTULO -->
+
+            <section class="admin-page-heading">
+
+                <div>
+
+                    <h1>Panel administrativo</h1>
+
+                    <p>
+                        Supervisa y administra las actividades
+                        de JJM E-learning.
+                    </p>
+
+                </div>
+
+                <div class="admin-role-badge">
+
+                    <i class="fa-solid fa-shield-halved"
+                       aria-hidden="true"></i>
+
+                    Acceso administrativo
+
+                </div>
+
+            </section>
+
+            <!-- BANNER DE BIENVENIDA -->
+
+            <section class="admin-welcome-banner">
+
+                <div class="admin-welcome-content">
+
+                    <span class="admin-welcome-label">
+
+                        CAMPUS VIRTUAL JJM
+
+                    </span>
+
+                    <h2>
+
+                        ¡Bienvenido,
+
+                        <span th:text="${nombreCompleto}">
+                            administrador
+                        </span>!
+
+                    </h2>
+
+                    <p>
+
+                        Gestiona usuarios, instructores, cursos
+                        y recursos educativos desde un solo lugar.
+
+                    </p>
+
+                    <!-- BOTÓN ASIGNAR CURSOS -->
+
+                    <a th:href="@{/admin/asignaciones}"
+                       class="admin-banner-button">
+
+                        <i class="fa-solid fa-clipboard-list"
+                           aria-hidden="true"></i>
+
+                        Asignar cursos
+
+                    </a>
+
+                </div>
+
+                <div class="admin-welcome-decoration"
+                     aria-hidden="true">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+            </section>
+
+            <!-- ESTADÍSTICAS PRINCIPALES -->
+
+            <section class="admin-statistics-section">
+
+                <div class="admin-section-heading">
+
+                    <h2>Resumen de la plataforma</h2>
+
+                    <p>
+                        Información obtenida de la base de datos.
+                    </p>
+
+                </div>
+
+                <div class="admin-statistics-grid">
+
+                    <!-- TOTAL USUARIOS -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-blue">
+
+                            <i class="fa-solid fa-users"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Usuarios registrados</span>
+
+                            <strong th:text="${totalUsuarios}">
+                                0
+                            </strong>
+
+                            <small>Total de cuentas</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ESTUDIANTES -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-cyan">
+
+                            <i class="fa-solid fa-user-graduate"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Estudiantes</span>
+
+                            <strong th:text="${totalEstudiantes}">
+                                0
+                            </strong>
+
+                            <small>Estudiantes registrados</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- INSTRUCTORES -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-green">
+
+                            <i class="fa-solid fa-chalkboard-user"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Instructores</span>
+
+                            <strong th:text="${totalInstructores}">
+                                0
+                            </strong>
+
+                            <small>Personal educativo</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ADMINISTRADORES -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-purple">
+
+                            <i class="fa-solid fa-user-shield"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Administradores</span>
+
+                            <strong th:text="${totalAdministradores}">
+                                0
+                            </strong>
+
+                            <small>Cuentas administrativas</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- CURSOS ACTIVOS -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-blue">
+
+                            <i class="fa-solid fa-book-open"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Cursos activos</span>
+
+                            <strong th:text="${cursosActivos}">
+                                0
+                            </strong>
+
+                            <small>Oferta educativa disponible</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- MÓDULOS -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-cyan">
+
+                            <i class="fa-solid fa-layer-group"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Módulos</span>
+
+                            <strong th:text="${totalModulos}">
+                                0
+                            </strong>
+
+                            <small>Estructura académica</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- LECCIONES -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-green">
+
+                            <i class="fa-solid fa-file-lines"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Lecciones</span>
+
+                            <strong th:text="${totalLecciones}">
+                                0
+                            </strong>
+
+                            <small>Contenido educativo</small>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ASIGNACIONES -->
+
+                    <article class="admin-stat-card">
+
+                        <div class="admin-stat-icon stat-purple">
+
+                            <i class="fa-solid fa-clipboard-list"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="admin-stat-information">
+
+                            <span>Asignaciones</span>
+
+                            <strong th:text="${totalAsignaciones}">
+                                0
+                            </strong>
+
+                            <small>Cursos vinculados a instructores</small>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- ESTADO DE USUARIOS Y CURSOS -->
+
+            <section class="admin-overview-grid">
+
+                <!-- ESTADO DE USUARIOS -->
+
+                <article class="admin-overview-card">
+
+                    <div class="admin-section-heading">
+
+                        <h2>Estado de usuarios</h2>
+
+                        <p>
+                            Distribución de cuentas registradas.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-overview-item">
+
+                        <div class="admin-overview-label">
+
+                            <span class="admin-status-dot status-active">
+                            </span>
+
+                            Usuarios activos
+
+                        </div>
+
+                        <strong th:text="${usuariosActivos}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="admin-overview-item">
+
+                        <div class="admin-overview-label">
+
+                            <span class="admin-status-dot status-inactive">
+                            </span>
+
+                            Usuarios inactivos
+
+                        </div>
+
+                        <strong th:text="${usuariosInactivos}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="admin-overview-total">
+
+                        <span>Total de usuarios</span>
+
+                        <strong th:text="${totalUsuarios}">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+                <!-- ESTADO DE CURSOS -->
+
+                <article class="admin-overview-card">
+
+                    <div class="admin-section-heading">
+
+                        <h2>Estado de cursos</h2>
+
+                        <p>
+                            Disponibilidad del catálogo educativo.
+                        </p>
+
+                    </div>
+
+                    <div class="admin-overview-item">
+
+                        <div class="admin-overview-label">
+
+                            <span class="admin-status-dot status-active">
+                            </span>
+
+                            Cursos activos
+
+                        </div>
+
+                        <strong th:text="${cursosActivos}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="admin-overview-item">
+
+                        <div class="admin-overview-label">
+
+                            <span class="admin-status-dot status-inactive">
+                            </span>
+
+                            Cursos inactivos
+
+                        </div>
+
+                        <strong th:text="${totalCursos - cursosActivos}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="admin-overview-total">
+
+                        <span>Total de cursos</span>
+
+                        <strong th:text="${totalCursos}">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ACCESOS RÁPIDOS -->
+
+            <section class="admin-quick-actions-section">
+
+                <div class="admin-section-heading">
+
+                    <h2>Accesos rápidos</h2>
+
+                    <p>
+                        Herramientas de administración.
+                    </p>
+
+                </div>
+
+                <div class="admin-quick-actions-grid">
+
+                    <!-- ASIGNACIONES -->
+
+                    <article class="admin-action-card">
+
+                        <div class="admin-action-icon">
+
+                            <i class="fa-solid fa-clipboard-list"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Asignar cursos</h3>
+
+                        <p>
+                            Vincula los cursos disponibles con
+                            los instructores de la plataforma.
+                        </p>
+
+                        <!-- ACCESO RÁPIDO HABILITADO -->
+
+                        <a th:href="@{/admin/asignaciones}"
+                           class="admin-action-button">
+
+                            Gestionar asignaciones
+
+                            <i class="fa-solid fa-arrow-right"
+                               aria-hidden="true"></i>
+
+                        </a>
+
+                    </article>
+
+                    <!-- USUARIOS -->
+
+                    <article class="admin-action-card">
+
+                        <div class="admin-action-icon">
+
+                            <i class="fa-solid fa-users"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Usuarios</h3>
+
+                        <p>
+                            Consulta las cuentas y perfiles
+                            registrados en JJM E-learning.
+                        </p>
+
+                        <!-- CONSULTAR USUARIOS HABILITADO -->
+
+                        <a th:href="@{/admin/usuarios}"
+                           class="admin-action-button">
+
+                            Consultar usuarios
+
+                            <i class="fa-solid fa-arrow-right"
+                               aria-hidden="true"></i>
+
+                        </a>
+
+                    </article>
+
+                    <!-- INSTRUCTORES -->
+
+                    <article class="admin-action-card">
+
+                        <div class="admin-action-icon">
+
+                            <i class="fa-solid fa-chalkboard-user"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Instructores</h3>
+
+                        <p>
+                            Consulta al personal encargado
+                            del contenido educativo.
+                        </p>
+
+                        <!-- CONSULTAR INSTRUCTORES HABILITADO -->
+
+                        <a th:href="@{/admin/instructores}"
+                           class="admin-action-button">
+
+                            Consultar instructores
+
+                            <i class="fa-solid fa-arrow-right"
+                               aria-hidden="true"></i>
+
+                        </a>
+
+                    </article>
+
+                    <!-- CURSOS -->
+
+                    <article class="admin-action-card">
+
+                        <div class="admin-action-icon">
+
+                            <i class="fa-solid fa-book-open"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>Cursos</h3>
+
+                        <p>
+                            Consulta los cursos disponibles
+                            dentro del catálogo educativo.
+                        </p>
+
+                        <button type="button"
+                                class="admin-action-button"
+                                disabled>
+
+                            Consultar cursos
+
+                            <i class="fa-solid fa-arrow-right"
+                               aria-hidden="true"></i>
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- PIE DE PÁGINA -->
+
+            <footer class="admin-footer">
+
+                <p>
+
+                    &copy;
+
+                    <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">
+                        2026
+                    </span>
+
+                    JJM Tecnologías Innovadoras.
+
+                </p>
+
+                <span>
+                    Panel administrativo de JJM E-learning.
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- NAVEGACIÓN INFERIOR PARA CELULARES -->
+
+    <nav class="admin-mobile-navigation"
+         id="mobileNavigation"
+         aria-label="Navegación móvil"
+         hidden>
+
+        <!-- INICIO -->
+
+        <a th:href="@{/admin/panel}"
+           class="admin-mobile-link active"
+           aria-current="page">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            <span>Inicio</span>
+
+        </a>
+
+        <!-- USUARIOS EN CELULARES HABILITADOS -->
+
+        <a th:href="@{/admin/usuarios}"
+           class="admin-mobile-link">
+
+            <i class="fa-solid fa-users"
+               aria-hidden="true"></i>
+
+            <span>Usuarios</span>
+
+        </a>
+
+        <!-- INSTRUCTORES EN CELULARES HABILITADOS -->
+
+        <a th:href="@{/admin/instructores}"
+           class="admin-mobile-link">
+
+            <i class="fa-solid fa-chalkboard-user"
+               aria-hidden="true"></i>
+
+            <span>Instructores</span>
+
+        </a>
+
+        <!-- ASIGNACIONES EN CELULARES HABILITADAS -->
+
+        <a th:href="@{/admin/asignaciones}"
+           class="admin-mobile-link">
+
+            <i class="fa-solid fa-clipboard-list"
+               aria-hidden="true"></i>
+
+            <span>Asignar</span>
+
+        </a>
+
+    </nav>
+
+    <!-- JAVASCRIPT -->
+
+    <script th:src="@{/js/admin.js}"
+            defer>
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <title>Gestionar curso | JJM E-learning</title>
+
+    <!-- TIPOGRAFIAS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ICONOS -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+
+    <link rel="stylesheet" th:href="@{/css/gestionar-curso.css}">
+
+    <link rel="icon" th:href="@{/img/logo1.jpeg}">
+
+</head>
+
+<body class="gestion-body"
+      th:attr="data-curso-id=${idCurso}">
+
+    <!-- =====================================
+         ENCABEZADO PRINCIPAL
+    ====================================== -->
+
+    <header class="gestion-header">
+
+        <div class="gestion-header-container">
+
+            <a class="gestion-brand"
+               th:href="@{/instructor/panel}">
+
+                <img th:src="@{/img/logo1.jpeg}"
+                     alt="JJM E-learning">
+
+                <div>
+                    <strong>JJM E-learning</strong>
+                    <span>Panel del instructor</span>
+                </div>
+
+            </a>
+
+            <div class="gestion-header-actions">
+
+                <div class="gestion-user">
+
+                    <div class="gestion-avatar">
+
+                        <i class="fa-solid fa-user-tie"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="gestion-user-info">
+
+                        <strong th:text="${nombreCompleto}">
+                            Instructor
+                        </strong>
+
+                        <span>Instructor</span>
+
+                    </div>
+
+                </div>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button type="submit"
+                            class="gestion-logout"
+                            aria-label="Cerrar sesión">
+
+                        <i class="fa-solid fa-right-from-bracket"
+                           aria-hidden="true"></i>
+
+                        <span>Cerrar sesión</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="gestion-main">
+
+        <!-- NAVEGACION -->
+
+        <nav class="gestion-breadcrumb"
+             aria-label="Ruta de navegación">
+
+            <a th:href="@{/instructor/panel}">
+
+                <i class="fa-solid fa-house"
+                   aria-hidden="true"></i>
+
+                Panel del instructor
+
+            </a>
+
+            <i class="fa-solid fa-chevron-right"
+               aria-hidden="true"></i>
+
+            <span aria-current="page">
+                Gestionar curso
+            </span>
+
+        </nav>
+
+        <!-- TITULO DE PAGINA -->
+
+        <section class="gestion-page-heading">
+
+            <div>
+
+                <span class="gestion-eyebrow">
+                    CONTENIDO EDUCATIVO
+                </span>
+
+                <h1>Gestión de contenido</h1>
+
+                <p>
+                    Administra las lecciones y los recursos
+                    educativos de tu curso asignado.
+                </p>
+
+            </div>
+
+            <a class="gestion-btn gestion-btn-outline"
+               th:href="@{/instructor/panel}">
+
+                <i class="fa-solid fa-arrow-left"
+                   aria-hidden="true"></i>
+
+                Volver al panel
+
+            </a>
+
+        </section>
+
+        <!-- =================================
+             INFORMACION DEL CURSO
+        ================================== -->
+
+        <section class="gestion-course-banner">
+
+            <div class="gestion-course-image">
+
+                <img th:if="${imagenCurso != null
+                        and !#strings.isEmpty(imagenCurso)}"
+                     th:src="@{${imagenCurso}}"
+                     th:alt="${nombreCurso}">
+
+                <i th:if="${imagenCurso == null
+                        or #strings.isEmpty(imagenCurso)}"
+                   class="fa-solid fa-graduation-cap"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="gestion-course-information">
+
+                <span class="gestion-course-badge">
+
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
+
+                    Curso asignado
+
+                </span>
+
+                <h2 th:text="${nombreCurso}">
+                    Nombre del curso
+                </h2>
+
+                <p th:text="${descripcionCurso}">
+                    Descripción del curso
+                </p>
+
+                <div class="gestion-course-meta">
+
+                    <span>
+
+                        <i class="fa-solid fa-tag"
+                           aria-hidden="true"></i>
+
+                        <span th:text="${categoriaCurso}">
+                            Categoría
+                        </span>
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-regular fa-clock"
+                           aria-hidden="true"></i>
+
+                        <span th:text="${horasCurso + ' horas'}">
+                            20 horas
+                        </span>
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-book-open"
+                           aria-hidden="true"></i>
+
+                        <span th:text="${totalModulos + ' módulos'}">
+                            5 módulos
+                        </span>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             ESTADISTICAS
+        ================================== -->
+
+        <section class="gestion-stats"
+                 aria-label="Estadísticas del curso">
+
+            <article class="gestion-stat-card">
+
+                <div class="gestion-stat-icon stat-blue">
+
+                    <i class="fa-solid fa-book-open"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Módulos</span>
+
+                    <strong id="totalModulos"
+                            th:text="${totalModulos}">
+                        5
+                    </strong>
+
+                </div>
+
+            </article>
+
+            <article class="gestion-stat-card">
+
+                <div class="gestion-stat-icon stat-purple">
+
+                    <i class="fa-solid fa-layer-group"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Lecciones</span>
+
+                    <strong id="totalLecciones"
+                            th:text="${totalLecciones}">
+                        0
+                    </strong>
+
+                </div>
+
+            </article>
+
+            <article class="gestion-stat-card">
+
+                <div class="gestion-stat-icon stat-green">
+
+                    <i class="fa-solid fa-video"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Videos</span>
+
+                    <strong id="totalVideos"
+                            th:text="${totalVideos}">
+                        0
+                    </strong>
+
+                </div>
+
+            </article>
+
+            <article class="gestion-stat-card">
+
+                <div class="gestion-stat-icon stat-red">
+
+                    <i class="fa-solid fa-file-pdf"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Documentos</span>
+
+                    <strong id="totalDocumentos"
+                            th:text="${totalDocumentos}">
+                        0
+                    </strong>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- =================================
+             MENSAJES DEL SISTEMA
+        ================================== -->
+
+        <div id="gestionMensaje"
+             class="gestion-alert"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <!-- =================================
+             MODULOS DEL CURSO
+        ================================== -->
+
+        <section class="gestion-content">
+
+            <div class="gestion-section-heading">
+
+                <div>
+
+                    <h2>Contenido del curso</h2>
+
+                    <p>
+                        Selecciona un módulo para consultar,
+                        publicar, editar o eliminar sus lecciones,
+                        videos y documentos educativos.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SIN MODULOS -->
+
+            <div class="gestion-empty"
+                 th:if="${#lists.isEmpty(modulos)}">
+
+                <i class="fa-solid fa-folder-open"
+                   aria-hidden="true"></i>
+
+                <h3>No hay módulos disponibles</h3>
+
+                <p>
+                    Comunícate con el administrador.
+                </p>
+
+            </div>
+
+            <!-- LISTADO DE MODULOS -->
+
+            <div class="gestion-module-list">
+
+                <details class="gestion-module"
+                         th:each="modulo, estado : ${modulos}"
+                         th:open="${estado.first}"
+                         th:attr="data-modulo-id=${modulo.idModulo}">
+
+                    <!-- ENCABEZADO DEL MODULO -->
+
+                    <summary class="gestion-module-header">
+
+                        <div class="gestion-module-number"
+                             th:text="${modulo.orden}">
+                            1
+                        </div>
+
+                        <div class="gestion-module-title">
+
+                            <h3 th:text="${modulo.nombre}">
+                                Nombre del módulo
+                            </h3>
+
+                            <div class="gestion-module-meta">
+
+                                <span>
+
+                                    <i class="fa-regular fa-clock"
+                                       aria-hidden="true"></i>
+
+                                    <span th:text="${modulo.horas + ' horas'}">
+                                        4 horas
+                                    </span>
+
+                                </span>
+
+                                <span>
+
+                                    <i class="fa-solid fa-layer-group"
+                                       aria-hidden="true"></i>
+
+                                    <span th:text="${modulo.totalLecciones + ' lecciones'}">
+                                        0 lecciones
+                                    </span>
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-down gestion-module-chevron"
+                           aria-hidden="true"></i>
+
+                    </summary>
+
+                    <!-- CONTENIDO DEL MODULO -->
+
+                    <div class="gestion-module-body">
+
+                        <p class="gestion-module-description"
+                           th:text="${modulo.descripcion}">
+                            Descripción del módulo.
+                        </p>
+
+                        <!-- ESTADISTICAS DEL MODULO -->
+
+                        <div class="gestion-module-stats">
+
+                            <span>
+
+                                <i class="fa-solid fa-video"
+                                   aria-hidden="true"></i>
+
+                                <span th:text="${modulo.totalVideos + ' videos'}">
+                                    0 videos
+                                </span>
+
+                            </span>
+
+                            <span>
+
+                                <i class="fa-solid fa-file-pdf"
+                                   aria-hidden="true"></i>
+
+                                <span th:text="${modulo.totalDocumentos + ' documentos'}">
+                                    0 documentos
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                        <!-- SIN LECCIONES -->
+
+                        <div class="gestion-empty"
+                             th:if="${#lists.isEmpty(modulo.lecciones)}">
+
+                            <div class="gestion-empty-icon">
+
+                                <i class="fa-solid fa-folder-open"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <h4>No hay lecciones publicadas</h4>
+
+                            <p>
+                                Agrega la primera lección
+                                educativa de este módulo.
+                            </p>
+
+                        </div>
+
+                        <!-- LISTADO DE LECCIONES -->
+
+                        <div class="gestion-lesson-list"
+                             th:unless="${#lists.isEmpty(modulo.lecciones)}">
+
+                            <article class="gestion-lesson"
+                                     th:each="leccion : ${modulo.lecciones}"
+                                     th:attr="data-unidad-id=${leccion.idUnidad}">
+
+                                <div class="gestion-lesson-icon">
+
+                                    <i class="fa-solid fa-file-lines"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div class="gestion-lesson-information">
+
+                                    <h4 th:text="${leccion.orden + '. ' + leccion.titulo}">
+                                        Título de la lección
+                                    </h4>
+
+                                    <p th:text="${leccion.contenido}">
+                                        Contenido de la lección.
+                                    </p>
+
+                                    <div class="gestion-lesson-badges">
+
+                                        <span class="gestion-resource-badge resource-video"
+                                              th:if="${leccion.videoDisponible}">
+
+                                            <i class="fa-solid fa-video"
+                                               aria-hidden="true"></i>
+
+                                            Video registrado
+
+                                        </span>
+
+                                        <span class="gestion-resource-badge resource-pdf"
+                                              th:if="${leccion.documentoDisponible}">
+
+                                            <i class="fa-solid fa-file-pdf"
+                                               aria-hidden="true"></i>
+
+                                            PDF registrado
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- ACCIONES DE LA LECCION -->
+
+                                <div class="gestion-lesson-actions">
+
+                                    <!-- EDITAR LECCION -->
+
+                                    <button type="button"
+                                            class="gestion-icon-btn gestion-edit btn-editar-leccion"
+                                            title="Editar lección"
+                                            aria-label="Editar lección"
+                                            aria-haspopup="dialog"
+                                            aria-controls="modalEditarLeccion"
+                                            th:attr="data-modulo-id=${modulo.idModulo},
+                                                     data-modulo-nombre=${modulo.nombre},
+                                                     data-unidad-id=${leccion.idUnidad}"
+                                            disabled>
+
+                                        <i class="fa-solid fa-pen-to-square"
+                                           aria-hidden="true"></i>
+
+                                    </button>
+
+                                    <!-- ELIMINAR LECCION -->
+
+                                    <button type="button"
+                                            class="gestion-icon-btn gestion-delete btn-eliminar-leccion"
+                                            title="Eliminar lección"
+                                            aria-label="Eliminar lección"
+                                            aria-haspopup="dialog"
+                                            aria-controls="modalEliminarLeccion"
+                                            th:attr="data-modulo-id=${modulo.idModulo},
+                                                     data-modulo-nombre=${modulo.nombre},
+                                                     data-unidad-id=${leccion.idUnidad},
+                                                     data-unidad-titulo=${leccion.titulo},
+                                                     data-unidad-orden=${leccion.orden},
+                                                     data-video-disponible=${leccion.videoDisponible},
+                                                     data-documento-disponible=${leccion.documentoDisponible}"
+                                            disabled>
+
+                                        <i class="fa-solid fa-trash"
+                                           aria-hidden="true"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                        <!-- CREAR NUEVA LECCION -->
+
+                        <div class="gestion-module-actions">
+
+                            <button type="button"
+                                    class="gestion-btn gestion-btn-primary btn-nueva-leccion"
+                                    th:disabled="${modulo.siguienteOrden == null}"
+                                    th:attr="data-modulo-id=${modulo.idModulo},
+                                             data-modulo-nombre=${modulo.nombre},
+                                             data-siguiente-orden=${modulo.siguienteOrden}">
+
+                                <i class="fa-solid fa-plus"
+                                   aria-hidden="true"></i>
+
+                                Nueva lección
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         MODAL DE NUEVA LECCION
+    ====================================== -->
+
+    <dialog id="modalLeccion"
+            class="gestion-modal"
+            aria-labelledby="modalLeccionTitulo">
+
+        <div class="gestion-modal-container">
+
+            <div class="gestion-modal-header">
+
+                <div>
+
+                    <h2 id="modalLeccionTitulo">
+                        Crear nueva lección
+                    </h2>
+
+                    <p>
+                        Publica videos y materiales educativos
+                        para tus estudiantes.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="btnCerrarModal"
+                        class="gestion-modal-close"
+                        aria-label="Cerrar ventana">
+
+                    <i class="fa-solid fa-xmark"
+                       aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+            <form id="formNuevaLeccion"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="gestion-modal-body">
+
+                    <input type="hidden"
+                           id="idModuloSeleccionado">
+
+                    <!-- MODULO -->
+
+                    <div class="gestion-form-group">
+
+                        <label for="nombreModuloSeleccionado">
+                            Módulo seleccionado
+                        </label>
+
+                        <input type="text"
+                               id="nombreModuloSeleccionado"
+                               readonly>
+
+                    </div>
+
+                    <!-- TITULO -->
+
+                    <div class="gestion-form-group">
+
+                        <label for="tituloLeccion">
+                            Título de la lección *
+                        </label>
+
+                        <input type="text"
+                               id="tituloLeccion"
+                               name="titulo"
+                               placeholder="Ej. Introducción a HTML5"
+                               maxlength="200"
+                               required>
+
+                    </div>
+
+                    <!-- CONTENIDO -->
+
+                    <div class="gestion-form-group">
+
+                        <label for="contenidoLeccion">
+                            Descripción y contenido
+                        </label>
+
+                        <textarea id="contenidoLeccion"
+                                  name="contenido"
+                                  rows="5"
+                                  maxlength="10000"
+                                  placeholder="Escribe el contenido de la lección..."></textarea>
+
+                        <span class="gestion-field-help">
+                            Máximo 10,000 caracteres.
+                        </span>
+
+                    </div>
+
+                    <!-- ORDEN -->
+
+                    <div class="gestion-form-group">
+
+                        <label for="ordenLeccion">
+                            Orden de la lección *
+                        </label>
+
+                        <input type="number"
+                               id="ordenLeccion"
+                               name="orden"
+                               min="1"
+                               max="2147483647"
+                               step="1"
+                               required>
+
+                    </div>
+
+                    <!-- VIDEO EDUCATIVO MP4 -->
+
+                    <div class="gestion-form-group">
+
+                        <label for="videoLeccion">
+                            Video educativo *
+                        </label>
+
+                        <div class="gestion-upload-area"
+                             id="zonaVideo">
+
+                            <i class="fa-solid fa-cloud-arrow-up"
+                               aria-hidden="true"></i>
+
+                            <strong>
+                                Selecciona tu video educativo
+                            </strong>
+
+                            <span>
+                                Formato MP4 · Máximo 500 MiB
+                            </span>
+
+                            <input type="file"
+                                   id="videoLeccion"
+                                   name="video"
+                                   accept=".mp4,video/mp4"
+                                   aria-describedby="ayudaVideo"
+                                   required>
+
+                        </div>
+
+                        <span id="ayudaVideo"
+                              class="gestion-field-help">
+
+                            El video es obligatorio para
+                            publicar una nueva lección.
+
+                        </span>
+
+                        <div id="informacionVideo"
+                             class="gestion-file-information"
+                             aria-live="polite"
+                             hidden>
+                        </div>
+
+                    </div>
+
+                    <!-- DOCUMENTO EDUCATIVO PDF -->
+
+                    <div class="gestion-form-group">
+
+                        <label for="documentoLeccion">
+                            Material educativo PDF (opcional)
+                        </label>
+
+                        <div class="gestion-upload-area gestion-upload-pdf"
+                             id="zonaDocumento">
+
+                            <i class="fa-solid fa-file-pdf"
+                               aria-hidden="true"></i>
+
+                            <strong>
+                                Selecciona tu documento PDF
+                            </strong>
+
+                            <span>
+                                Formato PDF · Máximo 50 MiB
+                            </span>
+
+                            <input type="file"
+                                   id="documentoLeccion"
+                                   name="documento"
+                                   accept=".pdf,application/pdf"
+                                   aria-describedby="ayudaDocumento">
+
+                        </div>
+
+                        <span id="ayudaDocumento"
+                              class="gestion-field-help">
+
+                            Agrega apuntes, guías, manuales
+                            o material complementario para
+                            tus estudiantes.
+
+                        </span>
+
+                        <div id="informacionDocumento"
+                             class="gestion-file-information gestion-document-information"
+                             aria-live="polite"
+                             hidden>
+                        </div>
+
+                        <button type="button"
+                                id="btnQuitarDocumento"
+                                class="gestion-btn gestion-btn-outline gestion-remove-document"
+                                hidden>
+
+                            <i class="fa-solid fa-xmark"
+                               aria-hidden="true"></i>
+
+                            Quitar documento
+
+                        </button>
+
+                    </div>
+
+                    <!-- INFORMACION DE ALMACENAMIENTO -->
+
+                    <div class="gestion-upload-notice">
+
+                        <i class="fa-solid fa-shield-halved"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <strong>
+                                Almacenamiento privado
+                            </strong>
+
+                            <p>
+                                Los archivos se almacenarán
+                                de forma privada. El acceso
+                                de los estudiantes estará
+                                sujeto a los permisos del curso.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PROGRESO DE CARGA -->
+
+                    <div id="contenedorProgreso"
+                         class="gestion-progress"
+                         hidden>
+
+                        <div class="gestion-progress-heading">
+
+                            <span id="estadoCarga"
+                                  aria-live="polite">
+
+                                Subiendo archivos...
+
+                            </span>
+
+                            <strong id="porcentajeCarga">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <progress id="barraProgreso"
+                                  value="0"
+                                  max="100"
+                                  aria-label="Progreso de carga de archivos">
+                        </progress>
+
+                        <p>
+                            No cierres esta ventana mientras
+                            se cargan y procesan los archivos.
+                        </p>
+
+                    </div>
+
+                    <!-- MENSAJES DEL FORMULARIO -->
+
+                    <div id="mensajeFormulario"
+                         class="gestion-form-message"
+                         role="alert"
+                         hidden>
+                    </div>
+
+                </div>
+
+                <!-- BOTONES DEL MODAL -->
+
+                <div class="gestion-modal-footer">
+
+                    <button type="button"
+                            id="btnCancelarLeccion"
+                            class="gestion-btn gestion-btn-outline">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="btnPublicarLeccion"
+                            class="gestion-btn gestion-btn-primary"
+                            disabled>
+
+                        <i class="fa-solid fa-cloud-arrow-up"
+                           aria-hidden="true"></i>
+
+                        Publicar lección
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- =====================================
+         MODAL DE EDICION DE LECCIONES
+    ====================================== -->
+
+    <dialog id="modalEditarLeccion"
+            class="gestion-modal gestion-modal-edicion"
+            aria-labelledby="modalEditarLeccionTitulo">
+
+        <div class="gestion-modal-container">
+
+            <div class="gestion-modal-header">
+
+                <div>
+
+                    <h2 id="modalEditarLeccionTitulo">
+                        Editar lección
+                    </h2>
+
+                    <p>
+                        Actualiza la información y los
+                        recursos educativos de tu lección.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="btnCerrarModalEdicion"
+                        class="gestion-modal-close"
+                        aria-label="Cerrar ventana de edición">
+
+                    <i class="fa-solid fa-xmark"
+                       aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+            <!-- FORMULARIO DE EDICION -->
+
+            <form id="formEditarLeccion"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="gestion-modal-body">
+
+                    <input type="hidden"
+                           id="idModuloEdicion">
+
+                    <input type="hidden"
+                           id="idUnidadEdicion">
+
+                    <!-- ESTADO DE CONSULTA -->
+
+                    <div id="cargandoLeccionEdicion"
+                         class="gestion-edit-loading"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                        <i class="fa-solid fa-spinner fa-spin"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            Consultando información de la lección...
+                        </span>
+
+                    </div>
+
+                    <!-- CAMPOS EDITABLES -->
+
+                    <fieldset id="camposEdicion"
+                              class="gestion-edit-fields"
+                              disabled>
+
+                        <!-- MODULO -->
+
+                        <div class="gestion-form-group">
+
+                            <label for="nombreModuloEdicion">
+                                Módulo seleccionado
+                            </label>
+
+                            <input type="text"
+                                   id="nombreModuloEdicion"
+                                   readonly>
+
+                            <span class="gestion-field-help">
+
+                                La lección permanecerá en
+                                su módulo original.
+
+                            </span>
+
+                        </div>
+
+                        <!-- TITULO -->
+
+                        <div class="gestion-form-group">
+
+                            <label for="tituloLeccionEdicion">
+                                Título de la lección *
+                            </label>
+
+                            <input type="text"
+                                   id="tituloLeccionEdicion"
+                                   name="titulo"
+                                   maxlength="200"
+                                   placeholder="Título de la lección"
+                                   required>
+
+                        </div>
+
+                        <!-- CONTENIDO -->
+
+                        <div class="gestion-form-group">
+
+                            <label for="contenidoLeccionEdicion">
+                                Descripción y contenido
+                            </label>
+
+                            <textarea id="contenidoLeccionEdicion"
+                                      name="contenido"
+                                      rows="5"
+                                      maxlength="10000"
+                                      placeholder="Escribe el contenido actualizado..."></textarea>
+
+                            <span class="gestion-field-help">
+                                Máximo 10,000 caracteres.
+                            </span>
+
+                        </div>
+
+                        <!-- ORDEN -->
+
+                        <div class="gestion-form-group">
+
+                            <label for="ordenLeccionEdicion">
+                                Orden de la lección *
+                            </label>
+
+                            <input type="number"
+                                   id="ordenLeccionEdicion"
+                                   name="orden"
+                                   min="1"
+                                   max="2147483647"
+                                   step="1"
+                                   required>
+
+                            <span class="gestion-field-help">
+
+                                Selecciona una posición que
+                                no esté ocupada por otra lección.
+
+                            </span>
+
+                        </div>
+
+                        <!-- VIDEO EDUCATIVO ACTUAL -->
+
+                        <div class="gestion-form-group">
+
+                            <label for="videoLeccionEdicion">
+                                Video educativo MP4
+                            </label>
+
+                            <div id="videoActualEdicion"
+                                 class="gestion-current-resource gestion-current-video"
+                                 hidden>
+
+                                <div class="gestion-current-resource-icon">
+
+                                    <i class="fa-solid fa-video"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div class="gestion-current-resource-info">
+
+                                    <strong>
+                                        Video actual registrado
+                                    </strong>
+
+                                    <p>
+                                        Se conservará si no
+                                        seleccionas otro video.
+                                    </p>
+
+                                </div>
+
+                                <i class="fa-solid fa-circle-check gestion-current-check"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <!-- SIN VIDEO ACTUAL -->
+
+                            <div id="sinVideoActualEdicion"
+                                 class="gestion-resource-warning"
+                                 hidden>
+
+                                <i class="fa-solid fa-triangle-exclamation"
+                                   aria-hidden="true"></i>
+
+                                <span>
+
+                                    Esta lección no tiene un
+                                    video registrado. Debes
+                                    seleccionar uno.
+
+                                </span>
+
+                            </div>
+
+                            <!-- SELECCIONAR NUEVO VIDEO -->
+
+                            <div id="zonaVideoEdicion"
+                                 class="gestion-upload-area">
+
+                                <i class="fa-solid fa-cloud-arrow-up"
+                                   aria-hidden="true"></i>
+
+                                <strong>
+                                    Selecciona un nuevo video
+                                </strong>
+
+                                <span>
+                                    MP4 · Máximo 500 MiB
+                                </span>
+
+                                <input type="file"
+                                       id="videoLeccionEdicion"
+                                       name="video"
+                                       accept=".mp4,video/mp4"
+                                       aria-describedby="ayudaVideoEdicion">
+
+                            </div>
+
+                            <span id="ayudaVideoEdicion"
+                                  class="gestion-field-help">
+
+                                No necesitas seleccionar otro
+                                archivo si deseas conservar
+                                el video actual.
+
+                            </span>
+
+                            <div id="informacionVideoEdicion"
+                                 class="gestion-file-information"
+                                 aria-live="polite"
+                                 hidden>
+                            </div>
+
+                            <button type="button"
+                                    id="btnQuitarVideoEdicion"
+                                    class="gestion-btn gestion-btn-outline gestion-remove-selection"
+                                    hidden>
+
+                                <i class="fa-solid fa-xmark"
+                                   aria-hidden="true"></i>
+
+                                Quitar nuevo video seleccionado
+
+                            </button>
+
+                        </div>
+
+                        <!-- DOCUMENTO EDUCATIVO ACTUAL -->
+
+                        <div class="gestion-form-group">
+
+                            <label for="documentoLeccionEdicion">
+                                Material educativo PDF
+                            </label>
+
+                            <div id="documentoActualEdicion"
+                                 class="gestion-current-resource gestion-current-document"
+                                 hidden>
+
+                                <div class="gestion-current-resource-icon">
+
+                                    <i class="fa-solid fa-file-pdf"
+                                       aria-hidden="true"></i>
+
+                                </div>
+
+                                <div class="gestion-current-resource-info">
+
+                                    <strong>
+                                        Documento actual registrado
+                                    </strong>
+
+                                    <p>
+                                        Material complementario
+                                        de la lección.
+                                    </p>
+
+                                </div>
+
+                                <i class="fa-solid fa-circle-check gestion-current-check"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <!-- SIN DOCUMENTO ACTUAL -->
+
+                            <div id="sinDocumentoActualEdicion"
+                                 class="gestion-resource-empty"
+                                 hidden>
+
+                                <i class="fa-regular fa-file"
+                                   aria-hidden="true"></i>
+
+                                <span>
+
+                                    Esta lección no tiene un
+                                    documento PDF registrado.
+
+                                </span>
+
+                            </div>
+
+                            <!-- SELECCIONAR NUEVO PDF -->
+
+                            <div id="zonaDocumentoEdicion"
+                                 class="gestion-upload-area gestion-upload-pdf">
+
+                                <i class="fa-solid fa-file-pdf"
+                                   aria-hidden="true"></i>
+
+                                <strong>
+                                    Selecciona un nuevo documento
+                                </strong>
+
+                                <span>
+                                    PDF · Máximo 50 MiB · Opcional
+                                </span>
+
+                                <input type="file"
+                                       id="documentoLeccionEdicion"
+                                       name="documento"
+                                       accept=".pdf,application/pdf"
+                                       aria-describedby="ayudaDocumentoEdicion">
+
+                            </div>
+
+                            <span id="ayudaDocumentoEdicion"
+                                  class="gestion-field-help">
+
+                                Puedes conservar el documento
+                                actual, agregar uno nuevo o
+                                reemplazarlo.
+
+                            </span>
+
+                            <div id="informacionDocumentoEdicion"
+                                 class="gestion-file-information gestion-document-information"
+                                 aria-live="polite"
+                                 hidden>
+                            </div>
+
+                            <button type="button"
+                                    id="btnQuitarDocumentoEdicion"
+                                    class="gestion-btn gestion-btn-outline gestion-remove-document"
+                                    hidden>
+
+                                <i class="fa-solid fa-xmark"
+                                   aria-hidden="true"></i>
+
+                                Quitar nuevo PDF seleccionado
+
+                            </button>
+
+                            <!-- RETIRAR PDF ACTUAL -->
+
+                            <div id="opcionEliminarDocumentoEdicion"
+                                 class="gestion-remove-current-document"
+                                 hidden>
+
+                                <label class="gestion-checkbox-label"
+                                       for="eliminarDocumentoEdicion">
+
+                                    <input type="checkbox"
+                                           id="eliminarDocumentoEdicion"
+                                           name="eliminarDocumento"
+                                           value="true"
+                                           disabled>
+
+                                    <span>
+                                        Quitar documento PDF actual
+                                    </span>
+
+                                </label>
+
+                                <span class="gestion-field-help">
+
+                                    El documento se retirará
+                                    únicamente cuando guardes
+                                    los cambios correctamente.
+
+                                </span>
+
+                            </div>
+
+                            <!-- ADVERTENCIA DE RETIRO -->
+
+                            <div id="avisoEliminarDocumentoEdicion"
+                                 class="gestion-removal-warning"
+                                 role="status"
+                                 aria-live="polite"
+                                 hidden>
+
+                                <i class="fa-solid fa-triangle-exclamation"
+                                   aria-hidden="true"></i>
+
+                                <div>
+
+                                    <strong>
+                                        Retirar documento PDF
+                                    </strong>
+
+                                    <p>
+                                        La lección quedará sin
+                                        material PDF. Esta acción
+                                        se aplicará al guardar
+                                        los cambios.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- INFORMACION DE ACTUALIZACION -->
+
+                        <div class="gestion-upload-notice gestion-edit-notice">
+
+                            <i class="fa-solid fa-shield-halved"
+                               aria-hidden="true"></i>
+
+                            <div>
+
+                                <strong>
+                                    Actualización segura
+                                </strong>
+
+                                <p>
+                                    Los archivos originales
+                                    se conservarán hasta que
+                                    la base de datos confirme
+                                    los cambios.
+                                </p>
+
+                                <p>
+                                    Si reemplazas un archivo,
+                                    el anterior se retirará
+                                    después de confirmar
+                                    la actualización, siempre
+                                    que no esté compartido.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- PROGRESO DE ACTUALIZACION -->
+
+                    <div id="contenedorProgresoEdicion"
+                         class="gestion-progress"
+                         hidden>
+
+                        <div class="gestion-progress-heading">
+
+                            <span id="estadoCargaEdicion"
+                                  aria-live="polite">
+
+                                Guardando cambios...
+
+                            </span>
+
+                            <strong id="porcentajeCargaEdicion">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <progress id="barraProgresoEdicion"
+                                  value="0"
+                                  max="100"
+                                  aria-label="Progreso de actualización de la lección">
+                        </progress>
+
+                        <p>
+                            No cierres esta ventana mientras
+                            se guardan los cambios y se
+                            procesan los archivos.
+                        </p>
+
+                    </div>
+
+                    <!-- MENSAJES DE EDICION -->
+
+                    <div id="mensajeFormularioEdicion"
+                         class="gestion-form-message"
+                         role="alert"
+                         hidden>
+                    </div>
+
+                </div>
+
+                <!-- BOTONES DE EDICION -->
+
+                <div class="gestion-modal-footer">
+
+                    <button type="button"
+                            id="btnCancelarEdicion"
+                            class="gestion-btn gestion-btn-outline">
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="btnGuardarEdicion"
+                            class="gestion-btn gestion-btn-primary"
+                            disabled>
+
+                        <i class="fa-solid fa-floppy-disk"
+                           aria-hidden="true"></i>
+
+                        Guardar cambios
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- =====================================
+         NUEVO MODAL DE ELIMINACION
+    ====================================== -->
+
+    <dialog id="modalEliminarLeccion"
+            class="gestion-modal gestion-modal-eliminacion"
+            aria-labelledby="modalEliminarLeccionTitulo"
+            aria-describedby="descripcionEliminarLeccion">
+
+        <div class="gestion-modal-container">
+
+            <!-- ENCABEZADO -->
+
+            <div class="gestion-modal-header">
+
+                <div>
+
+                    <h2 id="modalEliminarLeccionTitulo">
+                        Eliminar lección
+                    </h2>
+
+                    <p>
+                        Confirma la eliminación del contenido educativo.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="btnCerrarModalEliminacion"
+                        class="gestion-modal-close"
+                        aria-label="Cerrar ventana de eliminación">
+
+                    <i class="fa-solid fa-xmark"
+                       aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+            <!-- FORMULARIO DE ELIMINACION -->
+
+            <form id="formEliminarLeccion"
+                  method="dialog">
+
+                <div class="gestion-modal-body">
+
+                    <!-- IDENTIFICADORES -->
+
+                    <input type="hidden"
+                           id="idModuloEliminacion">
+
+                    <input type="hidden"
+                           id="idUnidadEliminacion">
+
+                    <!-- ICONO PRINCIPAL -->
+
+                    <div class="gestion-delete-heading">
+
+                        <div class="gestion-delete-icon">
+
+                            <i class="fa-solid fa-trash-can"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <h3>¿Eliminar esta lección?</h3>
+
+                        <p id="descripcionEliminarLeccion">
+
+                            La lección dejará de estar disponible
+                            para los estudiantes. Esta acción
+                            no se puede deshacer desde el panel.
+
+                        </p>
+
+                    </div>
+
+                    <!-- INFORMACION DE LA LECCION -->
+
+                    <div class="gestion-delete-summary">
+
+                        <div class="gestion-delete-summary-icon">
+
+                            <i class="fa-solid fa-file-lines"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div class="gestion-delete-summary-info">
+
+                            <span>Lección seleccionada</span>
+
+                            <strong id="tituloLeccionEliminacion">
+                                Título de la lección
+                            </strong>
+
+                            <p id="nombreModuloEliminacion">
+                                Nombre del módulo
+                            </p>
+
+                            <span id="ordenLeccionEliminacion">
+                                Orden de la lección
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RECURSOS ASOCIADOS -->
+
+                    <div class="gestion-delete-resources">
+
+                        <h4>Recursos asociados</h4>
+
+                        <div id="videoEliminacion"
+                             class="gestion-delete-resource"
+                             hidden>
+
+                            <i class="fa-solid fa-video"
+                               aria-hidden="true"></i>
+
+                            <span>
+                                Video educativo MP4
+                            </span>
+
+                        </div>
+
+                        <div id="documentoEliminacion"
+                             class="gestion-delete-resource"
+                             hidden>
+
+                            <i class="fa-solid fa-file-pdf"
+                               aria-hidden="true"></i>
+
+                            <span>
+                                Documento educativo PDF
+                            </span>
+
+                        </div>
+
+                        <div id="sinRecursosEliminacion"
+                             class="gestion-delete-resource"
+                             hidden>
+
+                            <i class="fa-regular fa-file"
+                               aria-hidden="true"></i>
+
+                            <span>
+                                Sin archivos asociados
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ADVERTENCIA -->
+
+                    <div class="gestion-delete-warning">
+
+                        <i class="fa-solid fa-triangle-exclamation"
+                           aria-hidden="true"></i>
+
+                        <div>
+
+                            <strong>
+                                Eliminación permanente
+                            </strong>
+
+                            <p>
+                                Se eliminará el registro de la
+                                lección y se intentarán retirar
+                                los archivos que no estén siendo
+                                utilizados por otras lecciones.
+                            </p>
+
+                            <p>
+                                Los demás módulos, lecciones
+                                y archivos compartidos se conservarán.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONFIRMACION EXPLICITA -->
+
+                    <div class="gestion-delete-confirmation">
+
+                        <label class="gestion-checkbox-label"
+                               for="confirmarEliminacionLeccion">
+
+                            <input type="checkbox"
+                                   id="confirmarEliminacionLeccion"
+                                   required>
+
+                            <span>
+                                Entiendo que esta acción
+                                eliminará permanentemente
+                                la lección seleccionada.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <!-- ESTADO DE ELIMINACION -->
+
+                    <div id="estadoEliminacion"
+                         class="gestion-delete-loading"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                        <i class="fa-solid fa-spinner fa-spin"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            Eliminando lección. Espera un momento...
+                        </span>
+
+                    </div>
+
+                    <!-- MENSAJES DE ELIMINACION -->
+
+                    <div id="mensajeFormularioEliminacion"
+                         class="gestion-form-message"
+                         role="alert"
+                         hidden>
+                    </div>
+
+                </div>
+
+                <!-- BOTONES DE ELIMINACION -->
+
+                <div class="gestion-modal-footer">
+
+                    <button type="button"
+                            id="btnCancelarEliminacion"
+                            class="gestion-btn gestion-btn-outline"
+                            autofocus>
+
+                        Cancelar
+
+                    </button>
+
+                    <button type="submit"
+                            id="btnConfirmarEliminacion"
+                            class="gestion-btn gestion-btn-danger"
+                            disabled>
+
+                        <i class="fa-solid fa-trash-can"
+                           aria-hidden="true"></i>
+
+                        Eliminar lección
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <!-- =====================================
+         PIE DE PAGINA
+    ====================================== -->
+
+    <footer class="gestion-footer">
+
+        <p>
+            © JJM Tecnologías Innovadoras |
+            JJM E-learning
+        </p>
+
+        <span>
+            Plataforma de formación tecnológica.
+        </span>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script th:src="@{/js/gestionar-curso.js}"
+            defer>
+    </script>
+
+</body>
+
+</html>

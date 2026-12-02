@@ -1,0 +1,316 @@
+.bienvenida {
+    padding: 40px 0 25px;
+}
+
+.bienvenida h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.bienvenida p {
+    color: var(--neutral);
+    font-size: 14px;
+}
+
+.destacado {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.destacado-contenido {
+    padding: 40px;
+}
+
+.destacado h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    margin: 15px 0;
+}
+
+.destacado p {
+    color: var(--neutral);
+    font-size: 14px;
+}
+
+.destacado-imagen {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+}
+
+.datos-curso {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.datos-curso span {
+    background: #EFF6FF;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.precio-destacado {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.catalogo {
+    margin-top: 45px;
+    scroll-margin-top: 100px;
+}
+
+.catalogo-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.catalogo h2 {
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.catalogo-encabezado p {
+    font-size: 13px;
+    color: var(--neutral);
+}
+
+#buscarCurso {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 12px;
+    width: 260px;
+    max-width: 100%;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filtro {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--neutral);
+}
+
+.filtro.seleccionado {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.curso-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.curso-card:hover {
+    transform: translateY(-5px);
+}
+
+.curso-imagen {
+    position: relative;
+}
+
+.curso-imagen img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.nivel {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 15px;
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.curso-contenido {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.categoria {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.curso-contenido h3 {
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.curso-contenido p {
+    color: var(--neutral);
+    font-size: 13px;
+}
+
+.certificado {
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.curso-footer {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.curso-footer small {
+    display: block;
+    color: var(--neutral);
+    font-size: 11px;
+}
+
+.precio {
+    font-size: 20px;
+    color: var(--secondary);
+}
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.beneficios article {
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.beneficios p {
+    font-size: 13px;
+    color: var(--neutral);
+    margin-top: 10px;
+}
+
+#modalCompra {
+    width: min(90%, 450px);
+    margin: auto;
+    padding: 30px;
+    border: none;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+#modalCompra::backdrop {
+    background: rgba(15, 23, 42, 0.65);
+}
+
+#modalCompra p {
+    margin: 15px 0;
+    color: var(--neutral);
+}
+
+#precioCompra {
+    font-size: 25px;
+    color: var(--primary);
+}
+
+#sinResultados {
+    text-align: center;
+    padding: 30px;
+    color: var(--neutral);
+}
+
+@media (max-width: 1000px) {
+
+    .cursos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .destacado {
+        grid-template-columns: 1fr;
+    }
+
+    .destacado-contenido {
+        padding: 25px;
+    }
+
+    .destacado-imagen {
+        min-height: 0;
+        height: 220px;
+    }
+
+    .catalogo-encabezado {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #buscarCurso {
+        width: 100%;
+    }
+
+    .cursos-grid,
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .curso-imagen img {
+        height: 210px;
+    }
+
+    .filtros {
+        gap: 6px;
+    }
+
+    .filtro {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+}
