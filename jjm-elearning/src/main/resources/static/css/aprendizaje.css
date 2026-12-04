@@ -6,14 +6,14 @@
 ========================================== */
 
 :root {
-    --primary: #1D4ED8;
-    --primary-hover: #1E40AF;
-    --secondary: #0F172A;
-    --tertiary: #0284C7;
-    --neutral: #64748B;
-    --background: #F1F5F9;
+    --primary: #006FE8;
+    --primary-hover: #0056B8;
+    --secondary: #001B55;
+    --tertiary: #007DA3;
+    --neutral: #526071;
+    --background: #F5F7FB;
     --white: #FFFFFF;
-    --border: #E2E8F0;
+    --border: #B8C0CA;
 
     --success: #15803D;
     --success-light: #DCFCE7;
@@ -21,8 +21,8 @@
     --warning: #B45309;
     --warning-light: #FFFBEB;
 
-    --blue-light: #DBEAFE;
-    --blue-soft: #EFF6FF;
+    --blue-light: #D9EBFF;
+    --blue-soft: #EDF6FF;
 
     --danger: #DC2626;
     --danger-light: #FEF2F2;
@@ -156,7 +156,7 @@ button {
 }
 
 .btn:disabled {
-    background: #E2E8F0;
+    background: #B8C0CA;
     border-color: #CBD5E1;
     color: var(--neutral);
     cursor: not-allowed;
@@ -229,7 +229,7 @@ button {
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 4px 15px rgba(0, 27, 85, 0.04);
 }
 
 .estadistica-card span {
@@ -261,7 +261,7 @@ button {
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 5px 20px rgba(0, 27, 85, 0.04);
 }
 
 .progreso-general-encabezado {
@@ -355,7 +355,7 @@ button {
     padding: 0;
     border: none;
     border-radius: 30px;
-    background: #E2E8F0;
+    background: #B8C0CA;
     overflow: hidden;
 }
 
@@ -371,7 +371,7 @@ button {
 
 .progreso-general-barra::-webkit-progress-bar,
 .progreso-curso-barra::-webkit-progress-bar {
-    background: #E2E8F0;
+    background: #B8C0CA;
     border-radius: 30px;
 }
 
@@ -379,8 +379,8 @@ button {
 .progreso-curso-barra::-webkit-progress-value {
     background: linear-gradient(
         90deg,
-        #1D4ED8,
-        #0284C7
+        #006FE8,
+        #007DA3
     );
     border-radius: 30px;
     transition: width 0.4s ease;
@@ -392,8 +392,8 @@ button {
 .progreso-curso-barra::-moz-progress-bar {
     background: linear-gradient(
         90deg,
-        #1D4ED8,
-        #0284C7
+        #006FE8,
+        #007DA3
     );
     border-radius: 30px;
 }
@@ -559,7 +559,7 @@ button {
     border: 1px solid var(--border);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 5px 20px rgba(0, 27, 85, 0.05);
     transition:
         box-shadow 0.2s ease,
         transform 0.2s ease;
@@ -567,7 +567,7 @@ button {
 
 .aprendizaje-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 25px rgba(0, 27, 85, 0.08);
 }
 
 /* ==========================================
@@ -783,7 +783,7 @@ button {
 
 .btn-curso-deshabilitado,
 .btn-curso-deshabilitado:disabled {
-    background: #E2E8F0;
+    background: #B8C0CA;
     border-color: #CBD5E1;
     color: var(--neutral);
     cursor: not-allowed;

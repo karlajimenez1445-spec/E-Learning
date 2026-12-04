@@ -11,12 +11,12 @@
 
 .admin-body {
 
-    --asignacion-primary: #1D4ED8;
-    --asignacion-primary-hover: #1E40AF;
-    --asignacion-dark: #0F172A;
-    --asignacion-secondary: #0284C7;
-    --asignacion-muted: #64748B;
-    --asignacion-border: #E2E8F0;
+    --asignacion-primary: #006FE8;
+    --asignacion-primary-hover: #0056B8;
+    --asignacion-dark: #001B55;
+    --asignacion-secondary: #007DA3;
+    --asignacion-muted: #526071;
+    --asignacion-border: #B8C0CA;
     --asignacion-background: #F8FAFC;
     --asignacion-white: #FFFFFF;
     --asignacion-danger: #DC2626;
@@ -42,7 +42,7 @@
     padding: 28px;
     margin-bottom: 24px;
 
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 4px 18px rgba(0, 27, 85, 0.04);
 
 }
 
@@ -172,7 +172,7 @@
 
     background-color: var(--asignacion-white);
 
-    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    box-shadow: 0 0 0 4px rgba(0, 111, 232, 0.12);
 
 }
 
@@ -228,7 +228,7 @@
 
     transform: translateY(-2px);
 
-    box-shadow: 0 5px 15px rgba(29, 78, 216, 0.22);
+    box-shadow: 0 5px 15px rgba(0, 111, 232, 0.22);
 
 }
 
@@ -337,7 +337,7 @@
 
 .asignacion-table thead {
 
-    background-color: #EFF6FF;
+    background-color: #EDF6FF;
 
 }
 
@@ -352,7 +352,7 @@
 
     white-space: nowrap;
 
-    border-bottom: 1px solid #DBEAFE;
+    border-bottom: 1px solid #D9EBFF;
 
 }
 
@@ -360,7 +360,7 @@
 
     padding: 18px;
 
-    color: #334155;
+    color: #232C39;
 
     vertical-align: middle;
 
@@ -441,7 +441,7 @@
 
     border-radius: 12px;
 
-    background-color: #DBEAFE;
+    background-color: #D9EBFF;
 
     color: var(--asignacion-primary);
 
@@ -567,7 +567,7 @@
 
     border-radius: 22px;
 
-    background-color: #DBEAFE;
+    background-color: #D9EBFF;
 
     color: var(--asignacion-primary);
 
@@ -616,7 +616,7 @@
 
     margin-bottom: 28px;
 
-    background-color: #EFF6FF;
+    background-color: #EDF6FF;
 
     border: 1px solid #BFDBFE;
     border-radius: 14px;
@@ -649,7 +649,7 @@
 
 .asignacion-info p {
 
-    color: #334155;
+    color: #232C39;
 
     font-size: 14px;
     line-height: 1.8;

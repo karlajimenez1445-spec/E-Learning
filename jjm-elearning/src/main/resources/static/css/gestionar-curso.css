@@ -2,15 +2,15 @@
    PUBLICACION Y EDICION DE LECCIONES MP4 Y PDF */
 
 :root {
-    --gestion-primary: #1D4ED8;
-    --gestion-primary-hover: #1E40AF;
-    --gestion-secondary: #0F172A;
-    --gestion-tertiary: #0284C7;
-    --gestion-neutral: #64748B;
-    --gestion-background: #F1F5F9;
+    --gestion-primary: #006FE8;
+    --gestion-primary-hover: #0056B8;
+    --gestion-secondary: #001B55;
+    --gestion-tertiary: #007DA3;
+    --gestion-neutral: #526071;
+    --gestion-background: #F5F7FB;
     --gestion-white: #FFFFFF;
-    --gestion-border: #E2E8F0;
-    --gestion-text: #334155;
+    --gestion-border: #B8C0CA;
+    --gestion-text: #232C39;
     --gestion-success: #059669;
     --gestion-danger: #DC2626;
     --gestion-pdf: #B91C1C;
@@ -18,7 +18,7 @@
     --gestion-pdf-border: #FCA5A5;
     --gestion-font-title: "Hanken Grotesk", sans-serif;
     --gestion-font-body: "Manrope", sans-serif;
-    --gestion-shadow: 0 4px 18px rgba(15,23,42,.06);
+    --gestion-shadow: 0 4px 18px rgba(0, 27, 85,.06);
     --gestion-radius: 16px;
     --gestion-transition: .25s ease;
 }
@@ -92,7 +92,7 @@
     z-index: 100;
     background: var(--gestion-secondary);
     color: var(--gestion-white);
-    box-shadow: 0 4px 15px rgba(15,23,42,.15);
+    box-shadow: 0 4px 15px rgba(0, 27, 85,.15);
 }
 
 .gestion-header-container {
@@ -303,7 +303,7 @@
 .gestion-btn-primary {
     background: var(--gestion-primary);
     color: var(--gestion-white);
-    box-shadow: 0 4px 10px rgba(29,78,216,.15);
+    box-shadow: 0 4px 10px rgba(0, 111, 232,.15);
 }
 
 .gestion-btn-primary:not(:disabled):hover {
@@ -320,7 +320,7 @@
 .gestion-btn-outline:not(:disabled):hover {
     border-color: var(--gestion-primary);
     color: var(--gestion-primary);
-    background: #EFF6FF;
+    background: #EDF6FF;
 }
 
 /* BANNER DEL CURSO */
@@ -333,13 +333,13 @@
     margin-bottom: 26px;
     background: linear-gradient(
         120deg,
-        #0F172A 0%,
-        #1D4ED8 70%,
-        #0284C7 100%
+        #001B55 0%,
+        #006FE8 70%,
+        #007DA3 100%
     );
     border-radius: 20px;
     color: var(--gestion-white);
-    box-shadow: 0 10px 28px rgba(29,78,216,.15);
+    box-shadow: 0 10px 28px rgba(0, 111, 232,.15);
 }
 
 .gestion-course-image {
@@ -380,7 +380,7 @@
     background: rgba(255,255,255,.14);
     border: 1px solid rgba(255,255,255,.20);
     border-radius: 30px;
-    color: #DBEAFE;
+    color: #D9EBFF;
     font-size: 11px;
     font-weight: 700;
 }
@@ -394,7 +394,7 @@
 
 .gestion-course-information p {
     margin-top: 10px;
-    color: #E2E8F0;
+    color: #B8C0CA;
     font-size: 13px;
     line-height: 1.8;
     overflow-wrap: anywhere;
@@ -412,7 +412,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #DBEAFE;
+    color: #D9EBFF;
     font-size: 12px;
     font-weight: 600;
 }
@@ -449,8 +449,8 @@
 }
 
 .gestion-stat-icon.stat-blue {
-    background: #DBEAFE;
-    color: #1D4ED8;
+    background: #D9EBFF;
+    color: #006FE8;
 }
 
 .gestion-stat-icon.stat-purple {
@@ -559,7 +559,7 @@
 }
 
 .gestion-module-header:hover {
-    background: #EFF6FF;
+    background: #EDF6FF;
 }
 
 .gestion-module-header:focus-visible {
@@ -572,7 +572,7 @@
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: #DBEAFE;
+    background: #D9EBFF;
     color: var(--gestion-primary);
     border-radius: 11px;
     font-family: var(--gestion-font-title);
@@ -652,7 +652,7 @@
     align-items: center;
     gap: 7px;
     padding: 7px 12px;
-    background: #F1F5F9;
+    background: #F5F7FB;
     border-radius: 8px;
     color: var(--gestion-neutral);
     font-size: 12px;
@@ -686,7 +686,7 @@
     height: 64px;
     display: grid;
     place-items: center;
-    background: #DBEAFE;
+    background: #D9EBFF;
     color: var(--gestion-primary);
     border-radius: 50%;
     font-size: 25px;
@@ -744,7 +744,7 @@
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: #DBEAFE;
+    background: #D9EBFF;
     color: var(--gestion-primary);
     border-radius: 10px;
     font-size: 19px;
@@ -801,8 +801,8 @@
 .gestion-resource-badge.video,
 .gestion-lesson-badge.video,
 .gestion-resource-badge.resource-video {
-    background: #DBEAFE;
-    color: #1D4ED8;
+    background: #D9EBFF;
+    color: #006FE8;
 }
 
 .gestion-resource-badge.pdf,
@@ -839,7 +839,7 @@
 .gestion-lesson-actions button:not(:disabled):hover {
     border-color: var(--gestion-primary);
     color: var(--gestion-primary);
-    background: #EFF6FF;
+    background: #EDF6FF;
 }
 
 .gestion-lesson-actions .gestion-delete:not(:disabled):hover {
@@ -853,7 +853,7 @@
 .gestion-lesson-actions .gestion-edit {
     width: 42px;
     height: 42px;
-    background: #EFF6FF;
+    background: #EDF6FF;
     border-color: #BFDBFE;
     color: var(--gestion-primary);
 }
@@ -866,8 +866,8 @@
 }
 
 .gestion-lesson-actions .gestion-edit:disabled {
-    background: #F1F5F9;
-    border-color: #E2E8F0;
+    background: #F5F7FB;
+    border-color: #B8C0CA;
     color: #94A3B8;
 }
 
@@ -879,7 +879,7 @@
     margin-bottom: 20px;
     border: 1px solid #BFDBFE;
     border-radius: 12px;
-    background: #EFF6FF;
+    background: #EDF6FF;
     color: var(--gestion-primary);
     font-size: 13px;
     font-weight: 700;
@@ -920,7 +920,7 @@
     border-radius: 20px;
     background: var(--gestion-white);
     color: var(--gestion-text);
-    box-shadow: 0 25px 80px rgba(15,23,42,.35);
+    box-shadow: 0 25px 80px rgba(0, 27, 85,.35);
     overflow: hidden;
 }
 
@@ -939,7 +939,7 @@
 .gestion-modal::backdrop,
 #modalLeccion::backdrop,
 #modalEditarLeccion::backdrop {
-    background: rgba(15,23,42,.65);
+    background: rgba(0, 27, 85,.65);
     backdrop-filter: blur(3px);
 }
 
@@ -992,7 +992,7 @@
     place-items: center;
     border: none;
     border-radius: 9px;
-    background: #F1F5F9;
+    background: #F5F7FB;
     color: var(--gestion-neutral);
     font-size: 18px;
     cursor: pointer;
@@ -1048,7 +1048,7 @@
 }
 
 .gestion-modal-body::-webkit-scrollbar-track {
-    background: #F1F5F9;
+    background: #F5F7FB;
 }
 
 .gestion-modal-body::-webkit-scrollbar-thumb {
@@ -1101,18 +1101,18 @@
 .gestion-form-group textarea:focus {
     border-color: var(--gestion-primary);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(29,78,216,.12);
+    box-shadow: 0 0 0 3px rgba(0, 111, 232,.12);
 }
 
 .gestion-form-group input[readonly] {
-    background: #F1F5F9;
+    background: #F5F7FB;
     color: var(--gestion-neutral);
     cursor: default;
 }
 
 .gestion-form-group input::placeholder,
 .gestion-form-group textarea::placeholder {
-    color: #64748B;
+    color: #526071;
     opacity: 1;
 }
 
@@ -1149,7 +1149,7 @@
 }
 
 #nombreModuloEdicion {
-    background: #F1F5F9;
+    background: #F5F7FB;
     color: var(--gestion-neutral);
     cursor: default;
 }
@@ -1163,7 +1163,7 @@
     gap: 12px;
     width: 100%;
     padding: 20px 16px;
-    background: #EFF6FF;
+    background: #EDF6FF;
     border: 1px solid #BFDBFE;
     border-radius: 12px;
     color: var(--gestion-primary);
@@ -1224,7 +1224,7 @@
 .gestion-upload-area:not(.gestion-upload-disabled):hover,
 .gestion-upload-area.drag-over {
     border-color: var(--gestion-primary);
-    background: #DBEAFE;
+    background: #D9EBFF;
 }
 
 /* CARGA DE VIDEOS MP4 */
@@ -1232,7 +1232,7 @@
 #zonaVideo,
 #zonaVideoEdicion {
     min-height: 170px;
-    background: #EFF6FF;
+    background: #EDF6FF;
     border-color: #93C5FD;
 }
 
@@ -1243,7 +1243,7 @@
 #zonaVideoEdicion.drag-over,
 #zonaVideoEdicion:focus-within {
     border-color: var(--gestion-primary);
-    background: #DBEAFE;
+    background: #D9EBFF;
 }
 
 #zonaVideo > i,
@@ -1321,7 +1321,7 @@
     min-height: 44px;
     height: auto;
     padding: 6px;
-    color: #334155;
+    color: #232C39;
     font-size: 13px;
     cursor: pointer;
     clip: auto;
@@ -1385,7 +1385,7 @@
 #zonaDocumento #documentoLeccion:disabled::file-selector-button,
 #videoLeccionEdicion:disabled::file-selector-button,
 #documentoLeccionEdicion:disabled::file-selector-button {
-    background: #64748B;
+    background: #526071;
     cursor: not-allowed;
 }
 
@@ -1394,7 +1394,7 @@
 #zonaDocumento.gestion-upload-disabled,
 #zonaVideoEdicion.gestion-upload-disabled,
 #zonaDocumentoEdicion.gestion-upload-disabled {
-    background: #F1F5F9;
+    background: #F5F7FB;
     border-color: #CBD5E1;
     opacity: .7;
 }
@@ -1408,7 +1408,7 @@
 }
 
 .gestion-upload-disabled input[type="file"]::file-selector-button {
-    background: #64748B;
+    background: #526071;
     cursor: not-allowed;
 }
 
@@ -1493,7 +1493,7 @@
 }
 
 #btnQuitarVideoEdicion:not(:disabled):hover {
-    background: #DBEAFE;
+    background: #D9EBFF;
     border-color: var(--gestion-primary);
 }
 
@@ -1555,12 +1555,12 @@
 }
 
 .gestion-current-video {
-    background: #EFF6FF;
+    background: #EDF6FF;
     border-color: #BFDBFE;
 }
 
 .gestion-current-video .gestion-current-resource-icon {
-    background: #DBEAFE;
+    background: #D9EBFF;
     color: var(--gestion-primary);
 }
 
@@ -1727,7 +1727,7 @@
     padding: 16px;
     border: 1px solid #BFDBFE;
     border-radius: 12px;
-    background: #EFF6FF;
+    background: #EDF6FF;
 }
 
 .gestion-upload-notice > i {
@@ -1758,7 +1758,7 @@
 }
 
 .gestion-edit-notice {
-    background: #EFF6FF;
+    background: #EDF6FF;
     border-color: #BFDBFE;
 }
 
@@ -1773,7 +1773,7 @@
     width: 100%;
     min-width: 0;
     padding: 18px;
-    background: #EFF6FF;
+    background: #EDF6FF;
     border: 1px solid #BFDBFE;
     border-radius: 12px;
 }
@@ -1813,14 +1813,14 @@
     appearance: none;
     border: none;
     border-radius: 20px;
-    background: #DBEAFE;
+    background: #D9EBFF;
     color: var(--gestion-primary);
     accent-color: var(--gestion-primary);
 }
 
 .gestion-progress progress::-webkit-progress-bar,
 #barraProgresoEdicion::-webkit-progress-bar {
-    background: #DBEAFE;
+    background: #D9EBFF;
     border-radius: 20px;
 }
 
@@ -1828,8 +1828,8 @@
 #barraProgresoEdicion::-webkit-progress-value {
     background: linear-gradient(
         90deg,
-        #1D4ED8,
-        #0284C7
+        #006FE8,
+        #007DA3
     );
     border-radius: 20px;
     transition: width .2s ease;
@@ -1872,7 +1872,7 @@
 }
 
 #mensajeFormularioEdicion.info:not([hidden]) {
-    background: #EFF6FF;
+    background: #EDF6FF;
     border-color: #BFDBFE;
     color: var(--gestion-primary);
 }
@@ -2569,8 +2569,8 @@
 }
 
 .gestion-lesson-actions .gestion-delete:disabled {
-    background: #F1F5F9;
-    border-color: #E2E8F0;
+    background: #F5F7FB;
+    border-color: #B8C0CA;
     color: #94A3B8;
     cursor: not-allowed;
 }
@@ -2598,7 +2598,7 @@
     border-radius: 20px;
     background: var(--gestion-white);
     color: var(--gestion-text);
-    box-shadow: 0 25px 80px rgba(15, 23, 42, .35);
+    box-shadow: 0 25px 80px rgba(0, 27, 85, .35);
     overflow: hidden;
 }
 
@@ -2613,7 +2613,7 @@
 }
 
 #modalEliminarLeccion::backdrop {
-    background: rgba(15, 23, 42, .65);
+    background: rgba(0, 27, 85, .65);
     backdrop-filter: blur(3px);
 }
 
@@ -2665,7 +2665,7 @@
     place-items: center;
     border: none;
     border-radius: 9px;
-    background: #F1F5F9;
+    background: #F5F7FB;
     color: var(--gestion-neutral);
     font-size: 18px;
     cursor: pointer;
@@ -2721,7 +2721,7 @@
 }
 
 #modalEliminarLeccion .gestion-modal-body::-webkit-scrollbar-track {
-    background: #F1F5F9;
+    background: #F5F7FB;
 }
 
 #modalEliminarLeccion .gestion-modal-body::-webkit-scrollbar-thumb {
@@ -2791,7 +2791,7 @@
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    background: #DBEAFE;
+    background: #D9EBFF;
     color: var(--gestion-primary);
     border-radius: 11px;
     font-size: 21px;
@@ -3020,7 +3020,7 @@
     width: 100%;
     min-width: 0;
     padding: 16px;
-    background: #EFF6FF;
+    background: #EDF6FF;
     border: 1px solid #BFDBFE;
     border-radius: 11px;
     color: var(--gestion-primary);
@@ -3071,7 +3071,7 @@
 }
 
 #mensajeFormularioEliminacion.info:not([hidden]) {
-    background: #EFF6FF;
+    background: #EDF6FF;
     border-color: #BFDBFE;
     color: var(--gestion-primary);
 }
@@ -3108,7 +3108,7 @@
 }
 
 #btnCancelarEliminacion:not(:disabled):hover {
-    background: #EFF6FF;
+    background: #EDF6FF;
     border-color: var(--gestion-primary);
     color: var(--gestion-primary);
 }
@@ -3146,9 +3146,9 @@
 
 .gestion-btn-danger:disabled,
 #btnConfirmarEliminacion:disabled {
-    background: #E2E8F0;
+    background: #B8C0CA;
     border-color: #CBD5E1;
-    color: #64748B;
+    color: #526071;
     opacity: 1;
     cursor: not-allowed;
     box-shadow: none;

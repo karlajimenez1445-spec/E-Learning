@@ -12,19 +12,19 @@
 .instructores-main,
 .instructores-modal {
 
-    --ins-primary: #1D4ED8;
-    --ins-primary-hover: #1E40AF;
-    --ins-secondary: #0F172A;
-    --ins-tertiary: #0284C7;
-    --ins-neutral: #64748B;
+    --ins-primary: #006FE8;
+    --ins-primary-hover: #0056B8;
+    --ins-secondary: #001B55;
+    --ins-tertiary: #007DA3;
+    --ins-neutral: #526071;
 
     --ins-white: #FFFFFF;
     --ins-background: #F8FAFC;
-    --ins-border: #E2E8F0;
+    --ins-border: #B8C0CA;
     --ins-border-dark: #CBD5E1;
 
-    --ins-text: #334155;
-    --ins-muted: #64748B;
+    --ins-text: #232C39;
+    --ins-muted: #526071;
 
     --ins-green: #15803D;
     --ins-green-light: #DCFCE7;
@@ -32,13 +32,13 @@
     --ins-red: #B91C1C;
     --ins-red-light: #FEE2E2;
 
-    --ins-blue-light: #DBEAFE;
+    --ins-blue-light: #D9EBFF;
     --ins-cyan-light: #E0F2FE;
 
     --ins-radius: 16px;
 
     --ins-shadow:
-        0 4px 16px rgba(15, 23, 42, 0.05);
+        0 4px 16px rgba(0, 27, 85, 0.05);
 
     --ins-transition:
         0.2s ease;
@@ -218,7 +218,7 @@
     transform: translateY(-3px);
 
     box-shadow:
-        0 10px 24px rgba(15, 23, 42, 0.08);
+        0 10px 24px rgba(0, 27, 85, 0.08);
 
 }
 
@@ -334,7 +334,7 @@
             #F0F9FF 100%
         );
 
-    border: 1px solid #DBEAFE;
+    border: 1px solid #D9EBFF;
 
     border-radius: var(--ins-radius);
 
@@ -408,7 +408,7 @@
 
     color: var(--ins-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border: 1px solid #BFDBFE;
 
@@ -615,7 +615,7 @@
     border-color: var(--ins-primary-hover);
 
     box-shadow:
-        0 5px 15px rgba(29, 78, 216, 0.2);
+        0 5px 15px rgba(0, 111, 232, 0.2);
 
     transform: translateY(-1px);
 
@@ -734,7 +734,7 @@
 
 .instructores-input-wrapper input::placeholder {
 
-    color: #64748B;
+    color: #526071;
 
     font-weight: 500;
 
@@ -746,7 +746,7 @@
     border-color: var(--ins-primary);
 
     box-shadow:
-        0 0 0 3px rgba(29, 78, 216, 0.1);
+        0 0 0 3px rgba(0, 111, 232, 0.1);
 
 }
 
@@ -772,7 +772,7 @@
 
     color: var(--ins-text);
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
     border: 1px solid var(--ins-border-dark);
 
@@ -792,7 +792,7 @@
 
     color: var(--ins-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border-color: #BFDBFE;
 
@@ -817,7 +817,7 @@
 
     scrollbar-width: thin;
 
-    scrollbar-color: #CBD5E1 #F1F5F9;
+    scrollbar-color: #CBD5E1 #F5F7FB;
 
 }
 
@@ -829,7 +829,7 @@
 
 .instructores-tabla-wrapper::-webkit-scrollbar-track {
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
 }
 
@@ -1113,7 +1113,7 @@
 
     color: var(--ins-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border-radius: 8px;
 
@@ -1205,7 +1205,7 @@
 
     color: var(--ins-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border-color: #BFDBFE;
 
@@ -1302,9 +1302,9 @@
 
     color: var(--ins-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
-    border: 1px solid #DBEAFE;
+    border: 1px solid #D9EBFF;
 
     border-radius: 22px;
 
@@ -1348,7 +1348,7 @@
 
     color: var(--ins-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border: 1px solid #BFDBFE;
 
@@ -1365,7 +1365,7 @@
 
 .instructores-btn-restablecer:hover {
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
 }
 
@@ -1459,7 +1459,7 @@
 
     margin-bottom: 24px;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border: 1px solid #BFDBFE;
 
@@ -1485,7 +1485,7 @@
 
     color: var(--ins-primary);
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     border-radius: 12px;
 
@@ -1509,7 +1509,7 @@
 
     margin: 0;
 
-    color: #334155;
+    color: #232C39;
 
     font-size: 13px;
 
@@ -1555,7 +1555,7 @@
     border-radius: 20px;
 
     box-shadow:
-        0 24px 80px rgba(15, 23, 42, 0.28);
+        0 24px 80px rgba(0, 27, 85, 0.28);
 
     overflow-y: auto;
 
@@ -1582,7 +1582,7 @@
 
 .instructores-modal::backdrop {
 
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(0, 27, 85, 0.65);
 
     backdrop-filter: blur(4px);
 
@@ -1719,7 +1719,7 @@ body:has(.instructores-modal[open]) {
 
     color: var(--ins-muted);
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
     border: 1px solid var(--ins-border);
 
@@ -1844,7 +1844,7 @@ body:has(.instructores-modal[open]) {
 
 .instructores-form-input > input::placeholder {
 
-    color: #64748B;
+    color: #526071;
 
     font-size: 13px;
 
@@ -1857,7 +1857,7 @@ body:has(.instructores-modal[open]) {
     border-color: var(--ins-primary);
 
     box-shadow:
-        0 0 0 3px rgba(29, 78, 216, 0.1);
+        0 0 0 3px rgba(0, 111, 232, 0.1);
 
 }
 
@@ -1922,7 +1922,7 @@ body:has(.instructores-modal[open]) {
 
     color: var(--ins-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
 }
 
@@ -1980,9 +1980,9 @@ body:has(.instructores-modal[open]) {
 
     padding: 15px;
 
-    color: #1E40AF;
+    color: #0056B8;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border: 1px solid #BFDBFE;
 
@@ -2069,7 +2069,7 @@ body:has(.instructores-modal[open]) {
 
     color: #475569;
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
     border-color: var(--ins-border-dark);
 
@@ -2077,7 +2077,7 @@ body:has(.instructores-modal[open]) {
 
 .instructores-btn-cancelar:hover {
 
-    background: #E2E8F0;
+    background: #B8C0CA;
 
 }
 
@@ -2098,7 +2098,7 @@ body:has(.instructores-modal[open]) {
     border-color: var(--ins-primary-hover);
 
     box-shadow:
-        0 5px 15px rgba(29, 78, 216, 0.18);
+        0 5px 15px rgba(0, 111, 232, 0.18);
 
 }
 
@@ -2124,9 +2124,9 @@ body:has(.instructores-modal[open]) {
 .instructores-main select:disabled,
 .instructores-modal input:disabled {
 
-    color: #64748B;
+    color: #526071;
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
     cursor: not-allowed;
 
@@ -2144,7 +2144,7 @@ body:has(.instructores-modal[open]) {
 .instructores-modal button:focus-visible,
 .instructores-modal input:focus-visible {
 
-    outline: 3px solid #2563EB;
+    outline: 3px solid #006FE8;
 
     outline-offset: 3px;
 

@@ -11,17 +11,17 @@
 
 .usuarios-main {
 
-    --usuarios-primary: #1D4ED8;
-    --usuarios-primary-hover: #1E40AF;
-    --usuarios-secondary: #0F172A;
-    --usuarios-tertiary: #0284C7;
+    --usuarios-primary: #006FE8;
+    --usuarios-primary-hover: #0056B8;
+    --usuarios-secondary: #001B55;
+    --usuarios-tertiary: #007DA3;
 
-    --usuarios-text: #334155;
-    --usuarios-muted: #64748B;
+    --usuarios-text: #232C39;
+    --usuarios-muted: #526071;
 
     --usuarios-white: #FFFFFF;
     --usuarios-background: #F8FAFC;
-    --usuarios-border: #E2E8F0;
+    --usuarios-border: #B8C0CA;
 
     --usuarios-success: #16A34A;
     --usuarios-danger: #DC2626;
@@ -30,7 +30,7 @@
     --usuarios-radius: 16px;
 
     --usuarios-shadow:
-        0 4px 18px rgba(15, 23, 42, 0.05);
+        0 4px 18px rgba(0, 27, 85, 0.05);
 
     font-family: 'Manrope', sans-serif;
 
@@ -128,7 +128,7 @@
     transform: translateY(-3px);
 
     box-shadow:
-        0 8px 24px rgba(15, 23, 42, 0.08);
+        0 8px 24px rgba(0, 27, 85, 0.08);
 
 }
 
@@ -152,15 +152,15 @@
 
 .usuarios-icon-blue {
 
-    background: #DBEAFE;
-    color: #1D4ED8;
+    background: #D9EBFF;
+    color: #006FE8;
 
 }
 
 .usuarios-icon-cyan {
 
     background: #E0F2FE;
-    color: #0284C7;
+    color: #007DA3;
 
 }
 
@@ -173,8 +173,8 @@
 
 .usuarios-icon-purple {
 
-    background: #F3E8FF;
-    color: #7E22CE;
+    background: #EDF6FF;
+    color: #001B55;
 
 }
 
@@ -413,7 +413,7 @@
 
     color: var(--usuarios-primary);
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border: 1px solid #BFDBFE;
 
@@ -530,7 +530,7 @@
 
 .usuarios-input-wrapper input::placeholder {
 
-    color: #64748B;
+    color: #526071;
 
     font-weight: 500;
 
@@ -552,7 +552,7 @@
     border-color: var(--usuarios-primary);
 
     box-shadow:
-        0 0 0 3px rgba(29, 78, 216, 0.12);
+        0 0 0 3px rgba(0, 111, 232, 0.12);
 
 }
 
@@ -571,7 +571,7 @@
 
     color: var(--usuarios-text);
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
     border: 1px solid #CBD5E1;
 
@@ -592,7 +592,7 @@
 
     color: var(--usuarios-primary);
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     border-color: #93C5FD;
 
@@ -619,7 +619,7 @@
     scrollbar-width: thin;
 
     scrollbar-color:
-        #94A3B8 #F1F5F9;
+        #94A3B8 #F5F7FB;
 
 }
 
@@ -631,7 +631,7 @@
 
 .usuarios-tabla-wrapper::-webkit-scrollbar-track {
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
 }
 
@@ -657,7 +657,7 @@
 
 .usuarios-tabla thead {
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
 }
 
@@ -762,8 +762,8 @@
 
 .avatar-estudiante {
 
-    color: #1D4ED8;
-    background: #DBEAFE;
+    color: #006FE8;
+    background: #D9EBFF;
 
 }
 
@@ -776,8 +776,8 @@
 
 .avatar-admin {
 
-    color: #7E22CE;
-    background: #F3E8FF;
+    color: #001B55;
+    background: #EDF6FF;
 
 }
 
@@ -860,9 +860,9 @@
 
 .rol-estudiante {
 
-    color: #1D4ED8;
+    color: #006FE8;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     border: 1px solid #BFDBFE;
 
@@ -880,11 +880,11 @@
 
 .rol-admin {
 
-    color: #7E22CE;
+    color: #001B55;
 
-    background: #F3E8FF;
+    background: #EDF6FF;
 
-    border: 1px solid #E9D5FF;
+    border: 1px solid #D9EBFF;
 
 }
 
@@ -997,7 +997,7 @@
 
     color: var(--usuarios-primary);
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     border-radius: 22px;
 
@@ -1143,11 +1143,11 @@
 
     margin-bottom: 25px;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border: 1px solid #BFDBFE;
 
-    border-left: 4px solid #1D4ED8;
+    border-left: 4px solid #006FE8;
 
     border-radius: 12px;
 
@@ -1165,9 +1165,9 @@
 
     flex-shrink: 0;
 
-    color: #1D4ED8;
+    color: #006FE8;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     border-radius: 12px;
 
@@ -1190,7 +1190,7 @@
 
     margin: 0;
 
-    color: #1E40AF;
+    color: #0056B8;
 
     font-size: 12px;
 
@@ -1208,7 +1208,7 @@
 .usuarios-main select:focus-visible,
 .usuarios-tabla-wrapper:focus-visible {
 
-    outline: 3px solid #2563EB;
+    outline: 3px solid #006FE8;
 
     outline-offset: 3px;
 
@@ -1657,7 +1657,7 @@
 
     color: var(--usuarios-text);
 
-    background: #F1F5F9;
+    background: #F5F7FB;
 
     border-color: #CBD5E1;
 

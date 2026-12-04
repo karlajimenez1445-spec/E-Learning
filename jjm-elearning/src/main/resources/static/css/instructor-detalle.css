@@ -12,14 +12,14 @@
 
 .instructor-detalle-main {
 
-    --detalle-primary: #1D4ED8;
-    --detalle-primary-hover: #1E40AF;
-    --detalle-dark: #0F172A;
-    --detalle-secondary: #0284C7;
-    --detalle-muted: #64748B;
-    --detalle-background: #F1F5F9;
+    --detalle-primary: #006FE8;
+    --detalle-primary-hover: #0056B8;
+    --detalle-dark: #001B55;
+    --detalle-secondary: #007DA3;
+    --detalle-muted: #526071;
+    --detalle-background: #F5F7FB;
     --detalle-white: #FFFFFF;
-    --detalle-border: #E2E8F0;
+    --detalle-border: #B8C0CA;
 
     --detalle-success: #15803D;
     --detalle-success-bg: #F0FDF4;
@@ -30,7 +30,7 @@
     --detalle-radius: 18px;
 
     --detalle-shadow:
-        0 4px 18px rgba(15, 23, 42, 0.05);
+        0 4px 18px rgba(0, 27, 85, 0.05);
 
     min-width: 0;
 
@@ -239,7 +239,7 @@
 
     color: var(--detalle-white);
 
-    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
+    box-shadow: 0 4px 12px rgba(0, 111, 232, 0.18);
 
 }
 
@@ -255,7 +255,7 @@
 
 .detalle-btn-secundario:hover {
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     border-color: var(--detalle-primary);
 
@@ -323,9 +323,9 @@
 
     background: linear-gradient(
         120deg,
-        #0F172A 0%,
+        #001B55 0%,
         #1E3A8A 55%,
-        #1D4ED8 100%
+        #006FE8 100%
     );
 
     color: #FFFFFF;
@@ -436,7 +436,7 @@
 
     background: rgba(255, 255, 255, 0.12);
 
-    color: #DBEAFE;
+    color: #D9EBFF;
 
     font-size: 11px;
 
@@ -580,7 +580,7 @@
 
     border-radius: 12px;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     color: var(--detalle-primary);
 
@@ -675,7 +675,7 @@
 
     transform: translateY(-3px);
 
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 27, 85, 0.08);
 
 }
 
@@ -734,9 +734,9 @@
 
 .detalle-estadistica .icono-azul {
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
-    color: #1D4ED8;
+    color: #006FE8;
 
 }
 
@@ -752,7 +752,7 @@
 
     background: #EDE9FE;
 
-    color: #6D28D9;
+    color: #006FE8;
 
 }
 
@@ -795,7 +795,7 @@
 
     border-radius: 12px;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
 }
 
@@ -815,7 +815,7 @@
 
     border-radius: 12px;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     color: var(--detalle-primary);
 
@@ -841,7 +841,7 @@
 
     margin: 0;
 
-    color: #334155;
+    color: #232C39;
 
     font-size: 13px;
 
@@ -934,7 +934,7 @@
 
     border-radius: 8px;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     color: var(--detalle-primary);
 
@@ -995,7 +995,7 @@
 
     border-color: var(--detalle-primary);
 
-    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 111, 232, 0.1);
 
 }
 
@@ -1090,7 +1090,7 @@
 
     border-color: #BFDBFE;
 
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    box-shadow: 0 10px 24px rgba(0, 27, 85, 0.09);
 
 }
 
@@ -1107,7 +1107,7 @@
 
     aspect-ratio: 16 / 9;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     overflow: hidden;
 
@@ -1141,7 +1141,7 @@
 
     background: linear-gradient(
         135deg,
-        #DBEAFE,
+        #D9EBFF,
         #BFDBFE
     );
 
@@ -1223,7 +1223,7 @@
 
     border-radius: 6px;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     color: var(--detalle-primary);
 
@@ -1485,7 +1485,7 @@
 
     border-radius: 22px;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     color: var(--detalle-primary);
 

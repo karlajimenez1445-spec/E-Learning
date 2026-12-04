@@ -1,11 +1,11 @@
 :root {
-    --pago-primary: #1D4ED8;
-    --pago-dark: #0F172A;
-    --pago-secondary: #0284C7;
-    --pago-muted: #64748B;
-    --pago-background: #F1F5F9;
+    --pago-primary: #006FE8;
+    --pago-dark: #001B55;
+    --pago-secondary: #007DA3;
+    --pago-muted: #526071;
+    --pago-background: #F5F7FB;
     --pago-white: #FFFFFF;
-    --pago-border: #E2E8F0;
+    --pago-border: #B8C0CA;
 }
 
 .pagina-pagos {
@@ -111,7 +111,7 @@
     padding: 30px;
     border-radius: 20px;
     border: 1px solid var(--pago-border);
-    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 8px 30px rgba(0, 27, 85, 0.05);
 }
 
 .pago-card h2 {
@@ -159,7 +159,7 @@
     align-items: center;
     gap: 15px;
     padding: 18px;
-    background: #EFF6FF;
+    background: #EDF6FF;
     border: 1px solid #BFDBFE;
     border-radius: 12px;
 }
@@ -243,7 +243,7 @@
 }
 
 .pago-boton:hover {
-    background: #1E40AF;
+    background: #0056B8;
 }
 
 .pago-boton:disabled {

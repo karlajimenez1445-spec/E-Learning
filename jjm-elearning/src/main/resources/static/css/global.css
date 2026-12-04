@@ -2,18 +2,18 @@
 
 :root {
 
-    --primary: #1D4ED8;
-    --primary-hover: #1E40AF;
-    --secondary: #0F172A;
-    --tertiary: #0284C7;
-    --neutral: #64748B;
+    --primary: #006FE8;
+    --primary-hover: #0056B8;
+    --secondary: #001B55;
+    --tertiary: #007DA3;
+    --neutral: #526071;
 
     --background: #F5F7FB;
     --white: #FFFFFF;
     --border: #E2E8F0;
     --success: #059669;
 
-    --shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    --shadow: 0 8px 25px rgba(0, 27, 85, 0.06);
 
     --font-title: 'Hanken Grotesk', sans-serif;
     --font-body: 'Manrope', sans-serif;

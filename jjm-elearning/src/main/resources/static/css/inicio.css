@@ -1,3 +1,13 @@
+
+/* =========================================
+   JJM E-LEARNING
+   IDENTIDAD CORPORATIVA - INICIO
+   ========================================= */
+
+/* =========================================
+   BIENVENIDA
+   ========================================= */
+
 .bienvenida {
     padding: 40px 0 25px;
 }
@@ -6,6 +16,7 @@
     font-size: clamp(30px, 4vw, 44px);
     font-weight: 800;
     margin: 10px 0;
+    color: var(--azul-marino);
 }
 
 .bienvenida p {
@@ -13,27 +24,43 @@
     font-size: 14px;
 }
 
+/* =========================================
+   CURSO DESTACADO
+   ========================================= */
+
 .destacado {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: linear-gradient(
+        135deg,
+        #001B55 0%,
+        #003D91 55%,
+        #006FE8 100%
+    );
+    border: 1px solid var(--azul-electrico);
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: 0 12px 35px rgba(0, 27, 85, 0.20);
 }
 
 .destacado-contenido {
     padding: 40px;
+    color: var(--white);
+}
+
+.destacado .etiqueta {
+    color: var(--cian-tecnologico);
 }
 
 .destacado h2 {
     font-size: clamp(26px, 3vw, 38px);
     margin: 15px 0;
+    color: var(--white);
+    font-weight: 800;
 }
 
 .destacado p {
-    color: var(--neutral);
+    color: #E4EDF8;
     font-size: 14px;
 }
 
@@ -44,6 +71,23 @@
     object-fit: cover;
 }
 
+.destacado .btn-primary {
+    background: var(--cian-tecnologico);
+    color: var(--azul-marino);
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(0, 229, 255, 0.25);
+}
+
+.destacado .btn-primary:hover {
+    background: #FFFFFF;
+    color: var(--azul-marino);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   INFORMACIÓN DEL CURSO
+   ========================================= */
+
 .datos-curso {
     display: flex;
     flex-wrap: wrap;
@@ -52,19 +96,31 @@
 }
 
 .datos-curso span {
-    background: #EFF6FF;
-    color: var(--primary);
+    background: rgba(0, 111, 232, 0.08);
+    color: var(--azul-marino);
+    border: 1px solid rgba(0, 111, 232, 0.15);
     padding: 6px 12px;
     border-radius: 15px;
     font-size: 11px;
     font-weight: 700;
 }
 
+.destacado .datos-curso span {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+}
+
 .precio-destacado {
     font-size: 28px;
     font-weight: 800;
     margin: 20px 0;
+    color: var(--cian-tecnologico);
 }
+
+/* =========================================
+   CATÁLOGO DE CURSOS
+   ========================================= */
 
 .catalogo {
     margin-top: 45px;
@@ -82,6 +138,8 @@
 .catalogo h2 {
     font-size: 28px;
     margin: 8px 0;
+    color: var(--azul-marino);
+    font-weight: 800;
 }
 
 .catalogo-encabezado p {
@@ -89,14 +147,34 @@
     color: var(--neutral);
 }
 
+/* =========================================
+   BUSCADOR
+   ========================================= */
+
 #buscarCurso {
     padding: 12px 16px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--plata-corporativa);
     background: var(--white);
+    color: var(--grafito);
     border-radius: 12px;
     width: 260px;
     max-width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
+
+#buscarCurso::placeholder {
+    color: var(--neutral);
+}
+
+#buscarCurso:focus {
+    outline: none;
+    border-color: var(--azul-electrico);
+    box-shadow: 0 0 0 4px rgba(0, 111, 232, 0.12);
+}
+
+/* =========================================
+   FILTROS DE CATEGORÍAS
+   ========================================= */
 
 .filtros {
     display: flex;
@@ -107,18 +185,31 @@
 
 .filtro {
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--plata-corporativa);
     border-radius: 20px;
     padding: 8px 16px;
     font-size: 12px;
-    color: var(--neutral);
+    font-weight: 600;
+    color: var(--grafito);
+    transition: 0.2s ease;
+}
+
+.filtro:hover {
+    background: #EAF4FF;
+    border-color: var(--azul-electrico);
+    color: var(--azul-marino);
 }
 
 .filtro.seleccionado {
-    background: var(--primary);
-    border-color: var(--primary);
+    background: var(--azul-electrico);
+    border-color: var(--azul-electrico);
     color: var(--white);
+    box-shadow: 0 4px 12px rgba(0, 111, 232, 0.20);
 }
+
+/* =========================================
+   CUADRÍCULA DE CURSOS
+   ========================================= */
 
 .cursos-grid {
     display: grid;
@@ -128,40 +219,61 @@
 
 .curso-card {
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--plata-corporativa);
     border-radius: 18px;
     overflow: hidden;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .curso-card:hover {
     transform: translateY(-5px);
+    border-color: var(--azul-electrico);
+    box-shadow: 0 12px 30px rgba(0, 111, 232, 0.16);
 }
+
+/* =========================================
+   IMÁGENES DE LOS CURSOS
+   ========================================= */
 
 .curso-imagen {
     position: relative;
+    overflow: hidden;
+    background: var(--azul-marino);
 }
 
 .curso-imagen img {
     width: 100%;
     height: 190px;
     object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.curso-card:hover .curso-imagen img {
+    transform: scale(1.04);
 }
 
 .nivel {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: var(--primary);
+    background: var(--azul-marino);
     color: var(--white);
+    border: 1px solid var(--cian-tecnologico);
     border-radius: 15px;
     padding: 5px 12px;
     font-size: 10px;
     font-weight: 700;
 }
+
+/* =========================================
+   CONTENIDO DE LAS TARJETAS
+   ========================================= */
 
 .curso-contenido {
     padding: 20px;
@@ -171,14 +283,15 @@
 }
 
 .categoria {
-    color: var(--primary);
+    color: #0056B8;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .curso-contenido h3 {
     font-size: 21px;
     margin: 10px 0;
+    color: var(--azul-marino);
 }
 
 .curso-contenido p {
@@ -193,10 +306,14 @@
     margin-bottom: 20px;
 }
 
+/* =========================================
+   PRECIOS Y BOTONES
+   ========================================= */
+
 .curso-footer {
     margin-top: auto;
     padding-top: 15px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--plata-corporativa);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -211,8 +328,29 @@
 
 .precio {
     font-size: 20px;
-    color: var(--secondary);
+    color: var(--azul-marino);
+    font-weight: 800;
 }
+
+.curso-footer .btn-primary {
+    background: linear-gradient(
+        135deg,
+        #001B55,
+        #006FE8
+    );
+    color: var(--white);
+    border: 1px solid transparent;
+    transition: 0.25s ease;
+}
+
+.curso-footer .btn-primary:hover {
+    background: var(--azul-electrico);
+    box-shadow: 0 5px 15px rgba(0, 111, 232, 0.25);
+}
+
+/* =========================================
+   BENEFICIOS DE JJM E-LEARNING
+   ========================================= */
 
 .beneficios {
     display: grid;
@@ -224,8 +362,21 @@
 .beneficios article {
     padding: 25px;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid var(--plata-corporativa);
+    border-top: 4px solid var(--azul-electrico);
     border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+.beneficios article:hover {
+    border-top-color: var(--cian-tecnologico);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.beneficios h3 {
+    color: var(--azul-marino);
 }
 
 .beneficios p {
@@ -234,17 +385,30 @@
     margin-top: 10px;
 }
 
+/* =========================================
+   VENTANA DE COMPRA
+   ========================================= */
+
 #modalCompra {
     width: min(90%, 450px);
     margin: auto;
     padding: 30px;
-    border: none;
+    border: 1px solid var(--plata-corporativa);
+    border-top: 5px solid var(--azul-electrico);
     border-radius: 18px;
-    box-shadow: var(--shadow);
+    background: var(--white);
+    color: var(--grafito);
+    box-shadow: 0 15px 45px rgba(0, 27, 85, 0.25);
 }
 
 #modalCompra::backdrop {
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(0, 27, 85, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+#modalCompra h2,
+#modalCompra h3 {
+    color: var(--azul-marino);
 }
 
 #modalCompra p {
@@ -254,14 +418,23 @@
 
 #precioCompra {
     font-size: 25px;
-    color: var(--primary);
+    font-weight: 800;
+    color: var(--azul-electrico);
 }
+
+/* =========================================
+   SIN RESULTADOS
+   ========================================= */
 
 #sinResultados {
     text-align: center;
     padding: 30px;
     color: var(--neutral);
 }
+
+/* =========================================
+   DISEÑO RESPONSIVO - TABLETAS
+   ========================================= */
 
 @media (max-width: 1000px) {
 
@@ -271,10 +444,19 @@
 
 }
 
+/* =========================================
+   DISEÑO RESPONSIVO - CELULARES
+   ========================================= */
+
 @media (max-width: 700px) {
+
+    .bienvenida {
+        padding: 25px 0 20px;
+    }
 
     .destacado {
         grid-template-columns: 1fr;
+        border-radius: 18px;
     }
 
     .destacado-contenido {
@@ -284,6 +466,10 @@
     .destacado-imagen {
         min-height: 0;
         height: 220px;
+    }
+
+    .catalogo {
+        margin-top: 30px;
     }
 
     .catalogo-encabezado {
@@ -311,6 +497,50 @@
     .filtro {
         font-size: 11px;
         padding: 8px 12px;
+    }
+
+    .beneficios {
+        margin-top: 30px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .destacado-contenido {
+        padding: 20px;
+    }
+
+    .curso-footer {
+        flex-wrap: wrap;
+    }
+
+    .curso-footer .btn {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .curso-card,
+    .curso-imagen img,
+    .beneficios article,
+    .filtro,
+    .destacado .btn-primary,
+    .curso-footer .btn-primary {
+        transition: none;
+    }
+
+    .curso-card:hover,
+    .curso-card:hover .curso-imagen img,
+    .beneficios article:hover,
+    .destacado .btn-primary:hover {
+        transform: none;
     }
 
 }

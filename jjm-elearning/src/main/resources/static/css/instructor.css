@@ -8,20 +8,20 @@
    ================================================== */
 
 .instructor-body {
-    --ins-primary: #1D4ED8;
-    --ins-primary-hover: #1E40AF;
-    --ins-secondary: #0F172A;
-    --ins-tertiary: #0284C7;
-    --ins-text: #334155;
-    --ins-muted: #64748B;
-    --ins-background: #F1F5F9;
+    --ins-primary: #006FE8;
+    --ins-primary-hover: #0056B8;
+    --ins-secondary: #001B55;
+    --ins-tertiary: #007DA3;
+    --ins-text: #232C39;
+    --ins-muted: #526071;
+    --ins-background: #F5F7FB;
     --ins-white: #FFFFFF;
-    --ins-border: #E2E8F0;
+    --ins-border: #B8C0CA;
 
     --ins-sidebar-width: 270px;
     --ins-header-height: 76px;
 
-    --ins-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --ins-shadow: 0 4px 16px rgba(0, 27, 85, 0.06);
     --ins-transition: 0.25s ease;
 
     margin: 0;
@@ -70,7 +70,7 @@
 
 .instructor-body a:focus-visible,
 .instructor-body button:focus-visible {
-    outline: 3px solid #38BDF8;
+    outline: 3px solid #00E5FF;
     outline-offset: 3px;
 }
 
@@ -470,7 +470,7 @@
 
     border-radius: 50%;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     color: var(--ins-primary);
 }
@@ -549,7 +549,7 @@
 
     border-radius: 8px;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     color: var(--ins-primary);
 
@@ -583,9 +583,9 @@
 
     background: linear-gradient(
         120deg,
-        #1E40AF,
-        #1D4ED8,
-        #0284C7
+        #0056B8,
+        #006FE8,
+        #007DA3
     );
 
     overflow: hidden;
@@ -604,7 +604,7 @@
 }
 
 .instructor-body .welcome-label {
-    color: #DBEAFE;
+    color: #D9EBFF;
 
     font-size: 11px;
     font-weight: 800;
@@ -625,7 +625,7 @@
 }
 
 .instructor-body .welcome-content p {
-    color: #EFF6FF;
+    color: #EDF6FF;
 
     max-width: 560px;
 
@@ -656,7 +656,7 @@
 }
 
 .instructor-body .welcome-button:hover {
-    background: #DBEAFE;
+    background: #D9EBFF;
 }
 
 .instructor-body .welcome-decoration {
@@ -712,7 +712,7 @@
 .instructor-body .stat-card:hover {
     transform: translateY(-3px);
 
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    box-shadow: 0 8px 24px rgba(0, 27, 85, 0.10);
 }
 
 .instructor-body .stat-icon {
@@ -730,8 +730,8 @@
 }
 
 .instructor-body .stat-icon-blue {
-    background: #DBEAFE;
-    color: #1D4ED8;
+    background: #D9EBFF;
+    color: #006FE8;
 }
 
 .instructor-body .stat-icon-cyan {
@@ -820,7 +820,7 @@
 }
 
 .instructor-body .courses-counter {
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     color: var(--ins-primary);
 
@@ -871,7 +871,7 @@
 .instructor-body .instructor-course-card:hover {
     transform: translateY(-4px);
 
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+    box-shadow: 0 12px 28px rgba(0, 27, 85, 0.10);
 }
 
 .instructor-body .course-image-container {
@@ -881,7 +881,7 @@
 
     aspect-ratio: 16 / 9;
 
-    background: #DBEAFE;
+    background: #D9EBFF;
 
     overflow: hidden;
 }
@@ -911,7 +911,7 @@
 
     background: linear-gradient(
         135deg,
-        #DBEAFE,
+        #D9EBFF,
         #BFDBFE
     );
 
@@ -1116,7 +1116,7 @@
 }
 
 .instructor-body .manage-course-button:disabled {
-    background: #E2E8F0;
+    background: #B8C0CA;
 
     color: #475569;
 }
@@ -1153,7 +1153,7 @@
 
     border-radius: 50%;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     color: var(--ins-primary);
 
@@ -1214,7 +1214,7 @@
 
     border-radius: 12px;
 
-    background: #EFF6FF;
+    background: #EDF6FF;
 
     color: var(--ins-primary);
 
@@ -1258,7 +1258,7 @@
 }
 
 .instructor-body .tool-button:disabled {
-    background: #F1F5F9;
+    background: #F5F7FB;
 
     color: #475569;
 }
@@ -1298,7 +1298,7 @@
 
     inset: 0;
 
-    background: rgba(15, 23, 42, 0.60);
+    background: rgba(0, 27, 85, 0.60);
 
     z-index: 1050;
 }
@@ -1608,7 +1608,7 @@
 
         border-top: 1px solid var(--ins-border);
 
-        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 -4px 16px rgba(0, 27, 85, 0.06);
 
         z-index: 1000;
     }
@@ -1642,7 +1642,7 @@
     }
 
     .instructor-body .mobile-nav-link.active {
-        background: #EFF6FF;
+        background: #EDF6FF;
 
         color: var(--ins-primary);
     }
@@ -1745,7 +1745,7 @@
 }
 
 .instructor-body .sidebar-close:hover {
-    background: #334155;
+    background: #232C39;
 
     border-color: rgba(255, 255, 255, 0.40);
 }
@@ -1755,7 +1755,7 @@
 }
 
 .instructor-body .sidebar-close:focus-visible {
-    outline: 3px solid #38BDF8;
+    outline: 3px solid #00E5FF;
 
     outline-offset: 3px;
 }
